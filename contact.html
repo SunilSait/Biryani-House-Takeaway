@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us — Biryani House &amp; Takeaway</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ─── CONTACT HERO ───────────────────────────────────── */
+        .hero-section {
+            position: relative;
+            padding: 96px 0 88px;
+            background: linear-gradient(135deg, rgba(28, 25, 23, 0.88) 0%, rgba(124, 45, 18, 0.82) 55%, rgba(28, 25, 23, 0.9) 100%),
+                        url('assets/images/restaurant-interior.jpg') center/cover no-repeat;
+            color: #FAFAF9;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        html.dark .hero-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(12, 10, 9, 0.6) 0%, rgba(124, 45, 18, 0.4) 55%, rgba(12, 10, 9, 0.65) 100%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .hero-inner {
+            position: relative;
+            z-index: 1;
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        .hero-section .section-label {
+            color: var(--cream-dark);
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            padding: 6px 16px;
+            border-radius: var(--radius-full);
+            margin-bottom: 18px;
+        }
+
+        .hero-section h1 {
+            color: #FFFFFF;
+            margin-bottom: 16px;
+        }
+
+        .hero-subtitle {
+            color: #E7E5E4;
+            font-size: 1.08rem;
+            font-weight: 400;
+            max-width: 600px;
+            margin: 0 auto 28px;
+        }
+
+        .hero-cta-group {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .hero-section .btn-secondary {
+            color: #FFFFFF;
+            border-color: rgba(255, 255, 255, 0.35);
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .hero-section .btn-secondary:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        /* ─── SHARED SECTION HEADER ──────────────────────────── */
+        .section-header {
+            text-align: center;
+            margin-bottom: 44px;
+        }
+
+        /* ─── CONTACT INFO CARDS ─────────────────────────────── */
+        .contact-info-card {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .contact-info-card .card-body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+            padding: 32px 24px;
+        }
+
+        .info-icon-box {
+            width: 60px;
+            height: 60px;
+            border-radius: var(--radius-full);
+            background: rgba(185, 28, 28, 0.09);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.35rem;
+            margin: 0 auto 18px;
+            border: 1px solid rgba(185, 28, 28, 0.16);
+            transition: all var(--transition-base);
+        }
+
+        html.dark .info-icon-box {
+            background: rgba(239, 68, 68, 0.14);
+            color: var(--primary-light);
+            border-color: rgba(239, 68, 68, 0.24);
+        }
+
+        .contact-info-card:hover .info-icon-box {
+            background: var(--primary);
+            color: #FFFFFF;
+            transform: scale(1.06);
+        }
+
+        .info-details {
+            margin: 8px 0 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            width: 100%;
+        }
+
+        .info-line {
+            font-size: 0.94rem;
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        .info-sub {
+            font-size: 0.86rem;
+            color: var(--text-secondary);
+        }
+
+        .info-hours-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            background: var(--bg-section-alt);
+            border: 1px solid var(--border-light);
+            padding: 8px 14px;
+            border-radius: var(--radius-full);
+            margin-top: auto;
+            margin-bottom: 18px;
+        }
+
+        .info-hours-pill i {
+            color: var(--primary);
+        }
+
+        /* ─── CONTACT FORM SPLIT ─────────────────────────────── */
+        .contact-split {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 36px;
+            align-items: stretch;
+        }
+
+        .contact-form-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-xl);
+            padding: 36px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .form-header h3 {
+            margin-bottom: 8px;
+        }
+
+        .form-row-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .form-submit-wrap {
+            text-align: center;
+            margin-top: 8px;
+        }
+
+        .form-feedback {
+            display: none;
+            margin-top: 18px;
+            padding: 14px 18px;
+            border-radius: var(--radius-md);
+            background: rgba(185, 28, 28, 0.08);
+            border: 1px solid rgba(185, 28, 28, 0.24);
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            text-align: center;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .form-feedback.visible {
+            display: flex;
+        }
+
+        .form-feedback i {
+            color: var(--primary);
+            font-size: 1.05rem;
+        }
+
+        .contact-visual-card {
+            position: relative;
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            min-height: 480px;
+            border: 1px solid var(--border-card);
+            box-shadow: var(--shadow-card);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+        }
+
+        .contact-visual-card img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .contact-visual-overlay {
+            position: relative;
+            z-index: 1;
+            margin: 20px;
+            padding: 24px;
+            border-radius: var(--radius-lg);
+            background: rgba(28, 25, 23, 0.88);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: #FAFAF9;
+            text-align: center;
+        }
+
+        .contact-visual-overlay h4 {
+            color: #FFFFFF;
+            margin-bottom: 8px;
+        }
+
+        .contact-visual-overlay p {
+            color: #D6D3D1;
+            font-size: 0.9rem;
+            margin-bottom: 16px;
+        }
+
+        .visual-perks {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .visual-perk {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.78rem;
+            font-weight: 500;
+            color: #FDE68A;
+            background: rgba(217, 119, 6, 0.18);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            padding: 5px 12px;
+            border-radius: var(--radius-full);
+        }
+
+        /* ─── LOCATION MAP ───────────────────────────────────── */
+        .map-wrapper {
+            position: relative;
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            border: 1px solid var(--border-card);
+            box-shadow: var(--shadow-lg);
+            background: var(--bg-card);
+        }
+
+        .map-frame-box {
+            position: relative;
+            width: 100%;
+            height: 460px;
+        }
+
+        .map-frame-box iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            display: block;
+        }
+
+        html.dark .map-frame-box iframe {
+            filter: grayscale(15%) invert(90%) contrast(92%);
+        }
+
+        .map-overlay-card {
+            position: absolute;
+            bottom: 24px;
+            left: 24px;
+            z-index: 2;
+            width: 340px;
+            max-width: calc(100% - 48px);
+            background: var(--bg-glass);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            box-shadow: var(--shadow-lg);
+            text-align: center;
+        }
+
+        [dir="rtl"] .map-overlay-card {
+            left: auto;
+            right: 24px;
+        }
+
+        .map-overlay-card h4 {
+            margin-bottom: 8px;
+        }
+
+        .map-overlay-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin: 14px 0 18px;
+            font-size: 0.86rem;
+            color: var(--text-secondary);
+        }
+
+        .map-overlay-meta span {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .map-overlay-meta i {
+            color: var(--primary);
+        }
+
+        /* ─── OPERATING HOURS ────────────────────────────────── */
+        .hours-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-card);
+            overflow: hidden;
+            max-width: 920px;
+            margin: 0 auto;
+        }
+
+        .hours-status-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 20px 28px;
+            background: var(--bg-section-alt);
+            border-bottom: 1px solid var(--border-card);
+        }
+
+        .hours-live-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .hours-note {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .hours-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .hours-table th,
+        .hours-table td {
+            padding: 16px 24px;
+            text-align: center;
+            border-bottom: 1px solid var(--border-light);
+            font-size: 0.92rem;
+        }
+
+        .hours-table th:first-child,
+        .hours-table td:first-child {
+            text-align: left;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        [dir="rtl"] .hours-table th:first-child,
+        [dir="rtl"] .hours-table td:first-child {
+            text-align: right;
+        }
+
+        .hours-table thead th {
+            font-size: 0.78rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-muted);
+            background: var(--bg-card);
+        }
+
+        .hours-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .hours-table tbody tr.is-today {
+            background: rgba(185, 28, 28, 0.06);
+        }
+
+        html.dark .hours-table tbody tr.is-today {
+            background: rgba(239, 68, 68, 0.12);
+        }
+
+        .hours-table tbody tr.is-today td:first-child {
+            color: var(--primary);
+        }
+
+        .today-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            margin-left: 8px;
+            padding: 2px 10px;
+            border-radius: var(--radius-full);
+            background: var(--primary);
+            color: #FFFFFF;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        [dir="rtl"] .today-tag {
+            margin-left: 0;
+            margin-right: 8px;
+        }
+
+        .hours-service-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--text-secondary);
+        }
+
+        .hours-service-chip i {
+            color: var(--accent);
+            font-size: 0.82rem;
+        }
+
+        /* ─── BRANCH LOCATIONS ───────────────────────────────── */
+        .branch-card {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            text-align: center;
+        }
+
+        .branch-card .card-body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+        }
+
+        .branch-meta-list {
+            width: 100%;
+            margin: 14px 0 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+        }
+
+        .branch-meta-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .branch-meta-item i {
+            color: var(--primary);
+            flex-shrink: 0;
+        }
+
+        .branch-map-thumb {
+            width: 100%;
+            border-radius: var(--radius-md);
+            background: var(--bg-section-alt);
+            border: 1px solid var(--border-card);
+            padding: 12px 14px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .branch-map-pin {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .branch-map-pin i {
+            color: var(--primary);
+        }
+
+        .branch-card .btn {
+            margin-top: auto;
+        }
+
+        /* ─── RESPONSIVE ─────────────────────────────────────── */
+        @media (max-width: 1024px) {
+            .contact-split {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-visual-card {
+                min-height: 360px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 72px 0 64px;
+            }
+
+            .contact-form-card {
+                padding: 24px 18px;
+            }
+
+            .form-row-2 {
+                grid-template-columns: 1fr;
+            }
+
+            .map-frame-box {
+                height: 320px;
+            }
+
+            .map-overlay-card {
+                position: static;
+                width: 100%;
+                max-width: 100%;
+                border-radius: 0;
+                border: none;
+                border-top: 1px solid var(--border-card);
+                box-shadow: none;
+            }
+
+            .hours-status-bar {
+                justify-content: center;
+                text-align: center;
+                padding: 16px 18px;
+            }
+
+            .hours-table th,
+            .hours-table td {
+                padding: 12px 10px;
+                font-size: 0.82rem;
+            }
+
+            .hours-table th:nth-child(4),
+            .hours-table td:nth-child(4) {
+                display: none;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .hours-table th,
+            .hours-table td {
+                padding: 10px 6px;
+                font-size: 0.76rem;
+            }
+
+            .today-tag {
+                display: inline-block;
+                margin-left: 0;
+                margin-top: 4px;
+            }
+
+            .branch-map-thumb {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="navbar-placeholder"></div>
+
+    <main>
+        <!-- 1. CONTACT HERO -->
+        <section class="hero-section">
+            <div class="container">
+                <div class="hero-inner fade-up">
+                    <span class="section-label"><i class="fa-solid fa-headset"></i> CONNECT WITH US</span>
+                    <h1>Get In Touch</h1>
+                    <p class="hero-subtitle">
+                        Whether you are booking a family table, planning a grand wedding feast, or checking takeaway delivery across London, our kitchen hospitality team is ready to help.
+                    </p>
+                    <div class="hero-cta-group">
+                        <a href="#contact-form-section" class="btn btn-primary btn-lg">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>Send a Message</span>
+                        </a>
+                        <a href="#branches-section" class="btn btn-secondary btn-lg">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <span>Our Branches</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. CONTACT INFO CARDS -->
+        <section class="section">
+            <div class="container">
+                <div class="section-header fade-up">
+                    <span class="section-label"><i class="fa-solid fa-address-card"></i> DIRECT CHANNELS</span>
+                    <h2 class="section-title">Reach Our Kitchen &amp; Hospitality Desk</h2>
+                    <p class="section-desc">
+                        Drop by our flagship Brick Lane dining room, call our takeaway order desk, or email our events team for tailored party menus.
+                    </p>
+                </div>
+
+                <div class="grid-3 stagger">
+                    <article class="card contact-info-card fade-up">
+                        <div class="card-body">
+                            <div class="info-icon-box" aria-hidden="true">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <h3 class="card-title">Visit Us</h3>
+                            <div class="info-details">
+                                <p class="info-line">142 Brick Lane, Shoreditch</p>
+                                <p class="info-sub">London E1 6RU, United Kingdom</p>
+                                <p class="info-sub">2 mins walk from Shoreditch High St</p>
+                            </div>
+                            <div class="info-hours-pill">
+                                <i class="fa-regular fa-clock"></i>
+                                <span>Dine-In: 11:30 AM – 11:00 PM</span>
+                            </div>
+                            <a href="#location-map-section" class="btn btn-secondary btn-sm">
+                                <i class="fa-solid fa-map"></i>
+                                <span>View Map</span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="card contact-info-card fade-up">
+                        <div class="card-body">
+                            <div class="info-icon-box" aria-hidden="true">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <h3 class="card-title">Call Us</h3>
+                            <div class="info-details">
+                                <p class="info-line">+44 20 7946 0182</p>
+                                <p class="info-sub">Takeaway &amp; Table Reservations</p>
+                                <p class="info-line">+44 20 7946 0495</p>
+                                <p class="info-sub">Party Orders &amp; Corporate Catering</p>
+                            </div>
+                            <div class="info-hours-pill">
+                                <i class="fa-regular fa-clock"></i>
+                                <span>Phone Desk: 11:00 AM – 10:45 PM</span>
+                            </div>
+                            <a href="tel:+442079460182" class="btn btn-primary btn-sm">
+                                <i class="fa-solid fa-phone-volume"></i>
+                                <span>Call Now</span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="card contact-info-card fade-up">
+                        <div class="card-body">
+                            <div class="info-icon-box" aria-hidden="true">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <h3 class="card-title">Email Us</h3>
+                            <div class="info-details">
+                                <p class="info-line">hello@biryanihouse.co.uk</p>
+                                <p class="info-sub">General &amp; Feedback Enquiries</p>
+                                <p class="info-line">catering@biryanihouse.co.uk</p>
+                                <p class="info-sub">Bulk Handis &amp; Event Bookings</p>
+                            </div>
+                            <div class="info-hours-pill">
+                                <i class="fa-regular fa-clock"></i>
+                                <span>Replies within 2 hrs (Mon–Sun)</span>
+                            </div>
+                            <a href="mailto:hello@biryanihouse.co.uk" class="btn btn-secondary btn-sm">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                <span>Send Email</span>
+                            </a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. CONTACT FORM -->
+        <section class="section section-alt" id="contact-form-section">
+            <div class="container">
+                <div class="section-header fade-up">
+                    <span class="section-label"><i class="fa-solid fa-message"></i> WRITE TO US</span>
+                    <h2 class="section-title">Send Us a Message</h2>
+                    <p class="section-desc">
+                        Have a dietary question, group booking request, or feedback on your last dum biryani? Fill in the form and our manager will respond promptly.
+                    </p>
+                </div>
+
+                <div class="contact-split">
+                    <div class="contact-form-card slide-left">
+                        <div class="form-header">
+                            <h3>Enquiry Form</h3>
+                            <p>All fields marked with * are required for a quick response.</p>
+                        </div>
+
+                        <form id="contact-form" novalidate>
+                            <div class="form-row-2">
+                                <div class="form-group">
+                                    <label for="contact-name" class="form-label">Full Name *</label>
+                                    <input type="text" id="contact-name" name="name" class="form-input" placeholder="e.g. Aarav Sharma" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="contact-email" class="form-label">Email Address *</label>
+                                    <input type="email" id="contact-email" name="email" class="form-input" placeholder="you@example.com" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row-2">
+                                <div class="form-group">
+                                    <label for="contact-phone" class="form-label">Phone Number *</label>
+                                    <input type="tel" id="contact-phone" name="phone" class="form-input" placeholder="+44 7700 900123" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="contact-subject" class="form-label">Subject *</label>
+                                    <select id="contact-subject" name="subject" class="form-input" required>
+                                        <option value="" disabled selected>Select an enquiry topic</option>
+                                        <option value="reservation">Table Reservation</option>
+                                        <option value="takeaway">Takeaway &amp; Delivery Enquiry</option>
+                                        <option value="catering">Party &amp; Event Catering</option>
+                                        <option value="dietary">Allergen &amp; Dietary Question</option>
+                                        <option value="feedback">Feedback &amp; Compliments</option>
+                                        <option value="other">Other General Enquiry</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="contact-message" class="form-label">Your Message *</label>
+                                <textarea id="contact-message" name="message" class="form-input form-textarea" placeholder="Tell us your preferred branch, date, guest count, or question..." required></textarea>
+                            </div>
+
+                            <div class="form-submit-wrap">
+                                <button type="submit" class="btn btn-primary btn-lg">
+                                    <i class="fa-solid fa-paper-plane"></i>
+                                    <span>Submit Message</span>
+                                </button>
+                            </div>
+
+                            <div id="contact-form-feedback" class="form-feedback" role="status" aria-live="polite">
+                                <i class="fa-solid fa-circle-check"></i>
+                                <span id="contact-feedback-text">Thank you! Your message has been received by our hospitality desk.</span>
+                            </div>
+                        </form>
+                    </div>
+
+                    <aside class="contact-visual-card img-overlay-wrap slide-right">
+                        <img src="assets/images/placeholders/contact-01-slow-cooked-hyderabadi-dum-biryani-garni.svg" alt="Slow-cooked Hyderabadi dum biryani garnished with saffron and crispy onions">
+                        <div class="contact-visual-overlay">
+                            <h4>Authentic Dum Hospitality</h4>
+                            <p>
+                                Every enquiry goes straight to our branch managers—never an automated call centre. Need urgent catering for tonight? Call our Shoreditch kitchen directly.
+                            </p>
+                            <div class="visual-perks">
+                                <span class="visual-perk"><i class="fa-solid fa-fire"></i> Slow-Sealed Clay Handis</span>
+                                <span class="visual-perk"><i class="fa-solid fa-truck"></i> Hot Takeaway Dispatch</span>
+                                <span class="visual-perk"><i class="fa-solid fa-award"></i> 100% Halal Certified</span>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. LOCATION MAP -->
+        <section class="section" id="location-map-section">
+            <div class="container">
+                <div class="section-header fade-up">
+                    <span class="section-label"><i class="fa-solid fa-map-location-dot"></i> FIND OUR FLAGSHIP</span>
+                    <h2 class="section-title">Flagship London Location Map</h2>
+                    <p class="section-desc">
+                        Located right in the heart of central London with quick Underground links and dedicated click-and-collect takeaway bays.
+                    </p>
+                </div>
+
+                <div class="map-wrapper scale-in">
+                    <div class="map-frame-box">
+                        <iframe
+                            title="Biryani House & Takeaway London Map"
+                            src="https://maps.google.com/maps?q=51.5074,-0.1278&z=14&output=embed"
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+
+                    <div class="map-overlay-card">
+                        <span class="badge"><i class="fa-solid fa-star"></i> Flagship Kitchen</span>
+                        <h4 style="margin-top: 10px;">Biryani House — Central London</h4>
+                        <div class="map-overlay-meta">
+                            <span><i class="fa-solid fa-location-dot"></i> 142 Brick Lane, London E1 6RU</span>
+                            <span><i class="fa-solid fa-train-subway"></i> Liverpool St &amp; Charing Cross (6 mins)</span>
+                            <span><i class="fa-solid fa-square-parking"></i> Evening takeaway pick-up bay outside</span>
+                        </div>
+                        <a href="https://www.google.com/maps/search/?api=1&query=51.5074,-0.1278" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm w-full">
+                            <i class="fa-solid fa-diamond-turn-right"></i>
+                            <span>Open in Google Maps</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. OPERATING HOURS -->
+        <section class="section section-alt" id="operating-hours-section">
+            <div class="container">
+                <div class="section-header fade-up">
+                    <span class="section-label"><i class="fa-regular fa-clock"></i> SERVICE SCHEDULE</span>
+                    <h2 class="section-title">Dine-In &amp; Takeaway Hours</h2>
+                    <p class="section-desc">
+                        Fresh batches of Hyderabadi and Lucknowi dum biryani are unsealed every 45 minutes throughout lunch and dinner service.
+                    </p>
+                </div>
+
+                <div class="hours-card fade-up">
+                    <div class="hours-status-bar">
+                        <div class="hours-live-badge" id="hours-live-status">
+                            <i class="fa-solid fa-circle-dot"></i>
+                            <span>Checking today&apos;s kitchen schedule...</span>
+                        </div>
+                        <span class="hours-note">Last dine-in seating is 30 minutes prior to closing.</span>
+                    </div>
+
+                    <table class="hours-table" aria-label="Weekly Dine-In and Takeaway Operating Hours">
+                        <thead>
+                            <tr>
+                                <th scope="col">Day of Week</th>
+                                <th scope="col">Dine-In Hours</th>
+                                <th scope="col">Takeaway &amp; Delivery</th>
+                                <th scope="col">Kitchen Note</th>
+                            </tr>
+                        </thead>
+                        <tbody id="hours-table-body">
+                            <tr data-day="1">
+                                <td>Monday</td>
+                                <td><span class="hours-service-chip"><i class="fa-solid fa-utensils"></i> 11:30 AM – 10:30 PM</span></td>
+                                <td><span class="hours-service-chip"><i class="fa-solid fa-bag-shopping"></i> 11:30 AM – 11:00 PM</span></td>
+                                <td>Lunch Express Thali</td>
+                            </tr>
+                            <tr data-day="2">
+                                <td>Tuesday</td>
+                                <td><span class="hours-service-chip"><i class="fa-solid fa-utensils"></i> 11:30 AM – 10:30 PM</span></td>
+                                <td><span class="hours-service-chip"><i class="fa-solid fa-bag-shopping"></i> 11:30 AM – 11:00 PM</span></td>
+                                <td>Full Dum Menu</td>
+                            </tr>
+                            <tr data-day="3">
+                                <td>Wednesday</td>
+                                <td><span class="hours-service-chip"><i class="fa-solid fa-utensils"></i> 11:30 AM – 10:30 PM</span></td>
+                                <td><span class="hours-service-chip"><i class="fa-solid fa-bag-shopping"></i> 11:30 AM – 11:00 PM</span></td>
+                                <td>Midweek Family Combos</td>
+                            </tr>
+                            <tr data-day="4">
+                                <td>Thursday</td>
+                                <td><span class="hours-service-chip"><i class="fa-solid fa-utensils"></i> 11:30 AM – 11:00 PM</span></td>
+                                <td><span class="hours-service-chip"><i class="fa-solid fa-bag-shopping"></i> 11:30 AM – 11:30 PM</span></td>
+                                <td>Extended Evening Dum</td>
+                            </tr>
+                            <tr data-day="5">
+                                <td>Friday</td>
+                                <td><span class="hours-service-chip"><i class="fa-solid fa-utensils"></i> 12:00 PM – 11:30 PM</span></td>
+                                <td><span class="hours-service-chip"><i class="fa-solid fa-bag-shopping"></i> 12:00 PM – 12:00 AM</span></td>
+                                <td>Late-Night Handi Service</td>
+                            </tr>
+                            <tr data-day="6">
+                                <td>Saturday</td>
+                                <td><span class="hours-service-chip"><i class="fa-solid fa-utensils"></i> 11:30 AM – 11:30 PM</span></td>
+                                <td><span class="hours-service-chip"><i class="fa-solid fa-bag-shopping"></i> 11:30 AM – 12:00 AM</span></td>
+                                <td>Chef&apos;s Special Nalli Dum</td>
+                            </tr>
+                            <tr data-day="0">
+                                <td>Sunday</td>
+                                <td><span class="hours-service-chip"><i class="fa-solid fa-utensils"></i> 12:00 PM – 10:30 PM</span></td>
+                                <td><span class="hours-service-chip"><i class="fa-solid fa-bag-shopping"></i> 12:00 PM – 11:00 PM</span></td>
+                                <td>Sunday Feast &amp; Takeaway</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. BRANCH LOCATIONS -->
+        <section class="section" id="branches-section">
+            <div class="container">
+                <div class="section-header fade-up">
+                    <span class="section-label"><i class="fa-solid fa-store"></i> OUR LONDON KITCHENS</span>
+                    <h2 class="section-title">Visit Any of Our 3 Branches</h2>
+                    <p class="section-desc">
+                        Consistent slow-cooked recipes, dedicated takeaway counters, and warm dining rooms across East, Central, and West London.
+                    </p>
+                </div>
+
+                <div class="grid-3 stagger">
+                    <!-- Main Branch -->
+                    <article class="card branch-card fade-up">
+                        <img src="assets/images/placeholders/contact-02-biryani-house-main-branch-dining-room-on.svg" alt="Biryani House Main Branch dining room on Brick Lane" class="card-img">
+                        <div class="card-body">
+                            <span class="badge"><i class="fa-solid fa-crown"></i> Main Branch</span>
+                            <h3 class="card-title" style="margin-top: 12px;">Shoreditch — Brick Lane</h3>
+                            <p class="card-text">Our original 2015 flagship featuring a 90-seat dining room and clay-pot dum counter.</p>
+
+                            <div class="branch-meta-list">
+                                <div class="branch-meta-item">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                    <span>142 Brick Lane, Shoreditch, London E1 6RU</span>
+                                </div>
+                                <div class="branch-meta-item">
+                                    <i class="fa-solid fa-phone"></i>
+                                    <a href="tel:+442079460182">+44 20 7946 0182</a>
+                                </div>
+                            </div>
+
+                            <div class="branch-map-thumb">
+                                <span class="branch-map-pin"><i class="fa-solid fa-map-pin"></i> 51.5219° N, 0.0714° W</span>
+                                <span>East London</span>
+                            </div>
+
+                            <a href="https://www.google.com/maps/search/?api=1&query=51.5219,-0.0714" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm w-full">
+                                <i class="fa-solid fa-diamond-turn-right"></i>
+                                <span>Get Directions</span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- City Center -->
+                    <article class="card branch-card fade-up">
+                        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=700&h=440&fit=crop" alt="Biryani House City Center Soho kitchen and dining space" class="card-img">
+                        <div class="card-body">
+                            <span class="badge badge-gold"><i class="fa-solid fa-building"></i> City Center</span>
+                            <h3 class="card-title" style="margin-top: 12px;">Soho — Wardour Street</h3>
+                            <p class="card-text">Ideal for theatre-district dinners, quick business lunches, and late-night takeaway.</p>
+
+                            <div class="branch-meta-list">
+                                <div class="branch-meta-item">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                    <span>48 Wardour Street, Soho, London W1D 6QT</span>
+                                </div>
+                                <div class="branch-meta-item">
+                                    <i class="fa-solid fa-phone"></i>
+                                    <a href="tel:+442079460319">+44 20 7946 0319</a>
+                                </div>
+                            </div>
+
+                            <div class="branch-map-thumb">
+                                <span class="branch-map-pin"><i class="fa-solid fa-map-pin"></i> 51.5125° N, 0.1327° W</span>
+                                <span>Central W1</span>
+                            </div>
+
+                            <a href="https://www.google.com/maps/search/?api=1&query=51.5125,-0.1327" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm w-full">
+                                <i class="fa-solid fa-diamond-turn-right"></i>
+                                <span>Get Directions</span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Westside -->
+                    <article class="card branch-card fade-up">
+                        <img src="https://images.unsplash.com/photo-1590846406792-0adc7f938f1d?w=700&h=440&fit=crop" alt="Biryani House Westside Ealing Broadway interior" class="card-img">
+                        <div class="card-body">
+                            <span class="badge"><i class="fa-solid fa-house-chimney"></i> Westside</span>
+                            <h3 class="card-title" style="margin-top: 12px;">Ealing Broadway</h3>
+                            <p class="card-text">Family-friendly West London dining room with fast click-and-collect &amp; party trays.</p>
+
+                            <div class="branch-meta-list">
+                                <div class="branch-meta-item">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                    <span>29 The Broadway, Ealing, London W5 2NP</span>
+                                </div>
+                                <div class="branch-meta-item">
+                                    <i class="fa-solid fa-phone"></i>
+                                    <a href="tel:+442079460574">+44 20 7946 0574</a>
+                                </div>
+                            </div>
+
+                            <div class="branch-map-thumb">
+                                <span class="branch-map-pin"><i class="fa-solid fa-map-pin"></i> 51.5142° N, 0.3016° W</span>
+                                <span>West London</span>
+                            </div>
+
+                            <a href="https://www.google.com/maps/search/?api=1&query=51.5142,-0.3016" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm w-full">
+                                <i class="fa-solid fa-diamond-turn-right"></i>
+                                <span>Get Directions</span>
+                            </a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. FAQ -->
+        <section class="section section-alt" id="faq-section">
+            <div class="container">
+                <div class="section-header fade-up">
+                    <span class="section-label"><i class="fa-solid fa-circle-question"></i> HELP &amp; ANSWERS</span>
+                    <h2 class="section-title">Frequently Asked Questions</h2>
+                    <p class="section-desc">
+                        Quick answers about our London delivery zones, minimum takeaway orders, payment options, and catering bookings.
+                    </p>
+                </div>
+
+                <div class="faq-list fade-up">
+                    <div class="faq-item active">
+                        <button type="button" class="faq-question">
+                            <span>Which London areas do you cover for takeaway delivery?</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Each of our three kitchens delivers within a 4.5-mile radius using insulated thermal bags to keep your dum biryani piping hot. This covers Shoreditch, Canary Wharf, Soho, Fitzrovia, Kensington, Ealing, and surrounding postcodes.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button type="button" class="faq-question">
+                            <span>Is there a minimum order amount for delivery or collection?</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>For takeaway collection at any branch counter, there is no minimum order. For local courier delivery, the minimum basket is £15, with free delivery on all orders over £35.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button type="button" class="faq-question">
+                            <span>What payment methods do you accept in-store and online?</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>We accept Visa, Mastercard, American Express, Apple Pay, Google Pay, contactless payments, and cash at all three restaurant counters. Party catering deposits can also be settled via bank transfer.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button type="button" class="faq-question">
+                            <span>Can I adjust the spice level or request allergy-friendly preparation?</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Yes. Most biryanis can be ordered Mild, Medium (Chef&apos;s Traditional), or Fiery Andhra-style, with cooling mirchi ka salan and burani raita served separately. Please note any nut, dairy, or gluten allergies when contacting us or ordering.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button type="button" class="faq-question">
+                            <span>How far in advance should I enquire about party or corporate catering?</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>For orders serving 15 to 40 guests, 24 hours&apos; notice is ideal. For weddings, office celebrations, and events over 50 guests, please contact us at least 3–5 days ahead so we can reserve dedicated degs and warmers.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button type="button" class="faq-question">
+                            <span>Are your meats 100% Halal and do you offer vegan biryani options?</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>All chicken, lamb, and goat cuts served across every Biryani House branch are 100% HMC-certified Halal. We also prepare our Subz Dum Biryani and Jackfruit Kathal Biryani in dedicated vegetarian vessels using pure plant-based oils on request.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="footer-placeholder"></div>
+    <script src="components.js"></script>
+    <script>
+        (function initContactPage() {
+            // Highlight current day in Operating Hours table & display kitchen status
+            const rows = document.querySelectorAll('#hours-table-body tr[data-day]');
+            const now = new Date();
+            const today = String(now.getDay());
+            const hour = now.getHours();
+            const statusEl = document.getElementById('hours-live-status');
+
+            rows.forEach((row) => {
+                if (row.dataset.day === today) {
+                    row.classList.add('is-today');
+                    const dayCell = row.querySelector('td:first-child');
+                    if (dayCell && !dayCell.querySelector('.today-tag')) {
+                        const tag = document.createElement('span');
+                        tag.className = 'today-tag';
+                        tag.textContent = 'Today';
+                        dayCell.appendChild(tag);
+                    }
+                }
+            });
+
+            if (statusEl) {
+                const isOpen = hour >= 11 && hour < 23;
+                statusEl.innerHTML = isOpen
+                    ? '<i class="fa-solid fa-circle-check"></i><span>Open Today — Fresh Dum Batches Serving Now</span>'
+                    : '<i class="fa-regular fa-clock"></i><span>Kitchen Opens at 11:30 AM — Pre-Orders Welcome</span>';
+            }
+
+            // Contact form handling
+            const form = document.getElementById('contact-form');
+            const feedback = document.getElementById('contact-form-feedback');
+            const feedbackText = document.getElementById('contact-feedback-text');
+
+            if (form && feedback && feedbackText) {
+                form.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    if (!form.checkValidity()) {
+                        form.reportValidity();
+                        return;
+                    }
+                    const nameVal = document.getElementById('contact-name').value.trim();
+                    feedbackText.textContent = `Thank you, ${nameVal || 'Guest'}! Your enquiry has been sent to our hospitality desk.`;
+                    feedback.classList.add('visible');
+                    form.reset();
+                });
+            }
+        })();
+    </script>
+</body>
+</html>

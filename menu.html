@@ -1,0 +1,1728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Menu — Biryani House & Takeaway</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ─── MENU PAGE STYLES ───────────────────────────────── */
+        .section-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .section-header .section-label {
+            justify-content: center;
+        }
+
+        /* 1. MENU HERO */
+        .hero-section.menu-hero {
+            position: relative;
+            min-height: 460px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 96px 0 84px;
+            overflow: hidden;
+            background: var(--secondary-dark);
+            color: #FAFAF9;
+        }
+
+        .menu-hero-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            opacity: 0.34;
+            transform: scale(1.03);
+            z-index: 0;
+        }
+
+        .menu-hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                180deg,
+                rgba(12, 10, 9, 0.82) 0%,
+                rgba(28, 25, 23, 0.68) 50%,
+                rgba(12, 10, 9, 0.90) 100%
+            );
+            z-index: 0;
+        }
+
+        .menu-hero .hero-theme-bg {
+            z-index: 1;
+        }
+
+        .menu-hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 760px;
+            margin: 0 auto;
+        }
+
+        .menu-hero .section-label {
+            color: #FDE68A;
+            background: rgba(185, 28, 28, 0.28);
+            border: 1px solid rgba(253, 230, 138, 0.25);
+            padding: 6px 16px;
+            border-radius: var(--radius-full);
+            margin-bottom: 20px;
+        }
+
+        .menu-hero h1 {
+            color: #FFFFFF;
+            font-weight: 600;
+            margin-bottom: 18px;
+            letter-spacing: -0.01em;
+        }
+
+        .menu-hero-subtitle {
+            color: #E7E5E4;
+            font-size: 1.08rem;
+            font-weight: 400;
+            max-width: 620px;
+            margin: 0 auto 30px;
+            line-height: 1.75;
+        }
+
+        .menu-hero-actions {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .menu-hero .btn-secondary {
+            color: #FAFAF9;
+            border-color: rgba(255, 255, 255, 0.35);
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .menu-hero .btn-secondary:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #FFFFFF;
+        }
+
+        .menu-hero-meta {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 28px;
+            flex-wrap: wrap;
+            margin-top: 36px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.14);
+        }
+
+        .menu-hero-meta-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #D6D3D1;
+        }
+
+        .menu-hero-meta-item i {
+            color: var(--accent-light);
+        }
+
+        /* 2. MENU CATEGORIES / FILTER */
+        .menu-filter-section {
+            padding: 36px 0;
+            background: var(--bg-section-alt);
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .menu-filter-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .menu-filter-title {
+            font-family: var(--font-heading);
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .menu-filter-note {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+        }
+
+        .menu-tabs-bar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .menu-tab {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 22px;
+            border-radius: var(--radius-full);
+            font-family: var(--font-body);
+            font-size: 0.88rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            transition: all var(--transition-fast);
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .menu-tab:hover {
+            color: var(--primary);
+            border-color: var(--primary);
+            transform: translateY(-1px);
+        }
+
+        .menu-tab.active {
+            background: var(--primary);
+            color: #FFFFFF;
+            border-color: var(--primary);
+            box-shadow: var(--shadow-primary);
+        }
+
+        /* 3. MENU GRID */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        .menu-card {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .menu-card-media {
+            position: relative;
+            overflow: hidden;
+            height: 225px;
+            background: var(--bg-section-alt);
+        }
+
+        .menu-card-media .card-img {
+            height: 100%;
+            width: 100%;
+            object-fit: cover;
+            transition: transform var(--transition-slow);
+        }
+
+        .menu-card:hover .menu-card-media .card-img {
+            transform: scale(1.06);
+        }
+
+        .menu-card-badge-wrap {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            z-index: 2;
+        }
+
+        [dir="rtl"] .menu-card-badge-wrap {
+            left: auto;
+            right: 14px;
+        }
+
+        .menu-card-badge-wrap .badge {
+            background: rgba(28, 25, 23, 0.86);
+            color: #FAFAF9;
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+        }
+
+        .menu-card-body {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            text-align: center;
+        }
+
+        .menu-card-top {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .menu-card-price {
+            font-family: var(--font-heading);
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .menu-card .card-text {
+            margin-bottom: 18px;
+            flex: 1;
+        }
+
+        .spice-meter {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 8px 14px;
+            border-radius: var(--radius-full);
+            background: var(--bg-section-alt);
+            border: 1px solid var(--border-light);
+            margin: 0 auto 18px;
+        }
+
+        .spice-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--text-muted);
+        }
+
+        .spice-icons {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.82rem;
+        }
+
+        .spice-icons .chili-on {
+            color: var(--primary);
+            opacity: 1;
+        }
+
+        .spice-icons .chili-off {
+            color: var(--text-muted);
+            opacity: 0.26;
+        }
+
+        .menu-card-footer {
+            margin-top: auto;
+        }
+
+        /* 4. CHEF'S RECOMMENDATION */
+        .chef-feature-card {
+            display: grid;
+            grid-template-columns: 1.05fr 1fr;
+            gap: 0;
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .chef-feature-media {
+            position: relative;
+            min-height: 480px;
+            overflow: hidden;
+        }
+
+        .chef-feature-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform var(--transition-slow);
+        }
+
+        .chef-feature-card:hover .chef-feature-media img {
+            transform: scale(1.04);
+        }
+
+        .chef-pick-tag {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border-radius: var(--radius-full);
+            background: rgba(28, 25, 23, 0.88);
+            color: #FAFAF9;
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+        }
+
+        [dir="rtl"] .chef-pick-tag {
+            left: auto;
+            right: 20px;
+        }
+
+        .chef-pick-tag i {
+            color: var(--accent-light);
+        }
+
+        .chef-feature-content {
+            padding: 44px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .chef-feature-header {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+
+        .chef-feature-title {
+            font-size: clamp(1.6rem, 2.5vw, 2.15rem);
+            font-weight: 600;
+        }
+
+        .chef-feature-price {
+            font-family: var(--font-heading);
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .chef-feature-desc {
+            font-size: 0.96rem;
+            margin-bottom: 24px;
+        }
+
+        .chef-ingredients-title {
+            font-family: var(--font-body);
+            font-size: 0.78rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .chef-ingredients-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px 18px;
+            margin-bottom: 26px;
+        }
+
+        .chef-ingredient-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.88rem;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .chef-ingredient-item i {
+            color: var(--primary);
+            font-size: 0.78rem;
+            flex-shrink: 0;
+        }
+
+        .chef-nutrition-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            padding: 16px;
+            border-radius: var(--radius-lg);
+            background: var(--bg-section-alt);
+            border: 1px solid var(--border-light);
+            margin-bottom: 28px;
+            text-align: center;
+        }
+
+        .nutrition-stat-value {
+            display: block;
+            font-family: var(--font-heading);
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .nutrition-stat-label {
+            display: block;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .chef-feature-actions {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        /* 5. COMBO DEALS */
+        .combo-card {
+            position: relative;
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: all var(--transition-base);
+            box-shadow: var(--shadow-card);
+        }
+
+        .combo-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-card-hover);
+        }
+
+        .combo-card.combo-featured {
+            border-color: var(--primary);
+            box-shadow: 0 10px 30px rgba(185, 28, 28, 0.14);
+        }
+
+        .combo-visual {
+            position: relative;
+            height: 185px;
+            overflow: hidden;
+        }
+
+        .combo-visual img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform var(--transition-slow);
+        }
+
+        .combo-card:hover .combo-visual img {
+            transform: scale(1.06);
+        }
+
+        .combo-visual-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(12, 10, 9, 0.15) 0%, rgba(12, 10, 9, 0.78) 100%);
+        }
+
+        .combo-savings-badge {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            z-index: 2;
+        }
+
+        [dir="rtl"] .combo-savings-badge {
+            right: auto;
+            left: 14px;
+        }
+
+        .combo-savings-badge .badge-gold {
+            background: var(--accent);
+            color: #FFFFFF;
+        }
+
+        .combo-visual-title {
+            position: absolute;
+            bottom: 14px;
+            left: 20px;
+            right: 20px;
+            z-index: 2;
+            text-align: center;
+        }
+
+        .combo-visual-title h3 {
+            color: #FFFFFF;
+            font-size: 1.45rem;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .combo-serves {
+            font-size: 0.78rem;
+            font-weight: 500;
+            color: #FDE68A;
+            text-transform: uppercase;
+            letter-spacing: 1.4px;
+        }
+
+        .combo-body {
+            padding: 26px 24px 28px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            text-align: center;
+        }
+
+        .combo-pricing {
+            display: flex;
+            align-items: baseline;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            padding-bottom: 18px;
+            border-bottom: 1px dashed var(--border-color);
+        }
+
+        .combo-price-now {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .combo-price-was {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            text-decoration: line-through;
+        }
+
+        .combo-items-list {
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+            margin-bottom: 26px;
+            flex: 1;
+        }
+
+        [dir="rtl"] .combo-items-list {
+            text-align: right;
+        }
+
+        .combo-items-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .combo-items-list i {
+            color: var(--primary);
+            margin-top: 4px;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+        }
+
+        /* 6. DIETARY INFO */
+        .dietary-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-lg);
+            padding: 32px 24px;
+            text-align: center;
+            transition: all var(--transition-base);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .dietary-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-card-hover);
+            border-color: var(--primary);
+        }
+
+        .dietary-icon-circle {
+            width: 64px;
+            height: 64px;
+            border-radius: var(--radius-full);
+            background: rgba(185, 28, 28, 0.08);
+            border: 1px solid rgba(185, 28, 28, 0.18);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.45rem;
+            margin-bottom: 20px;
+            transition: all var(--transition-base);
+        }
+
+        html.dark .dietary-icon-circle {
+            background: rgba(239, 68, 68, 0.12);
+            border-color: rgba(239, 68, 68, 0.25);
+        }
+
+        .dietary-card:hover .dietary-icon-circle {
+            background: var(--primary);
+            color: #FFFFFF;
+            border-color: var(--primary);
+        }
+
+        .dietary-card h4 {
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .dietary-card p {
+            font-size: 0.88rem;
+            line-height: 1.65;
+        }
+
+        /* ORDER TRAY TOAST */
+        .order-toast {
+            position: fixed;
+            bottom: 28px;
+            left: 50%;
+            transform: translateX(-50%) translateY(120px);
+            background: var(--secondary);
+            color: #FAFAF9;
+            padding: 12px 22px;
+            border-radius: var(--radius-full);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: var(--shadow-xl);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.88rem;
+            font-weight: 500;
+            z-index: 950;
+            opacity: 0;
+            pointer-events: none;
+            transition: all var(--transition-base);
+        }
+
+        .order-toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+            pointer-events: auto;
+        }
+
+        .order-toast i {
+            color: var(--accent-light);
+        }
+
+        .order-toast-link {
+            color: #FDE68A;
+            font-weight: 600;
+            text-decoration: underline;
+        }
+
+        /* ─── RESPONSIVE ADJUSTMENTS ─────────────────────────── */
+        @media (max-width: 1024px) {
+            .menu-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 22px;
+            }
+
+            .chef-feature-card {
+                grid-template-columns: 1fr;
+            }
+
+            .chef-feature-media {
+                min-height: 320px;
+            }
+
+            .chef-feature-content {
+                padding: 34px 28px;
+                text-align: center;
+            }
+
+            .chef-feature-header {
+                justify-content: center;
+            }
+
+            .chef-ingredients-grid {
+                max-width: 480px;
+                margin-left: auto;
+                margin-right: auto;
+                text-align: left;
+            }
+
+            [dir="rtl"] .chef-ingredients-grid {
+                text-align: right;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-section.menu-hero {
+                min-height: 400px;
+                padding: 72px 0 64px;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .chef-ingredients-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .chef-nutrition-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 14px;
+            }
+
+            .chef-feature-content {
+                padding: 28px 20px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .menu-tab {
+                padding: 8px 14px;
+                font-size: 0.8rem;
+            }
+
+            .menu-hero-meta {
+                gap: 14px;
+            }
+
+            .order-toast {
+                width: calc(100% - 24px);
+                justify-content: center;
+                text-align: center;
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="navbar-placeholder"></div>
+
+    <main>
+        <!-- 1. MENU HERO -->
+        <section class="hero-section menu-hero">
+            <img src="assets/images/banner/menu-hero-banner.jpg" alt="Authentic regional biryani feast spread" class="menu-hero-bg">
+            <div class="menu-hero-overlay" aria-hidden="true"></div>
+            <div class="container menu-hero-content fade-up">
+                <span class="section-label"><i class="fa-solid fa-fire"></i> REGIONAL HERITAGE</span>
+                <h1>Our Menu</h1>
+                <p class="menu-hero-subtitle">
+                    Explore India's grand biryani traditions crafted in small batches—from fiery Hyderabadi Kacchi Dum and royal Lucknowi Pukhtan to aromatic Kolkata heritage and coastal Malabar pots.
+                </p>
+                <div class="menu-hero-actions">
+                    <a href="#menu-catalog" class="btn btn-primary btn-lg">
+                        <i class="fa-solid fa-bowl-food"></i>
+                        <span>Browse By Style</span>
+                    </a>
+                    <a href="#combo-deals" class="btn btn-secondary btn-lg">
+                        <i class="fa-solid fa-tags"></i>
+                        <span>View Combo Deals</span>
+                    </a>
+                </div>
+                <div class="menu-hero-meta">
+                    <span class="menu-hero-meta-item"><i class="fa-solid fa-clock"></i> Slow-Cooked Dum Daily</span>
+                    <span class="menu-hero-meta-item"><i class="fa-solid fa-award"></i> 100% Zabiha Halal</span>
+                    <span class="menu-hero-meta-item"><i class="fa-solid fa-truck"></i> Hot Takeaway & Delivery</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. MENU CATEGORIES / FILTER -->
+        <section class="menu-filter-section" id="menu-catalog" aria-label="Biryani Style Categories">
+            <div class="container">
+                <div class="menu-filter-header fade-up">
+                    <h2 class="menu-filter-title">Filter by Regional Style</h2>
+                    <p class="menu-filter-note">Select a culinary region below to explore our slow-steamed biryanis and traditional accompaniments.</p>
+                </div>
+                <div class="menu-tabs-bar fade-up" role="tablist" aria-label="Menu style filter">
+                    <button class="menu-tab active" data-category="all" role="tab" aria-selected="true">
+                        <i class="fa-solid fa-utensils"></i>
+                        <span>All</span>
+                    </button>
+                    <button class="menu-tab" data-category="hyderabadi" role="tab" aria-selected="false">
+                        <i class="fa-solid fa-fire"></i>
+                        <span>Hyderabadi</span>
+                    </button>
+                    <button class="menu-tab" data-category="lucknowi" role="tab" aria-selected="false">
+                        <i class="fa-solid fa-crown"></i>
+                        <span>Lucknowi</span>
+                    </button>
+                    <button class="menu-tab" data-category="kolkata" role="tab" aria-selected="false">
+                        <i class="fa-solid fa-leaf"></i>
+                        <span>Kolkata</span>
+                    </button>
+                    <button class="menu-tab" data-category="malabar" role="tab" aria-selected="false">
+                        <i class="fa-solid fa-pepper-hot"></i>
+                        <span>Malabar</span>
+                    </button>
+                    <button class="menu-tab" data-category="sides" role="tab" aria-selected="false">
+                        <i class="fa-solid fa-bowl-rice"></i>
+                        <span>Sides &amp; Accompaniments</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. MENU GRID -->
+        <section class="section">
+            <div class="container">
+                <div class="section-header fade-up">
+                    <span class="section-label"><i class="fa-solid fa-bowl-food"></i> HANDI &amp; DUM SELECTION</span>
+                    <h2 class="section-title">Signature Biryanis &amp; Sides</h2>
+                    <p class="section-desc">Each handi is sealed fresh to lock in aromatic saffron, aged long-grain basmati, and slow-roasted whole spices.</p>
+                </div>
+
+                <div class="menu-grid stagger">
+                    <!-- Hyderabadi 1 -->
+                    <article class="card menu-card fade-up" data-category="hyderabadi">
+                        <div class="menu-card-media">
+                            <div class="menu-card-badge-wrap">
+                                <span class="badge">Hyderabadi</span>
+                            </div>
+                            <img src="assets/images/placeholders/menu-01-hyderabadi-kacchi-mutton-dum-biryani.svg" alt="Hyderabadi Kacchi Mutton Dum Biryani" class="card-img">
+                        </div>
+                        <div class="menu-card-body">
+                            <div class="menu-card-top">
+                                <h3 class="card-title">Hyderabadi Kacchi Mutton Dum</h3>
+                                <span class="menu-card-price">$18.99</span>
+                            </div>
+                            <p class="card-text">Tender goat shoulder marinated overnight in yogurt, fried shallots, and mint, slow-steamed raw beneath saffron-infused aged basmati.</p>
+                            <div class="spice-meter" aria-label="Spice level 4 out of 5">
+                                <span class="spice-label">Spice</span>
+                                <span class="spice-icons">
+                                    <i class="fa-solid fa-pepper-hot chili-on"></i>
+                                    <i class="fa-solid fa-pepper-hot chili-on"></i>
+                                    <i class="fa-solid fa-pepper-hot chili-on"></i>
+                                    <i class="fa-solid fa-pepper-hot chili-on"></i>
+                                    <i class="fa-solid fa-pepper-hot chili-off"></i>
+                                </span>
+                            </div>
+                            <div class="menu-card-footer">
+                                <button type="button" class="btn btn-primary btn-sm w-full add-to-order-btn" data-dish="Hyderabadi Kacchi Mutton Dum" data-price="$18.99">
+                                    <i class="fa-solid fa-bag-shopping"></i>
+                                    <span>Add to Order</span>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Hyderabadi 2 -->
+                    <article class="card menu-card fade-up" data-category="hyderabadi">
+                        <div class="menu-card-media">
+                            <div class="menu-card-badge-wrap">
+                                <span class="badge">Hyderabadi</span>
+                            </div>
+                            <img src="assets/images/placeholders/menu-02-zafrani-chicken-dum-biryani.svg" alt="Zafrani Chicken Dum Biryani" class="card-img">
+                        </div>
+                        <div class="menu-card-body">
+                            <div class="menu-card-top">
+                                <h3 class="card-title">Zafrani Chicken Dum Biryani</h3>
+                                <span class="menu-card-price">$16.49</span>
+                            </div>
+                            <p class="card-text">Succulent bone-in chicken marinated with green chili paste, stone flower, and Kashmiri saffron, sealed in dough and cooked on glowing embers.</p>
+                            <div class="spice-meter" aria-label="Spice level 3 out of 5">
+                                <span class="spice-label">Spice</span>
+                                <span class="spice-icons">
+                                    <i class="fa-solid fa-pepper-hot chili-on"></i>
+                                    <i class="fa-solid fa-pepper-hot chili-on"></i>
+                                    <i class="fa-solid fa-pepper-hot chili-on"></i>
+                                    <i class="fa-solid fa-pepper-hot chili-off"></i>
+                                    <i class="fa-solid fa-pepper-hot chili-off"></i>
+                                </span>
+                            </div>
+                            <div class="menu-card-footer">
+                                <button type="button" class="btn btn-primary btn-sm w-full add-to-order-btn" data-dish="Zafrani Chicken Dum Biryani" data-price="$16.49">
+                                    <i class="fa-solid fa-bag-shopping"></i>
+                                    <span>Add to Order</span>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Hyderabadi 3 -->
+                    <article class="card menu-card fade-up" data-category="hyderabadi">
+                        <div class="menu-card-media">
+                            <div class="menu-card-badge-wrap">
+                                <span class="badge">Hyderabadi</span>
+                            </div>
+                            <img src="assets/images/placeholders/menu-03-subz-nizami-handi-biryani.svg" alt="Subz Nizami Handi Biryani" class="card-img">
+                        </div>
+                        <div class="menu-card-body">
+                            <div class="menu-card-top">
+                                <h3 class="card-title">Subz Nizami Handi Biryani</h3>
+                                <span class="menu-card-price">$14.49</span>
+                            </div>
+                            <p class="card-text">Charred paneer cubes, French beans, carrots, and toasted cashews layered with aromatic Deccan spices and crisp birista.</p>
+                            <div class="spice-meter" aria-label="Spice level 3 out of 5">
+                                <span class="spice-label">Spice</span>
+                                <span class="spice-icons">
+                                    <i class="fa-solid fa-pepper-hot chili-on"></i>
+                                    <i class="fa-solid fa-pepper-hot chili-on"></i>
+                                    <i class="fa-solid fa-pepper-hot chili-on"></i>
+                                    <i class="fa-solid fa-pepper-hot chili-off"></i>
+                                    <i class="fa-solid fa-pepper-hot chili-off"></i>
+                                </span>
+                            </div>
+                            <div class="menu-card-footer">
+                                <button type="button" class="btn btn-primary btn-sm w-full add-to-order-btn" data-dish="Subz Nizami Handi Biryani" data-price="$14.49">
+                                    <i class="fa-solid fa-bag-shopping"></i>
+                                    <span>Add to Order</span>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Lucknowi 1 -->
+                    <article class="card menu-card fade-up" data-category="lucknowi">
+                        <div class="menu-card-media">
+                            <div class="menu-card-badge-wrap">
+                                <span class="badge">Lucknowi</span>
+                            </div>
+                            <img src="assets/images/placeholders/menu-04-awadhi-gosht-pukhtan-biryani.svg" alt="Awadhi Gosht Pukhtan Biryani" class="card-img">
+                        </div>
+                        <div class="menu-card-body">
+                            <div class="menu-card-top">
+                                <h3 class="card-title">Awadhi Gosht Pukhtan Biryani</h3>
+                                <span class="menu-card-price">$19.49</span>
+                            </div>
+                            <p class="card-text">Slow-braised lamb finished in fragrant yakhni stock, kewra water, rose petals, and a velvety nutmeg-mace spice bouquet.</p>
+                            <div class="spice-meter" aria-label="Spice level 2 out of 5">
+                                <span class="spice-label">Spice</span>
+                                <span class="spice-icons">
+                                    <i class="fa-solid fa-pepper-hot chili-on"></i>
+                                    <i class="fa-solid fa-pepper-hot chili-on"></i>
+                                    <i class="fa-solid fa-pepper-hot chili-off"></i>
+                                    <i class="fa-solid fa-pepper-hot chili-off"></i>
+                                    <i class="fa-solid fa-pepper-hot chili-off"></i>
+                                </span>
+                            </div>
+                            <div class="menu-card-footer">
+                                <button type="button" class="btn btn-primary btn-sm w-full add-to-order-btn" data-dish="Awadhi Gosht Pukhtan Biryani" data-price="$19.49">
+                                    <i class="fa-solid fa-bag-shopping"></i>
+                                    <span>Add to Order</span>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Lucknowi 2 -->
+                    <article class="card menu-card fade-up" data-category="lucknowi">
+                        <div class="menu-card-media">
+                            <div class="menu-card-badge-wrap">
+                                <span class="badge">Lucknowi</span>
+                            </div>
+                            <img src="assets/images/placeholders/menu-05-lucknowi-murgh-yakhni-biryani.svg" alt="Lucknowi Murgh Yakhni Biryani" class="card-img">
+                        </div>
+                        <div class="menu-card-body">
+                            <div class="menu-card-top">
+                                <h3 class="card-title">Lucknowi Murgh Yakhni Biryani</h3>
+                                <span class="menu-card-price">$16.99</span>
+                            </div>
+                            <p class="card-text">Delicately poached chicken infused with green cardamom, cloves, and golden saffron milk for a subtle, melt-in-mouth royal finish.</p>
+                            <div class="spice-meter" aria-label="Spice level 2 out of 5">
+                                <span class="spice-label">Spice</span>
+                                <span class="spice-icons">
+                                    <i class="fa-solid fa-pepper-hot chili-on"></i>
+                                    <i class="fa-solid fa-pepper-hot chili-on"></i>
+                                    <i class="fa-solid fa-pepper-hot chili-off"></i>
+                                    <i class="fa-solid fa-pepper-hot chili-off"></i>
+                                    <i class="fa-solid fa-pepper-hot chili-off"></i>
+                                </span>
+                            </div>
+                            <div class="menu-card-footer">
+                                <button type="button" class="btn btn-primary btn-sm w-full add-to-order-btn" data-dish="Lucknowi Murgh Yakhni Biryani" data-price="$16.99">
+                                    <i class="fa-solid fa-bag-shopping"></i>
+                                    <span>Add to Order</span>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Lucknowi 3 -->
+                    <article class="card menu-card fade-up" data-category="lucknowi">
+                        <div class="menu-card-media">
+                            <div class="menu-card-badge-wrap">
+                                <span class="badge">Lucknowi</span>
+                            </div>
+                            <img src="assets/images/placeholders/menu-06-nawab-kathal-mushroom-biryani.svg" alt="Nawab Kathal & Mushroom Biryani" class="card-img">
+                        </div>
+                        <div class="menu-card-body">
+                            <div class="menu-card-top">
+                                <h3 class="card-title">Nawab Kathal &amp; Mushroom Biryani</h3>
+                                <span class="menu-card-price">$15.49</span>
+                            </div>
+                            <p class="card-text">Tender young jackfruit and cremini mushrooms slow-braised in aromatic cashew-saffron stock and steamed under fluffy basmati.</p>
+                            <div class="spice-meter" aria-label="Spice level 2 out of 5">
+                                <span class="spice-label">Spice</span>
+                                <span class="spice-icons">
+                                    <i class="fa-solid fa-pepper-hot chili-on"></i>
+                                    <i class="fa-solid fa-pepper-hot chili-on"></i>
+                                    <i class="fa-solid fa-pepper-hot chili-off"></i>
+                                    <i class="fa-solid fa-pepper-hot chili-off"></i>
+                                    <i class="fa-solid fa-pepper-hot chili-off"></i>
+                                </span>
+                            </div>
+                            <div class="menu-card-footer">
+                                <button type="button" class="btn btn-primary btn-sm w-full add-to-order-btn" data-dish="Nawab Kathal & Mushroom Biryani" data-price="$15.49">
+                                    <i class="fa-solid fa-bag-shopping"></i>
+                                    <span>Add to Order</span>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Kolkata 1 -->
+                    <article class="card menu-card fade-up" data-category="kolkata">
+                        <div class="menu-card-media">
+                            <div class="menu-card-badge-wrap">
+                                <span class="badge">Kolkata</span>
+                            </div>
+                            <img src="assets/images/img/kolkata-biryani.jpg" alt="Kolkata Royal Mutton Biryani" class="card-img">
+                        </div>
+                        <div class="menu-card-body">
+                            <div class="menu-card-top">
+                                <h3 class="card-title">Kolkata Royal Mutton Biryani</h3>
+                                <span class="menu-card-price">$18.49</span>
+                            </div>
+                            <p class="card-text">Light, fragrant basmati paired with fall-off-the-bone mutton, a saffron-soaked golden potato, boiled egg, and delicate mitha attar.</p>
+                            <div class="spice-meter" aria-label="Spice level 2 out of 5">
+                                <span class="spice-label">Spice</span>
+                                <span class="spice-icons">
+                                    <i class="fa-solid fa-pepper-hot chili-on"></i>
+                                    <i class="fa-solid fa-pepper-hot chili-on"></i>
+                                    <i class="fa-solid fa-pepper-hot chili-off"></i>
+                                    <i class="fa-solid fa-pepper-hot chili-off"></i>
+                                    <i class="fa-solid fa-pepper-hot chili-off"></i>
+                                </span>
+                            </div>
+                            <div class="menu-card-footer">
+                                <button type="button" class="btn btn-primary btn-sm w-full add-to-order-btn" data-dish="Kolkata Royal Mutton Biryani" data-price="$18.49">
+                                    <i class="fa-solid fa-bag-shopping"></i>
+                                    <span>Add to Order</span>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Kolkata 2 -->
+                    <article class="card menu-card fade-up" data-category="kolkata">
+                        <div class="menu-card-media">
+                            <div class="menu-card-badge-wrap">
+                                <span class="badge">Kolkata</span>
+                            </div>
+                            <img src="assets/images/placeholders/menu-07-calcutta-heritage-chicken-biryani.svg" alt="Calcutta Heritage Chicken Biryani" class="card-img">
+                        </div>
+                        <div class="menu-card-body">
+                            <div class="menu-card-top">
+                                <h3 class="card-title">Calcutta Heritage Chicken Biryani</h3>
+                                <span class="menu-card-price">$15.99</span>
+                            </div>
+                            <p class="card-text">Juicy chicken legs marinated with caramelized shallots and nutmeg, layered with spiced chandramukhi potato and rose-kissed rice.</p>
+                            <div class="spice-meter" aria-label="Spice level 2 out of 5">
+                                <span class="spice-label">Spice</span>
+                                <span class="spice-icons">
+                                    <i class="fa-solid fa-pepper-hot chili-on"></i>
+                                    <i class="fa-solid fa-pepper-hot chili-on"></i>
+                                    <i class="fa-solid fa-pepper-hot chili-off"></i>
+                                    <i class="fa-solid fa-pepper-hot chili-off"></i>
+                                    <i class="fa-solid fa-pepper-hot chili-off"></i>
+                                </span>
+                            </div>
+                            <div class="menu-card-footer">
+                                <button type="button" class="btn btn-primary btn-sm w-full add-to-order-btn" data-dish="Calcutta Heritage Chicken Biryani" data-price="$15.99">
+                                    <i class="fa-solid fa-bag-shopping"></i>
+                                    <span>Add to Order</span>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Kolkata 3 -->
+                    <article class="card menu-card fade-up" data-category="kolkata">
+                        <div class="menu-card-media">
+                            <div class="menu-card-badge-wrap">
+                                <span class="badge">Kolkata</span>
+                            </div>
+                            <img src="assets/images/placeholders/menu-08-bengal-paneer-aloo-dum-biryani.svg" alt="Bengal Paneer & Aloo Dum Biryani" class="card-img">
+                        </div>
+                        <div class="menu-card-body">
+                            <div class="menu-card-top">
+                                <h3 class="card-title">Bengal Paneer &amp; Aloo Dum Biryani</h3>
+                                <span class="menu-card-price">$14.99</span>
+                            </div>
+                            <p class="card-text">Soft malai paneer and golden spiced baby potatoes nestled in gently sweetened, aromatic long-grain basmati with ghee.</p>
+                            <div class="spice-meter" aria-label="Spice level 1 out of 5">
+                                <span class="spice-label">Spice</span>
+                                <span class="spice-icons">
+                                    <i class="fa-solid fa-pepper-hot chili-on"></i>
+                                    <i class="fa-solid fa-pepper-hot chili-off"></i>
+                                    <i class="fa-solid fa-pepper-hot chili-off"></i>
+                                    <i class="fa-solid fa-pepper-hot chili-off"></i>
+                                    <i class="fa-solid fa-pepper-hot chili-off"></i>
+                                </span>
+                            </div>
+                            <div class="menu-card-footer">
+                                <button type="button" class="btn btn-primary btn-sm w-full add-to-order-btn" data-dish="Bengal Paneer & Aloo Dum Biryani" data-price="$14.99">
+                                    <i class="fa-solid fa-bag-shopping"></i>
+                                    <span>Add to Order</span>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Malabar 1 -->
+                    <article class="card menu-card fade-up" data-category="malabar">
+                        <div class="menu-card-media">
+                            <div class="menu-card-badge-wrap">
+                                <span class="badge">Malabar</span>
+                            </div>
+                            <img src="assets/images/img/malabar-biryani.jpg" alt="Thalassery Malabar Prawn Biryani" class="card-img">
+                        </div>
+                        <div class="menu-card-body">
+                            <div class="menu-card-top">
+                                <h3 class="card-title">Thalassery Malabar Prawn Biryani</h3>
+                                <span class="menu-card-price">$20.49</span>
+                            </div>
+                            <p class="card-text">Wild tiger prawns seared with Tellicherry black pepper, curry leaves, and coconut oil, folded into short-grain jeerakasala rice.</p>
+                            <div class="spice-meter" aria-label="Spice level 4 out of 5">
+                                <span class="spice-label">Spice</span>
+                                <span class="spice-icons">
+                                    <i class="fa-solid fa-pepper-hot chili-on"></i>
+                                    <i class="fa-solid fa-pepper-hot chili-on"></i>
+                                    <i class="fa-solid fa-pepper-hot chili-on"></i>
+                                    <i class="fa-solid fa-pepper-hot chili-on"></i>
+                                    <i class="fa-solid fa-pepper-hot chili-off"></i>
+                                </span>
+                            </div>
+                            <div class="menu-card-footer">
+                                <button type="button" class="btn btn-primary btn-sm w-full add-to-order-btn" data-dish="Thalassery Malabar Prawn Biryani" data-price="$20.49">
+                                    <i class="fa-solid fa-bag-shopping"></i>
+                                    <span>Add to Order</span>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Malabar 2 -->
+                    <article class="card menu-card fade-up" data-category="malabar">
+                        <div class="menu-card-media">
+                            <div class="menu-card-badge-wrap">
+                                <span class="badge">Malabar</span>
+                            </div>
+                            <img src="assets/images/placeholders/menu-09-malabar-kozhikode-chicken-biryani.svg" alt="Malabar Kozhikode Chicken Biryani" class="card-img">
+                        </div>
+                        <div class="menu-card-body">
+                            <div class="menu-card-top">
+                                <h3 class="card-title">Malabar Kozhikode Chicken Biryani</h3>
+                                <span class="menu-card-price">$16.99</span>
+                            </div>
+                            <p class="card-text">Coastal-spiced chicken roasted with shallots, fennel, and clarified butter, layered with fragrant kaima rice, cashews, and golden raisins.</p>
+                            <div class="spice-meter" aria-label="Spice level 3 out of 5">
+                                <span class="spice-label">Spice</span>
+                                <span class="spice-icons">
+                                    <i class="fa-solid fa-pepper-hot chili-on"></i>
+                                    <i class="fa-solid fa-pepper-hot chili-on"></i>
+                                    <i class="fa-solid fa-pepper-hot chili-on"></i>
+                                    <i class="fa-solid fa-pepper-hot chili-off"></i>
+                                    <i class="fa-solid fa-pepper-hot chili-off"></i>
+                                </span>
+                            </div>
+                            <div class="menu-card-footer">
+                                <button type="button" class="btn btn-primary btn-sm w-full add-to-order-btn" data-dish="Malabar Kozhikode Chicken Biryani" data-price="$16.99">
+                                    <i class="fa-solid fa-bag-shopping"></i>
+                                    <span>Add to Order</span>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Malabar 3 -->
+                    <article class="card menu-card fade-up" data-category="malabar">
+                        <div class="menu-card-media">
+                            <div class="menu-card-badge-wrap">
+                                <span class="badge">Malabar</span>
+                            </div>
+                            <img src="assets/images/placeholders/menu-10-kochi-spiced-kingfish-biryani.svg" alt="Kochi Spiced Kingfish Biryani" class="card-img">
+                        </div>
+                        <div class="menu-card-body">
+                            <div class="menu-card-top">
+                                <h3 class="card-title">Kochi Spiced Kingfish Biryani</h3>
+                                <span class="menu-card-price">$19.99</span>
+                            </div>
+                            <p class="card-text">Pan-seared marinated kingfish fillets layered over aromatic coastal kaima rice, toasted cashews, and crushed green chilies.</p>
+                            <div class="spice-meter" aria-label="Spice level 5 out of 5">
+                                <span class="spice-label">Spice</span>
+                                <span class="spice-icons">
+                                    <i class="fa-solid fa-pepper-hot chili-on"></i>
+                                    <i class="fa-solid fa-pepper-hot chili-on"></i>
+                                    <i class="fa-solid fa-pepper-hot chili-on"></i>
+                                    <i class="fa-solid fa-pepper-hot chili-on"></i>
+                                    <i class="fa-solid fa-pepper-hot chili-on"></i>
+                                </span>
+                            </div>
+                            <div class="menu-card-footer">
+                                <button type="button" class="btn btn-primary btn-sm w-full add-to-order-btn" data-dish="Kochi Spiced Kingfish Biryani" data-price="$19.99">
+                                    <i class="fa-solid fa-bag-shopping"></i>
+                                    <span>Add to Order</span>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Sides 1 -->
+                    <article class="card menu-card fade-up" data-category="sides">
+                        <div class="menu-card-media">
+                            <div class="menu-card-badge-wrap">
+                                <span class="badge">Sides</span>
+                            </div>
+                            <img src="https://images.unsplash.com/photo-1548943487-a2e4e43b4853?w=600&h=420&fit=crop" alt="Mirchi Ka Salan and Burhani Raita Duo" class="card-img">
+                        </div>
+                        <div class="menu-card-body">
+                            <div class="menu-card-top">
+                                <h3 class="card-title">Mirchi Ka Salan &amp; Raita Duo</h3>
+                                <span class="menu-card-price">$6.99</span>
+                            </div>
+                            <p class="card-text">Traditional roasted peanut, sesame, and tamarind chili gravy served alongside chilled roasted-garlic mint yogurt raita.</p>
+                            <div class="spice-meter" aria-label="Spice level 3 out of 5">
+                                <span class="spice-label">Spice</span>
+                                <span class="spice-icons">
+                                    <i class="fa-solid fa-pepper-hot chili-on"></i>
+                                    <i class="fa-solid fa-pepper-hot chili-on"></i>
+                                    <i class="fa-solid fa-pepper-hot chili-on"></i>
+                                    <i class="fa-solid fa-pepper-hot chili-off"></i>
+                                    <i class="fa-solid fa-pepper-hot chili-off"></i>
+                                </span>
+                            </div>
+                            <div class="menu-card-footer">
+                                <button type="button" class="btn btn-primary btn-sm w-full add-to-order-btn" data-dish="Mirchi Ka Salan & Raita Duo" data-price="$6.99">
+                                    <i class="fa-solid fa-bag-shopping"></i>
+                                    <span>Add to Order</span>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Sides 2 -->
+                    <article class="card menu-card fade-up" data-category="sides">
+                        <div class="menu-card-media">
+                            <div class="menu-card-badge-wrap">
+                                <span class="badge">Sides</span>
+                            </div>
+                            <img src="assets/images/img/kebab-platter.jpg" alt="Charcoal Chicken Tikka Platter" class="card-img">
+                        </div>
+                        <div class="menu-card-body">
+                            <div class="menu-card-top">
+                                <h3 class="card-title">Charcoal Chicken Tikka Platter</h3>
+                                <span class="menu-card-price">$12.49</span>
+                            </div>
+                            <p class="card-text">Smoky clay-oven chicken morsels glazed in Kashmiri chili, roasted cumin, and hung yogurt, served with pickled onions.</p>
+                            <div class="spice-meter" aria-label="Spice level 3 out of 5">
+                                <span class="spice-label">Spice</span>
+                                <span class="spice-icons">
+                                    <i class="fa-solid fa-pepper-hot chili-on"></i>
+                                    <i class="fa-solid fa-pepper-hot chili-on"></i>
+                                    <i class="fa-solid fa-pepper-hot chili-on"></i>
+                                    <i class="fa-solid fa-pepper-hot chili-off"></i>
+                                    <i class="fa-solid fa-pepper-hot chili-off"></i>
+                                </span>
+                            </div>
+                            <div class="menu-card-footer">
+                                <button type="button" class="btn btn-primary btn-sm w-full add-to-order-btn" data-dish="Charcoal Chicken Tikka Platter" data-price="$12.49">
+                                    <i class="fa-solid fa-bag-shopping"></i>
+                                    <span>Add to Order</span>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Sides 3 -->
+                    <article class="card menu-card fade-up" data-category="sides">
+                        <div class="menu-card-media">
+                            <div class="menu-card-badge-wrap">
+                                <span class="badge">Sides</span>
+                            </div>
+                            <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600&h=420&fit=crop" alt="Crispy Pyaz Bhaji and Mint Chutney" class="card-img">
+                        </div>
+                        <div class="menu-card-body">
+                            <div class="menu-card-top">
+                                <h3 class="card-title">Crispy Pyaz Bhaji &amp; Chutney</h3>
+                                <span class="menu-card-price">$6.49</span>
+                            </div>
+                            <p class="card-text">Golden chickpea-battered red onion fritters spiced with carom seeds and coriander, paired with fresh mint-tamarind chutney.</p>
+                            <div class="spice-meter" aria-label="Spice level 2 out of 5">
+                                <span class="spice-label">Spice</span>
+                                <span class="spice-icons">
+                                    <i class="fa-solid fa-pepper-hot chili-on"></i>
+                                    <i class="fa-solid fa-pepper-hot chili-on"></i>
+                                    <i class="fa-solid fa-pepper-hot chili-off"></i>
+                                    <i class="fa-solid fa-pepper-hot chili-off"></i>
+                                    <i class="fa-solid fa-pepper-hot chili-off"></i>
+                                </span>
+                            </div>
+                            <div class="menu-card-footer">
+                                <button type="button" class="btn btn-primary btn-sm w-full add-to-order-btn" data-dish="Crispy Pyaz Bhaji & Chutney" data-price="$6.49">
+                                    <i class="fa-solid fa-bag-shopping"></i>
+                                    <span>Add to Order</span>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. CHEF'S RECOMMENDATION -->
+        <section class="section section-alt">
+            <div class="container">
+                <div class="section-header fade-up">
+                    <span class="section-label"><i class="fa-solid fa-award"></i> CHEF'S RECOMMENDATION</span>
+                    <h2 class="section-title">Master Chef's Signature Handi</h2>
+                    <p class="section-desc">Prepared in limited clay-pot batches every evening by our Head Khansama using time-honored royal dum technique.</p>
+                </div>
+
+                <div class="chef-feature-card scale-in">
+                    <div class="chef-feature-media">
+                        <img src="assets/images/placeholders/menu-11-the-royal-nizam-24-hour-dum-handi.svg" alt="The Royal Nizam 24-Hour Dum Handi">
+                        <span class="chef-pick-tag">
+                            <i class="fa-solid fa-star"></i>
+                            <span>Chef's #1 Pick — Limited Daily Batch</span>
+                        </span>
+                    </div>
+
+                    <div class="chef-feature-content">
+                        <div class="chef-feature-header">
+                            <h3 class="chef-feature-title">The Royal Nizam's 24-Hour Dum Handi</h3>
+                            <span class="chef-feature-price">$24.99</span>
+                        </div>
+                        <p class="chef-feature-desc">
+                            Prime bone-in lamb shank marinated for 24 hours in raw papaya, hung curd, and freshly stone-ground potli masala, layered with two-year aged Dehraduni basmati, pure Kashmiri saffron threads, and hand-churned A2 ghee—sealed in earthenware until fork-tender.
+                        </p>
+
+                        <h4 class="chef-ingredients-title">Key Signature Ingredients</h4>
+                        <ul class="chef-ingredients-grid">
+                            <li class="chef-ingredient-item"><i class="fa-solid fa-check"></i> 24-Hour Marinated Lamb Shank</li>
+                            <li class="chef-ingredient-item"><i class="fa-solid fa-check"></i> 2-Year Aged Dehraduni Basmati</li>
+                            <li class="chef-ingredient-item"><i class="fa-solid fa-check"></i> Pampore Kashmiri Saffron Milk</li>
+                            <li class="chef-ingredient-item"><i class="fa-solid fa-check"></i> House-Roasted Potli Masala</li>
+                            <li class="chef-ingredient-item"><i class="fa-solid fa-check"></i> Slow-Caramelized Birista Shallots</li>
+                            <li class="chef-ingredient-item"><i class="fa-solid fa-check"></i> Smoked Burhani Raita &amp; Salan</li>
+                        </ul>
+
+                        <div class="chef-nutrition-grid" aria-label="Nutrition highlights">
+                            <div>
+                                <span class="nutrition-stat-value">740</span>
+                                <span class="nutrition-stat-label">Calories</span>
+                            </div>
+                            <div>
+                                <span class="nutrition-stat-value">42g</span>
+                                <span class="nutrition-stat-label">Protein</span>
+                            </div>
+                            <div>
+                                <span class="nutrition-stat-value">650g</span>
+                                <span class="nutrition-stat-label">Portion</span>
+                            </div>
+                            <div>
+                                <span class="nutrition-stat-value">24 hrs</span>
+                                <span class="nutrition-stat-label">Marinade</span>
+                            </div>
+                        </div>
+
+                        <div class="chef-feature-actions">
+                            <button type="button" class="btn btn-primary add-to-order-btn" data-dish="The Royal Nizam's 24-Hour Dum Handi" data-price="$24.99">
+                                <i class="fa-solid fa-bag-shopping"></i>
+                                <span>Order Chef's Pick — $24.99</span>
+                            </button>
+                            <a href="party-orders.html" class="btn btn-secondary">
+                                <i class="fa-solid fa-champagne-glasses"></i>
+                                <span>Book Family Handi</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. COMBO DEALS -->
+        <section class="section" id="combo-deals">
+            <div class="container">
+                <div class="section-header fade-up">
+                    <span class="section-label"><i class="fa-solid fa-gift"></i> VALUE FEAST BUNDLES</span>
+                    <h2 class="section-title">Curated Combo Deals</h2>
+                    <p class="section-desc">Complete dum biryani pairings bundled with starters, cooling raitas, and traditional beverages for effortless dining.</p>
+                </div>
+
+                <div class="grid-3 stagger">
+                    <!-- Combo 1 -->
+                    <article class="combo-card fade-up">
+                        <div class="combo-visual">
+                            <img src="assets/images/placeholders/menu-12-solo-feast-biryani-combo.svg" alt="Solo Feast Biryani Combo">
+                            <div class="combo-visual-overlay" aria-hidden="true"></div>
+                            <div class="combo-savings-badge">
+                                <span class="badge badge-gold">Save 15%</span>
+                            </div>
+                            <div class="combo-visual-title">
+                                <h3>Solo Feast</h3>
+                                <span class="combo-serves">Ideal for 1 Guest</span>
+                            </div>
+                        </div>
+                        <div class="combo-body">
+                            <div class="combo-pricing">
+                                <span class="combo-price-now">$21.99</span>
+                                <span class="combo-price-was">$25.99</span>
+                            </div>
+                            <ul class="combo-items-list">
+                                <li><i class="fa-solid fa-circle-check"></i><span>1 Regular Chicken, Paneer, or Veg Biryani of your choice</span></li>
+                                <li><i class="fa-solid fa-circle-check"></i><span>Mirchi Ka Salan &amp; Smoked Burhani Raita</span></li>
+                                <li><i class="fa-solid fa-circle-check"></i><span>2 Crispy Pyaz Bhajis with Mint Chutney</span></li>
+                                <li><i class="fa-solid fa-circle-check"></i><span>1 Chilled Mango Lassi or Masala Chaas</span></li>
+                            </ul>
+                            <button type="button" class="btn btn-secondary w-full add-to-order-btn" data-dish="Solo Feast Combo" data-price="$21.99">
+                                <i class="fa-solid fa-bag-shopping"></i>
+                                <span>Order Solo Feast</span>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Combo 2 -->
+                    <article class="combo-card combo-featured fade-up">
+                        <div class="combo-visual">
+                            <img src="assets/images/placeholders/menu-13-couple-s-delight-biryani-combo.svg" alt="Couple's Delight Biryani Combo">
+                            <div class="combo-visual-overlay" aria-hidden="true"></div>
+                            <div class="combo-savings-badge">
+                                <span class="badge badge-gold">Save 20%</span>
+                            </div>
+                            <div class="combo-visual-title">
+                                <h3>Couple's Delight</h3>
+                                <span class="combo-serves">Ideal for 2 Guests</span>
+                            </div>
+                        </div>
+                        <div class="combo-body">
+                            <div class="combo-pricing">
+                                <span class="combo-price-now">$42.99</span>
+                                <span class="combo-price-was">$53.99</span>
+                            </div>
+                            <ul class="combo-items-list">
+                                <li><i class="fa-solid fa-circle-check"></i><span>Any 2 Signature Biryanis (Mutton, Chicken, Prawn, or Veg)</span></li>
+                                <li><i class="fa-solid fa-circle-check"></i><span>1 Sharing Charcoal Chicken Tikka or Paneer Platter</span></li>
+                                <li><i class="fa-solid fa-circle-check"></i><span>Double Mirchi Ka Salan &amp; Cool Mint Raita</span></li>
+                                <li><i class="fa-solid fa-circle-check"></i><span>2 Warm Gulab Jamuns &amp; 2 Traditional Drinks</span></li>
+                            </ul>
+                            <button type="button" class="btn btn-primary w-full add-to-order-btn" data-dish="Couple's Delight Combo" data-price="$42.99">
+                                <i class="fa-solid fa-bag-shopping"></i>
+                                <span>Order Couple's Delight</span>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Combo 3 -->
+                    <article class="combo-card fade-up">
+                        <div class="combo-visual">
+                            <img src="assets/images/placeholders/menu-14-family-banquet-biryani-combo.svg" alt="Family Banquet Biryani Combo">
+                            <div class="combo-visual-overlay" aria-hidden="true"></div>
+                            <div class="combo-savings-badge">
+                                <span class="badge badge-gold">Save 25%</span>
+                            </div>
+                            <div class="combo-visual-title">
+                                <h3>Family Banquet</h3>
+                                <span class="combo-serves">Serves 4–5 Guests</span>
+                            </div>
+                        </div>
+                        <div class="combo-body">
+                            <div class="combo-pricing">
+                                <span class="combo-price-now">$79.99</span>
+                                <span class="combo-price-was">$106.99</span>
+                            </div>
+                            <ul class="combo-items-list">
+                                <li><i class="fa-solid fa-circle-check"></i><span>1 Sealed Family Dum Handi (Choice of Regional Style)</span></li>
+                                <li><i class="fa-solid fa-circle-check"></i><span>2 Full Appetizer Platters (Chicken Tikka &amp; Pyaz Bhaji)</span></li>
+                                <li><i class="fa-solid fa-circle-check"></i><span>Family Tubs of Salan, Burhani Raita &amp; Mint Chutney</span></li>
+                                <li><i class="fa-solid fa-circle-check"></i><span>4 Assorted Drinks &amp; Shahi Double Ka Meetha Tray</span></li>
+                            </ul>
+                            <button type="button" class="btn btn-secondary w-full add-to-order-btn" data-dish="Family Banquet Combo" data-price="$79.99">
+                                <i class="fa-solid fa-bag-shopping"></i>
+                                <span>Order Family Banquet</span>
+                            </button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. DIETARY INFO -->
+        <section class="section section-alt">
+            <div class="container">
+                <div class="section-header fade-up">
+                    <span class="section-label"><i class="fa-solid fa-shield-halved"></i> DIETARY STANDARDS</span>
+                    <h2 class="section-title">Thoughtfully Crafted For Every Table</h2>
+                    <p class="section-desc">Clear sourcing standards and customizable kitchen prep ensure every guest enjoys authentic biryani with peace of mind.</p>
+                </div>
+
+                <div class="grid-4 stagger">
+                    <div class="dietary-card fade-up">
+                        <div class="dietary-icon-circle">
+                            <i class="fa-solid fa-award"></i>
+                        </div>
+                        <h4>Halal Certified</h4>
+                        <p>100% Zabiha Halal poultry and lamb sourced from certified local farms, stored and prepared in strictly segregated kitchen stations.</p>
+                    </div>
+
+                    <div class="dietary-card fade-up">
+                        <div class="dietary-icon-circle">
+                            <i class="fa-solid fa-wheat-awn"></i>
+                        </div>
+                        <h4>Gluten-Free Options</h4>
+                        <p>All our regional biryanis, salan, and raitas are naturally gluten-free—crafted purely with aged rice, whole spices, and herbs.</p>
+                    </div>
+
+                    <div class="dietary-card fade-up">
+                        <div class="dietary-icon-circle">
+                            <i class="fa-solid fa-leaf"></i>
+                        </div>
+                        <h4>Vegan Biryanis</h4>
+                        <p>Vegetable and jackfruit biryanis can be steamed in cold-pressed sunflower oil instead of ghee, paired with dairy-free chutneys.</p>
+                    </div>
+
+                    <div class="dietary-card fade-up">
+                        <div class="dietary-icon-circle">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+                        <h4>Nut-Free Available</h4>
+                        <p>Cashew, almond, and peanut garnishes—including salan pairings—can be omitted with sanitized utensils upon allergy request.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. MENU FAQ -->
+        <section class="section">
+            <div class="container-narrow">
+                <div class="section-header fade-up">
+                    <span class="section-label"><i class="fa-solid fa-circle-question"></i> MENU QUESTIONS</span>
+                    <h2 class="section-title">Frequently Asked Questions</h2>
+                    <p class="section-desc">Everything you need to know about spice customization, regional grains, allergens, and takeaway handis.</p>
+                </div>
+
+                <div class="faq-list fade-up">
+                    <div class="faq-item active">
+                        <button class="faq-question" type="button">
+                            <span>Can I adjust the spice level of my biryani?</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Yes! While our regional styles have authentic baseline heat levels (Hyderabadi and Malabar tend to be bolder, while Lucknowi and Kolkata are aromatic and milder), you can request Mild, Medium, Spicy, or Extra Spicy when ordering. We balance heat using fresh green chilies and spice infusions without overpowering the saffron and rice.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question" type="button">
+                            <span>What type of rice and spices do you use?</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>For Hyderabadi, Lucknowi, and Kolkata biryanis, we use two-year aged extra-long-grain Dehraduni basmati rice so every grain remains light and separate. For our Malabar selections, we import authentic short-grain Kerala jeerakasala (kaima) rice. All masalas are roasted and stone-ground weekly in-house with zero artificial food coloring.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question" type="button">
+                            <span>How do you handle food allergens such as nuts, dairy, or shellfish?</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Please note any allergies in your order instructions or inform our staff before ordering. Our Mirchi Ka Salan contains peanuts and sesame, and several Lucknowi and Malabar biryanis are finished with cashews and ghee. We prepare nut-free, dairy-free, and shellfish-free portions in dedicated clean pans upon request.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question" type="button">
+                            <span>Are your biryanis available in boneless or vegan variations?</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Traditional dum biryanis are cooked bone-in for deeper marrow flavor, but boneless chicken and lamb options are available for most Hyderabadi and Kolkata dishes. Both the Subz Nizami Handi and Nawab Kathal Biryani can be made 100% vegan by substituting ghee with cold-pressed vegetable oil.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question" type="button">
+                            <span>How large is a single portion, and how should takeaway biryani be reheated?</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Each regular biryani serving weighs roughly 550g–650g and includes a side of raita and salan—generous enough for one hearty appetite. For takeaway reheating, sprinkle 1 tablespoon of water over the rice, cover tightly, and steam gently over low heat for 4–5 minutes (or microwave covered for 90 seconds) to preserve moisture.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question" type="button">
+                            <span>Do I need to pre-order the Chef's Recommendation or Family Banquet?</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>The Royal Nizam's 24-Hour Dum Handi is released in limited evening batches, so we recommend ordering early or reserving ahead on weekends. Family Banquets are prepared fresh to order in 30–35 minutes; for gatherings of 10 or more guests, please visit our <a href="party-orders.html" style="color: var(--primary); font-weight: 600;">Party Orders</a> page.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Order Notification Toast -->
+    <div class="order-toast" id="order-toast" role="status" aria-live="polite">
+        <i class="fa-solid fa-circle-check"></i>
+        <span id="order-toast-text">Added to your takeaway order.</span>
+        <a href="party-orders.html" class="order-toast-link">Proceed to Order (<span id="order-count">0</span>)</a>
+    </div>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="components.js"></script>
+    <script>
+        (function initMenuPageInteractions() {
+            const buttons = document.querySelectorAll('.add-to-order-btn');
+            const toast = document.getElementById('order-toast');
+            const toastText = document.getElementById('order-toast-text');
+            const countEl = document.getElementById('order-count');
+            let orderCount = 0;
+            let hideTimer = null;
+
+            buttons.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    orderCount += 1;
+                    const dish = btn.dataset.dish || 'Biryani Selection';
+                    const price = btn.dataset.price || '';
+                    if (toastText) {
+                        toastText.textContent = `Added "${dish}" (${price}) to order`;
+                    }
+                    if (countEl) {
+                        countEl.textContent = String(orderCount);
+                    }
+                    if (toast) {
+                        toast.classList.add('show');
+                        clearTimeout(hideTimer);
+                        hideTimer = setTimeout(() => {
+                            toast.classList.remove('show');
+                        }, 3600);
+                    }
+                });
+            });
+
+            // Sync aria-selected and ensure newly shown cards animate in smoothly
+            const tabs = document.querySelectorAll('.menu-tab');
+            const menuCards = document.querySelectorAll('.menu-card');
+            tabs.forEach((tab) => {
+                tab.addEventListener('click', () => {
+                    tabs.forEach((t) => t.setAttribute('aria-selected', t === tab ? 'true' : 'false'));
+                    const cat = tab.dataset.category;
+                    menuCards.forEach((card) => {
+                        if (cat === 'all' || card.dataset.category === cat) {
+                            card.classList.add('animate-in');
+                        }
+                    });
+                });
+            });
+        })();
+    </script>
+</body>
+</html>

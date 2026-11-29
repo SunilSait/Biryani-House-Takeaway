@@ -1,0 +1,1553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Story — Biryani House &amp; Takeaway</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ─── PAGE-SPECIFIC STYLES: ABOUT US ───────────────────── */
+        .section-header-center {
+            text-align: center;
+            max-width: 680px;
+            margin: 0 auto 52px;
+        }
+
+        .section-header-center .section-label {
+            justify-content: center;
+        }
+
+        /* ── 1. PAGE HERO BANNER ───────────────────────────────── */
+        .about-hero {
+            position: relative;
+            min-height: 460px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 72px var(--section-pad-x);
+            overflow: hidden;
+            background-color: var(--secondary-dark);
+            background-image:
+                linear-gradient(
+                    135deg,
+                    rgba(12, 10, 9, 0.88) 0%,
+                    rgba(28, 25, 23, 0.78) 50%,
+                    rgba(153, 27, 27, 0.72) 100%
+                ),
+                url('assets/images/banner/about-hero-banner.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .about-hero-inner {
+            position: relative;
+            z-index: 2;
+            max-width: 760px;
+            margin: 0 auto;
+        }
+
+        .about-breadcrumb {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 6px 16px;
+            border-radius: var(--radius-full);
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            color: #E7E5E4;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-bottom: 22px;
+        }
+
+        .about-breadcrumb a:hover {
+            color: #FDE68A;
+        }
+
+        .about-breadcrumb i {
+            font-size: 0.65rem;
+            opacity: 0.75;
+        }
+
+        [dir="rtl"] .about-breadcrumb i {
+            transform: scaleX(-1);
+        }
+
+        .about-hero .section-label {
+            color: #FDE68A;
+            justify-content: center;
+        }
+
+        .about-hero-title {
+            color: #FFFFFF;
+            font-weight: 600;
+            margin-bottom: 18px;
+            letter-spacing: -0.01em;
+        }
+
+        .about-hero-desc {
+            color: #E7E5E4;
+            font-size: 1.06rem;
+            font-weight: 400;
+            max-width: 600px;
+            margin: 0 auto 36px;
+            line-height: 1.75;
+        }
+
+        .about-hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            max-width: 640px;
+            margin: 0 auto;
+            padding: 20px 24px;
+            border-radius: var(--radius-lg);
+            background: rgba(28, 25, 23, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .about-hero-stat {
+            text-align: center;
+            padding: 4px 8px;
+            border-inline-end: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .about-hero-stat:last-child {
+            border-inline-end: none;
+        }
+
+        .about-hero-stat-val {
+            font-family: var(--font-heading);
+            font-size: clamp(1.4rem, 3vw, 2rem);
+            font-weight: 600;
+            color: #FDE68A;
+            line-height: 1.2;
+        }
+
+        .about-hero-stat-lbl {
+            font-size: 0.78rem;
+            font-weight: 500;
+            color: #D6D3D1;
+            margin-top: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        /* ── 2. BRAND STORY ────────────────────────────────────── */
+        .story-grid {
+            display: grid;
+            grid-template-columns: 1.02fr 1fr;
+            gap: 56px;
+            align-items: center;
+        }
+
+        .story-visual {
+            position: relative;
+            padding: 18px;
+        }
+
+        .story-frame-accent {
+            position: absolute;
+            inset: 0 36px 36px 0;
+            border: 2px solid var(--accent);
+            border-radius: var(--radius-xl);
+            opacity: 0.45;
+            pointer-events: none;
+        }
+
+        [dir="rtl"] .story-frame-accent {
+            inset: 0 0 36px 36px;
+        }
+
+        .story-main-img-wrap {
+            position: relative;
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-xl);
+            aspect-ratio: 4 / 5;
+        }
+
+        .story-main-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .story-seal-card {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-lg);
+            padding: 16px 20px;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            max-width: 260px;
+        }
+
+        [dir="rtl"] .story-seal-card {
+            right: auto;
+            left: 0;
+        }
+
+        .story-seal-thumb {
+            width: 56px;
+            height: 56px;
+            border-radius: var(--radius-full);
+            object-fit: cover;
+            border: 2px solid var(--primary);
+            flex-shrink: 0;
+        }
+
+        .story-seal-year {
+            font-family: var(--font-heading);
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--primary);
+            line-height: 1.15;
+        }
+
+        .story-seal-text {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+
+        .story-content {
+            text-align: center;
+        }
+
+        .story-content .section-label {
+            justify-content: center;
+        }
+
+        .story-content p {
+            margin-bottom: 18px;
+            font-weight: 400;
+        }
+
+        .story-quote-block {
+            position: relative;
+            margin: 28px 0 32px;
+            padding: 26px 28px;
+            background: var(--bg-section-alt);
+            border-inline-start: 4px solid var(--primary);
+            border-radius: var(--radius-md);
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .story-quote-icon {
+            color: var(--accent);
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            display: inline-block;
+        }
+
+        .story-quote-text {
+            font-family: var(--font-heading);
+            font-size: 1.15rem;
+            font-style: italic;
+            font-weight: 400;
+            color: var(--text-primary);
+            line-height: 1.65;
+            margin-bottom: 10px;
+        }
+
+        .story-quote-author {
+            font-size: 0.82rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: var(--primary);
+        }
+
+        .story-cta-group {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+        }
+
+        /* ── 3. OUR VALUES (UNIQUE SHAPED CARDS) ───────────────── */
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            align-items: stretch;
+        }
+
+        .value-shaped-card {
+            position: relative;
+            background: var(--bg-card);
+            border: 1.5px solid var(--border-card);
+            padding: 44px 28px 36px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+            box-shadow: var(--shadow-card);
+        }
+
+        /* Subtle decorative double border inside each unique shape */
+        .value-shaped-card::after {
+            content: '';
+            position: absolute;
+            inset: 10px;
+            border: 1px dashed rgba(217, 119, 6, 0.35);
+            border-radius: inherit;
+            pointer-events: none;
+            transition: border-color var(--transition-base);
+        }
+
+        .value-shaped-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-card-hover);
+            border-color: var(--primary);
+        }
+
+        .value-shaped-card:hover::after {
+            border-color: rgba(185, 28, 28, 0.45);
+        }
+
+        /* Three distinct non-rectangular architectural silhouettes */
+        .value-shape-arch {
+            border-radius: 150px 150px 24px 24px;
+        }
+
+        .value-shape-petal {
+            border-radius: 96px 24px 96px 24px;
+        }
+
+        .value-shape-crest {
+            border-radius: 24px 24px 150px 150px;
+        }
+
+        [dir="rtl"] .value-shape-petal {
+            border-radius: 24px 96px 24px 96px;
+        }
+
+        .value-icon-medallion {
+            width: 68px;
+            height: 68px;
+            border-radius: var(--radius-full);
+            background: rgba(185, 28, 28, 0.08);
+            border: 1.5px solid rgba(185, 28, 28, 0.25);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            transition: all var(--transition-base);
+        }
+
+        html.dark .value-icon-medallion {
+            background: rgba(239, 68, 68, 0.14);
+            border-color: rgba(239, 68, 68, 0.35);
+            color: var(--primary-light);
+        }
+
+        .value-shaped-card:hover .value-icon-medallion {
+            background: var(--primary);
+            color: #FFFFFF;
+            border-color: var(--primary);
+            transform: scale(1.06);
+        }
+
+        .value-title {
+            font-family: var(--font-heading);
+            font-size: 1.35rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .value-desc {
+            font-size: 0.92rem;
+            font-weight: 400;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 18px;
+        }
+
+        .value-pillar {
+            font-size: 0.74rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.4px;
+            color: var(--accent);
+        }
+
+        /* ── 4. TIMELINE / MILESTONES ──────────────────────────── */
+        .timeline-wrap {
+            position: relative;
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 12px 0;
+        }
+
+        .timeline-wrap::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 2px;
+            transform: translateX(-50%);
+            background: linear-gradient(
+                to bottom,
+                transparent,
+                var(--primary) 8%,
+                var(--accent) 50%,
+                var(--primary) 92%,
+                transparent
+            );
+            opacity: 0.45;
+        }
+
+        .timeline-row {
+            position: relative;
+            display: flex;
+            align-items: center;
+            width: 50%;
+            padding-bottom: 40px;
+        }
+
+        .timeline-row:last-child {
+            padding-bottom: 0;
+        }
+
+        .timeline-row:nth-child(odd) {
+            left: 0;
+            padding-right: 48px;
+            justify-content: flex-end;
+        }
+
+        .timeline-row:nth-child(even) {
+            left: 50%;
+            padding-left: 48px;
+            justify-content: flex-start;
+        }
+
+        [dir="rtl"] .timeline-row:nth-child(odd) {
+            left: auto;
+            right: 0;
+            padding-right: 0;
+            padding-left: 48px;
+        }
+
+        [dir="rtl"] .timeline-row:nth-child(even) {
+            left: auto;
+            right: 50%;
+            padding-left: 0;
+            padding-right: 48px;
+        }
+
+        .timeline-node {
+            position: absolute;
+            top: 26px;
+            width: 44px;
+            height: 44px;
+            border-radius: var(--radius-full);
+            background: var(--bg-card);
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.95rem;
+            box-shadow: var(--shadow-md);
+            z-index: 2;
+        }
+
+        .timeline-row:nth-child(odd) .timeline-node {
+            right: -22px;
+        }
+
+        .timeline-row:nth-child(even) .timeline-node {
+            left: -22px;
+        }
+
+        [dir="rtl"] .timeline-row:nth-child(odd) .timeline-node {
+            right: auto;
+            left: -22px;
+        }
+
+        [dir="rtl"] .timeline-row:nth-child(even) .timeline-node {
+            left: auto;
+            right: -22px;
+        }
+
+        .timeline-card {
+            width: 100%;
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-lg);
+            padding: 26px 26px;
+            box-shadow: var(--shadow-card);
+            text-align: center;
+            transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+        }
+
+        .timeline-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-card-hover);
+            border-color: var(--primary);
+        }
+
+        .timeline-year-badge {
+            display: inline-block;
+            font-family: var(--font-heading);
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: #FFFFFF;
+            background: var(--primary);
+            padding: 4px 16px;
+            border-radius: var(--radius-full);
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .timeline-title {
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .timeline-desc {
+            font-size: 0.9rem;
+            font-weight: 400;
+            color: var(--text-secondary);
+            line-height: 1.65;
+        }
+
+        /* ── 5. MEET THE TEAM (UNIQUE ARCH-PEDESTAL DESIGN) ────── */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 26px;
+        }
+
+        .team-pedestal {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            transition: transform var(--transition-base);
+        }
+
+        .team-pedestal:hover {
+            transform: translateY(-6px);
+        }
+
+        .team-portrait-wrap {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 4 / 4.6;
+            border-radius: 140px 140px 20px 20px;
+            overflow: hidden;
+            border: 2px solid var(--border-card);
+            box-shadow: var(--shadow-md);
+            background: var(--secondary);
+        }
+
+        .team-portrait-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            transition: transform var(--transition-slow);
+        }
+
+        .team-pedestal:hover .team-portrait-wrap img {
+            transform: scale(1.06);
+        }
+
+        .team-nameplate {
+            position: relative;
+            width: calc(100% - 20px);
+            margin-top: -34px;
+            padding: 28px 18px 22px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-top: 3px solid var(--primary);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-card);
+            z-index: 2;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .team-crest-icon {
+            position: absolute;
+            top: -19px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 36px;
+            height: 36px;
+            border-radius: var(--radius-full);
+            background: var(--primary);
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.82rem;
+            border: 3px solid var(--bg-card);
+        }
+
+        .team-name {
+            font-family: var(--font-heading);
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .team-role {
+            font-size: 0.78rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .team-bio {
+            font-size: 0.86rem;
+            font-weight: 400;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 14px;
+        }
+
+        .team-specialty {
+            margin-top: auto;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            padding-top: 10px;
+            border-top: 1px solid var(--border-light);
+            width: 100%;
+        }
+
+        /* ── 6. INGREDIENTS SOURCING ────────────────────────────── */
+        .sourcing-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 44px;
+        }
+
+        .sourcing-pair {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 36px;
+            align-items: center;
+            background: var(--bg-section-alt);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-xl);
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .sourcing-pair.is-reversed .sourcing-media {
+            order: 2;
+        }
+
+        .sourcing-pair.is-reversed .sourcing-body {
+            order: 1;
+        }
+
+        .sourcing-media {
+            height: 310px;
+            border-radius: var(--radius-lg);
+        }
+
+        .sourcing-body {
+            padding: 12px 20px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .sourcing-origin-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 5px 14px;
+            border-radius: var(--radius-full);
+            background: rgba(217, 119, 6, 0.12);
+            color: var(--accent);
+            font-size: 0.76rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 14px;
+        }
+
+        html.dark .sourcing-origin-tag {
+            background: rgba(245, 158, 11, 0.16);
+            color: var(--accent-light);
+        }
+
+        .sourcing-title {
+            font-family: var(--font-heading);
+            font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .sourcing-desc {
+            font-size: 0.94rem;
+            font-weight: 400;
+            color: var(--text-secondary);
+            line-height: 1.75;
+            margin-bottom: 18px;
+            max-width: 460px;
+        }
+
+        .sourcing-specs {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .sourcing-spec-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            border-radius: var(--radius-full);
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .sourcing-spec-pill i {
+            color: var(--primary);
+            font-size: 0.75rem;
+        }
+
+        /* ── 7. AWARDS & RECOGNITION ───────────────────────────── */
+        .awards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 26px;
+            margin-bottom: 52px;
+        }
+
+        .award-plaque {
+            position: relative;
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-lg);
+            padding: 40px 24px 28px;
+            text-align: center;
+            box-shadow: var(--shadow-card);
+            transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+            overflow: hidden;
+        }
+
+        .award-plaque:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-card-hover);
+            border-color: var(--accent);
+        }
+
+        /* Top ribbon bookmark badge */
+        .award-ribbon {
+            position: relative;
+            width: 58px;
+            height: 66px;
+            margin: 0 auto 20px;
+            background: var(--primary);
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.35rem;
+            border-radius: 10px 10px 0 0;
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%);
+            box-shadow: var(--shadow-primary);
+        }
+
+        .award-ribbon.is-gold {
+            background: var(--accent);
+        }
+
+        .award-year-pill {
+            display: inline-block;
+            font-size: 0.74rem;
+            font-weight: 600;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            color: var(--primary);
+            background: rgba(185, 28, 28, 0.08);
+            padding: 4px 12px;
+            border-radius: var(--radius-full);
+            margin-bottom: 12px;
+        }
+
+        html.dark .award-year-pill {
+            background: rgba(239, 68, 68, 0.16);
+            color: var(--primary-light);
+        }
+
+        .award-name {
+            font-family: var(--font-heading);
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .award-issuer {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+
+        .award-note {
+            font-size: 0.86rem;
+            font-weight: 400;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .about-closing-cta {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-xl);
+            padding: 42px 32px;
+            text-align: center;
+            box-shadow: var(--shadow-md);
+            max-width: 820px;
+            margin: 0 auto;
+        }
+
+        .about-closing-cta .section-label {
+            justify-content: center;
+        }
+
+        .about-closing-cta h3 {
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .about-closing-cta p {
+            max-width: 540px;
+            margin: 0 auto 24px;
+            font-weight: 400;
+        }
+
+        /* ── RESPONSIVE BREAKPOINTS (1024px, 768px, 360px) ──────── */
+        @media (max-width: 1024px) {
+            .story-grid {
+                gap: 36px;
+            }
+
+            .team-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 28px;
+            }
+
+            .values-grid,
+            .awards-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .about-hero {
+                min-height: 400px;
+                padding: 56px var(--section-pad-x);
+            }
+
+            .about-hero-stats {
+                grid-template-columns: 1fr;
+                gap: 12px;
+                padding: 16px;
+            }
+
+            .about-hero-stat {
+                border-inline-end: none;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+                padding-bottom: 10px;
+            }
+
+            .about-hero-stat:last-child {
+                border-bottom: none;
+                padding-bottom: 4px;
+            }
+
+            .story-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .story-seal-card {
+                position: relative;
+                margin: -28px auto 0;
+                right: auto;
+                left: auto;
+            }
+
+            [dir="rtl"] .story-seal-card {
+                left: auto;
+                right: auto;
+            }
+
+            .values-grid,
+            .awards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            /* Collapse alternating timeline into single-rail layout */
+            .timeline-wrap::before {
+                left: 22px;
+                transform: none;
+            }
+
+            [dir="rtl"] .timeline-wrap::before {
+                left: auto;
+                right: 22px;
+            }
+
+            .timeline-row,
+            .timeline-row:nth-child(odd),
+            .timeline-row:nth-child(even) {
+                width: 100%;
+                left: 0;
+                right: auto;
+                padding-left: 62px;
+                padding-right: 0;
+                justify-content: flex-start;
+                padding-bottom: 28px;
+            }
+
+            [dir="rtl"] .timeline-row,
+            [dir="rtl"] .timeline-row:nth-child(odd),
+            [dir="rtl"] .timeline-row:nth-child(even) {
+                left: auto;
+                right: 0;
+                padding-left: 0;
+                padding-right: 62px;
+            }
+
+            .timeline-row:nth-child(odd) .timeline-node,
+            .timeline-row:nth-child(even) .timeline-node {
+                left: 0;
+                right: auto;
+            }
+
+            [dir="rtl"] .timeline-row:nth-child(odd) .timeline-node,
+            [dir="rtl"] .timeline-row:nth-child(even) .timeline-node {
+                left: auto;
+                right: 0;
+            }
+
+            .sourcing-pair {
+                grid-template-columns: 1fr;
+                padding: 18px;
+                gap: 20px;
+            }
+
+            .sourcing-pair.is-reversed .sourcing-media,
+            .sourcing-pair.is-reversed .sourcing-body {
+                order: initial;
+            }
+
+            .sourcing-media {
+                height: 230px;
+            }
+        }
+
+        @media (max-width: 540px) {
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .about-hero {
+                padding: 44px var(--section-pad-x);
+            }
+
+            .story-visual {
+                padding: 10px;
+            }
+
+            .story-frame-accent {
+                inset: 0 18px 18px 0;
+            }
+
+            [dir="rtl"] .story-frame-accent {
+                inset: 0 0 18px 18px;
+            }
+
+            .value-shaped-card {
+                padding: 36px 18px 28px;
+            }
+
+            .timeline-row,
+            .timeline-row:nth-child(odd),
+            .timeline-row:nth-child(even) {
+                padding-left: 52px;
+            }
+
+            [dir="rtl"] .timeline-row,
+            [dir="rtl"] .timeline-row:nth-child(odd),
+            [dir="rtl"] .timeline-row:nth-child(even) {
+                padding-right: 52px;
+            }
+
+            .timeline-node {
+                width: 38px;
+                height: 38px;
+                font-size: 0.85rem;
+            }
+
+            .timeline-wrap::before {
+                left: 19px;
+            }
+
+            [dir="rtl"] .timeline-wrap::before {
+                right: 19px;
+            }
+
+            .about-closing-cta {
+                padding: 30px 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="navbar-placeholder"></div>
+
+    <main>
+        <!-- 1. PAGE HERO BANNER -->
+        <section class="about-hero hero-section">
+            <div class="about-hero-inner fade-up">
+                <div class="about-breadcrumb">
+                    <a href="index.html">Home</a>
+                    <i class="fa-solid fa-chevron-right"></i>
+                    <span>Our Story</span>
+                </div>
+                <span class="section-label">
+                    <i class="fa-solid fa-fire-flame-curved"></i> EST. 2015 • HERITAGE &amp; CRAFT
+                </span>
+                <h1 class="about-hero-title">Our Story</h1>
+                <p class="about-hero-desc">
+                    Nine years of charcoal-fired copper handis, freshly stone-ground spices, and timeless dum recipes shared from our family kitchen to your table.
+                </p>
+
+                <div class="about-hero-stats scale-in">
+                    <div class="about-hero-stat">
+                        <div class="about-hero-stat-val" data-count="9" data-suffix="+">9+</div>
+                        <div class="about-hero-stat-lbl">Years of Craft</div>
+                    </div>
+                    <div class="about-hero-stat">
+                        <div class="about-hero-stat-val" data-count="250000" data-suffix="+">250,000+</div>
+                        <div class="about-hero-stat-lbl">Handis Served</div>
+                    </div>
+                    <div class="about-hero-stat">
+                        <div class="about-hero-stat-val" data-count="28" data-suffix=" Spices">28 Spices</div>
+                        <div class="about-hero-stat-lbl">Whole-Roasted Daily</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. BRAND STORY -->
+        <section class="section">
+            <div class="container">
+                <div class="story-grid">
+                    <div class="story-visual slide-left">
+                        <div class="story-frame-accent" aria-hidden="true"></div>
+                        <div class="story-main-img-wrap img-overlay-wrap">
+                            <img src="assets/images/chef-cooking.jpg" alt="Founders preparing authentic dum biryani in the kitchen">
+                        </div>
+                        <div class="story-seal-card">
+                            <img class="story-seal-thumb" src="assets/images/placeholders/about-01-signature-saffron-dum-biryani.svg" alt="Signature saffron dum biryani">
+                            <div>
+                                <div class="story-seal-year">Since 2015</div>
+                                <div class="story-seal-text">Slow Dough-Sealed Dum</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="story-content slide-right">
+                        <span class="section-label">
+                            <i class="fa-solid fa-book-open"></i> HOW IT ALL BEGAN
+                        </span>
+                        <h2 class="section-title">Born From One Copper Handi &amp; Unhurried Patience</h2>
+                        <p>
+                            Biryani House &amp; Takeaway opened its doors in the spring of 2015 as an 18-seat kitchen built around a single promise: never rush the dum. Founders Tariq and Meera Qureshi began with one heavy tinned copper deg, hand-me-down spice ledgers from Hyderabad and Lucknow, and glowing hardwood embers.
+                        </p>
+                        <p>
+                            While modern takeaways turned to shortcuts and pre-cooked rice, we insisted on parboiling aged basmati in cardamom-scented water, marinating cuts overnight in hung curd, and sealing every pot with wheat dough so steam and saffron aroma lock inside every grain.
+                        </p>
+
+                        <blockquote class="story-quote-block">
+                            <span class="story-quote-icon" aria-hidden="true">
+                                <i class="fa-solid fa-quote-left"></i>
+                            </span>
+                            <p class="story-quote-text">
+                                &ldquo;When you break the dough seal on a hot handi and the first ribbon of saffron steam rises, you taste three generations of patience.&rdquo;
+                            </p>
+                            <footer class="story-quote-author">&mdash; Tariq &amp; Meera Qureshi, Co-Founders</footer>
+                        </blockquote>
+
+                        <div class="story-cta-group">
+                            <a href="menu.html" class="btn btn-primary">
+                                <i class="fa-solid fa-utensils"></i> Explore Our Menu
+                            </a>
+                            <a href="party-orders.html" class="btn btn-secondary">
+                                <i class="fa-solid fa-champagne-glasses"></i> Plan a Celebration
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. OUR VALUES -->
+        <section class="section section-alt">
+            <div class="container">
+                <div class="section-header-center fade-up">
+                    <span class="section-label">
+                        <i class="fa-solid fa-compass"></i> OUR CORE VALUES
+                    </span>
+                    <h2 class="section-title">Three Pillars Inside Every Pot</h2>
+                    <p class="section-desc">
+                        Every decision—from spice harvest to takeaway packaging—is guided by three enduring commitments.
+                    </p>
+                </div>
+
+                <div class="values-grid stagger">
+                    <article class="value-shaped-card value-shape-arch fade-up">
+                        <div class="value-icon-medallion">
+                            <i class="fa-solid fa-fire"></i>
+                        </div>
+                        <h3 class="value-title">Authenticity</h3>
+                        <p class="value-desc">
+                            We honor classical dum pukht technique—layering parboiled aged basmati over slow-braised meats and sealing every vessel in dough over live charcoal embers.
+                        </p>
+                        <span class="value-pillar">Traditional Technique</span>
+                    </article>
+
+                    <article class="value-shaped-card value-shape-petal fade-up">
+                        <div class="value-icon-medallion">
+                            <i class="fa-solid fa-award"></i>
+                        </div>
+                        <h3 class="value-title">Quality</h3>
+                        <p class="value-desc">
+                            Zero artificial colors, zero bottled pastes. Our kitchens toast and stone-grind 28 whole spices each morning alongside Grade-A saffron and pure cultured ghee.
+                        </p>
+                        <span class="value-pillar">Uncompromised Purity</span>
+                    </article>
+
+                    <article class="value-shaped-card value-shape-crest fade-up">
+                        <div class="value-icon-medallion">
+                            <i class="fa-solid fa-handshake"></i>
+                        </div>
+                        <h3 class="value-title">Community</h3>
+                        <p class="value-desc">
+                            Biryani is meant to be shared. From family Friday dinners to neighborhood charity drives and milestone banquets, warm hospitality sits at the heart of our tables.
+                        </p>
+                        <span class="value-pillar">Shared Hospitality</span>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. TIMELINE / MILESTONES -->
+        <section class="section">
+            <div class="container">
+                <div class="section-header-center fade-up">
+                    <span class="section-label">
+                        <i class="fa-solid fa-clock-rotate-left"></i> OUR MILESTONES
+                    </span>
+                    <h2 class="section-title">A Decade of Aromatic Growth</h2>
+                    <p class="section-desc">
+                        From our first humble takeaway counter in 2015 to a multi-city culinary household name.
+                    </p>
+                </div>
+
+                <div class="timeline-wrap">
+                    <div class="timeline-row slide-left">
+                        <div class="timeline-node" aria-hidden="true">
+                            <i class="fa-solid fa-store"></i>
+                        </div>
+                        <div class="timeline-card">
+                            <span class="timeline-year-badge">2015</span>
+                            <h3 class="timeline-title">Founded</h3>
+                            <p class="timeline-desc">
+                                Opened our flagship 18-seat dining room and takeaway window with three signature dum biryanis cooked fresh in copper degs.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-row slide-right">
+                        <div class="timeline-node" aria-hidden="true">
+                            <i class="fa-solid fa-bowl-rice"></i>
+                        </div>
+                        <div class="timeline-card">
+                            <span class="timeline-year-badge">2017</span>
+                            <h3 class="timeline-title">First 10,000 Orders</h3>
+                            <p class="timeline-desc">
+                                Surpassed 10,000 clay-pot takeaway orders as word of mouth spread for our Hyderabadi Mutton Dum and smoky Chicken 65 Biryani.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-row slide-left">
+                        <div class="timeline-node" aria-hidden="true">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <div class="timeline-card">
+                            <span class="timeline-year-badge">2019</span>
+                            <h3 class="timeline-title">Expanded to 3 Locations</h3>
+                            <p class="timeline-desc">
+                                Inaugurated two new neighborhood kitchens with dedicated express takeaway counters and temperature-locked delivery dispatch.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-row slide-right">
+                        <div class="timeline-node" aria-hidden="true">
+                            <i class="fa-solid fa-champagne-glasses"></i>
+                        </div>
+                        <div class="timeline-card">
+                            <span class="timeline-year-badge">2021</span>
+                            <h3 class="timeline-title">Launched Catering</h3>
+                            <p class="timeline-desc">
+                                Introduced bespoke Party Orders and live handi-unsealing catering for weddings, festival feasts, and corporate gatherings.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-row slide-left">
+                        <div class="timeline-node" aria-hidden="true">
+                            <i class="fa-solid fa-trophy"></i>
+                        </div>
+                        <div class="timeline-card">
+                            <span class="timeline-year-badge">2023</span>
+                            <h3 class="timeline-title">Award Winning</h3>
+                            <p class="timeline-desc">
+                                Honored as Best Regional Biryani Kitchen and recognized with the Golden Ladle Award for authentic culinary preservation.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-row slide-right">
+                        <div class="timeline-node" aria-hidden="true">
+                            <i class="fa-solid fa-rocket"></i>
+                        </div>
+                        <div class="timeline-card">
+                            <span class="timeline-year-badge">2024</span>
+                            <h3 class="timeline-title">Franchise Launched</h3>
+                            <p class="timeline-desc">
+                                Established our central spice-roasting commissary and launched our partner franchise program to bring Biryani House to new cities.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. MEET THE TEAM -->
+        <section class="section section-alt">
+            <div class="container">
+                <div class="section-header-center fade-up">
+                    <span class="section-label">
+                        <i class="fa-solid fa-people-group"></i> MEET THE TEAM
+                    </span>
+                    <h2 class="section-title">The Masters Behind the Handi</h2>
+                    <p class="section-desc">
+                        Our chefs, spice blenders, and hospitality leaders carry forward centuries-old culinary discipline every single day.
+                    </p>
+                </div>
+
+                <div class="team-grid stagger">
+                    <article class="team-pedestal fade-up">
+                        <div class="team-portrait-wrap">
+                            <img src="https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?w=600&h=720&fit=crop" alt="Chef Tariq Qureshi">
+                        </div>
+                        <div class="team-nameplate">
+                            <span class="team-crest-icon" aria-hidden="true">
+                                <i class="fa-solid fa-fire"></i>
+                            </span>
+                            <h3 class="team-name">Tariq Qureshi</h3>
+                            <div class="team-role">Co-Founder &amp; Master Usthad</div>
+                            <p class="team-bio">
+                                With 25 years over charcoal dum pits, Tariq personally oversees spice roasting ratios and copper-deg sealing techniques.
+                            </p>
+                            <div class="team-specialty">Specialty: Hyderabadi Mutton Dum</div>
+                        </div>
+                    </article>
+
+                    <article class="team-pedestal fade-up">
+                        <div class="team-portrait-wrap">
+                            <img src="https://images.unsplash.com/photo-1581299894007-aaa50297cf16?w=600&h=720&fit=crop" alt="Meera Qureshi">
+                        </div>
+                        <div class="team-nameplate">
+                            <span class="team-crest-icon" aria-hidden="true">
+                                <i class="fa-solid fa-mortar-pestle"></i>
+                            </span>
+                            <h3 class="team-name">Meera Qureshi</h3>
+                            <div class="team-role">Co-Founder &amp; Culinary Director</div>
+                            <p class="team-bio">
+                                Leads farm-direct saffron and rice sourcing, crafting our signature house mirchi ka salan and seasonal menu specials.
+                            </p>
+                            <div class="team-specialty">Specialty: Awadhi Zafrani Flavors</div>
+                        </div>
+                    </article>
+
+                    <article class="team-pedestal fade-up">
+                        <div class="team-portrait-wrap">
+                            <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=600&h=720&fit=crop" alt="Chef Vikram Nair">
+                        </div>
+                        <div class="team-nameplate">
+                            <span class="team-crest-icon" aria-hidden="true">
+                                <i class="fa-solid fa-utensils"></i>
+                            </span>
+                            <h3 class="team-name">Vikram Nair</h3>
+                            <div class="team-role">Executive Head Chef</div>
+                            <p class="team-bio">
+                                Trained across Kochi and Lucknow kitchens, Vikram ensures grain-by-grain precision across all three Biryani House locations.
+                            </p>
+                            <div class="team-specialty">Specialty: Malabar Coastal Biryanis</div>
+                        </div>
+                    </article>
+
+                    <article class="team-pedestal fade-up">
+                        <div class="team-portrait-wrap">
+                            <img src="assets/images/placeholders/about-02-ananya-deshmukh.svg" alt="Ananya Deshmukh">
+                        </div>
+                        <div class="team-nameplate">
+                            <span class="team-crest-icon" aria-hidden="true">
+                                <i class="fa-solid fa-champagne-glasses"></i>
+                            </span>
+                            <h3 class="team-name">Ananya Deshmukh</h3>
+                            <div class="team-role">Head of Catering &amp; Experience</div>
+                            <p class="team-bio">
+                                Orchestrates grand wedding feasts, corporate party orders, and guest hospitality so every event feels effortless and memorable.
+                            </p>
+                            <div class="team-specialty">Specialty: Royal Banquet Service</div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. INGREDIENTS SOURCING -->
+        <section class="section">
+            <div class="container">
+                <div class="section-header-center fade-up">
+                    <span class="section-label">
+                        <i class="fa-solid fa-wheat-awn"></i> INGREDIENT SOURCING
+                    </span>
+                    <h2 class="section-title">Rooted in India&rsquo;s Finest Harvests</h2>
+                    <p class="section-desc">
+                        Exceptional biryani starts thousands of miles before the stove. We partner directly with generational growers across three iconic regions.
+                    </p>
+                </div>
+
+                <div class="sourcing-stack">
+                    <!-- 1. Punjab Basmati -->
+                    <div class="sourcing-pair fade-up">
+                        <div class="sourcing-media img-overlay-wrap">
+                            <img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?w=800&h=600&fit=crop" alt="Aged long-grain basmati rice harvested from Punjab">
+                        </div>
+                        <div class="sourcing-body">
+                            <span class="sourcing-origin-tag">
+                                <i class="fa-solid fa-location-dot"></i> Amritsar Foothills, Punjab
+                            </span>
+                            <h3 class="sourcing-title">Premium Basmati from Punjab</h3>
+                            <p class="sourcing-desc">
+                                Harvested from fertile Himalayan-fed plains and naturally aged for 24 months in breathable jute sacks, our heritage basmati triples in length during dum steaming while staying light, fluffy, and separate.
+                            </p>
+                            <div class="sourcing-specs">
+                                <span class="sourcing-spec-pill"><i class="fa-solid fa-check"></i> 24-Month Aged Grain</span>
+                                <span class="sourcing-spec-pill"><i class="fa-solid fa-check"></i> Extra-Long Pearl Harvest</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2. Kashmir Saffron -->
+                    <div class="sourcing-pair is-reversed fade-up">
+                        <div class="sourcing-media img-overlay-wrap">
+                            <img src="https://images.unsplash.com/photo-1660030140251-f48a668e5b0a?w=800&h=600&fit=crop" alt="Hand-picked Kashmiri saffron threads and golden spices">
+                        </div>
+                        <div class="sourcing-body">
+                            <span class="sourcing-origin-tag">
+                                <i class="fa-solid fa-location-dot"></i> Pampore Highlands, Kashmir
+                            </span>
+                            <h3 class="sourcing-title">Saffron from Kashmir</h3>
+                            <p class="sourcing-desc">
+                                Hand-picked each autumn at dawn from the terraced fields of Pampore, pure Grade-A Mongra crimson stigmas are steeped in warm whole milk to bathe every layer of rice in floral honeyed aroma and golden hue.
+                            </p>
+                            <div class="sourcing-specs">
+                                <span class="sourcing-spec-pill"><i class="fa-solid fa-check"></i> Grade-A Mongra Threads</span>
+                                <span class="sourcing-spec-pill"><i class="fa-solid fa-check"></i> Zero Synthetic Dye</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. Kerala Spices -->
+                    <div class="sourcing-pair fade-up">
+                        <div class="sourcing-media img-overlay-wrap">
+                            <img src="https://images.unsplash.com/photo-1633881614907-8587c9b93c2f?w=800&h=600&fit=crop" alt="Whole aromatic spices sourced from Kerala">
+                        </div>
+                        <div class="sourcing-body">
+                            <span class="sourcing-origin-tag">
+                                <i class="fa-solid fa-location-dot"></i> Idukki Spice Hills, Kerala
+                            </span>
+                            <h3 class="sourcing-title">Spices from Kerala</h3>
+                            <p class="sourcing-desc">
+                                From lush Western Ghats estates come our bold green cardamom pods, Tellicherry black peppercorns, fragrant cloves, and cassia bark—shipped whole and stone-milled in small daily batches inside our own spice room.
+                            </p>
+                            <div class="sourcing-specs">
+                                <span class="sourcing-spec-pill"><i class="fa-solid fa-check"></i> Single-Estate Harvest</span>
+                                <span class="sourcing-spec-pill"><i class="fa-solid fa-check"></i> Stone-Ground Fresh Daily</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. AWARDS & RECOGNITION -->
+        <section class="section section-alt">
+            <div class="container">
+                <div class="section-header-center fade-up">
+                    <span class="section-label">
+                        <i class="fa-solid fa-trophy"></i> AWARDS &amp; RECOGNITION
+                    </span>
+                    <h2 class="section-title">Honored for Craft &amp; Consistency</h2>
+                    <p class="section-desc">
+                        Certifications and culinary accolades earned through years of dedicated service to biryani lovers.
+                    </p>
+                </div>
+
+                <div class="awards-grid stagger">
+                    <article class="award-plaque scale-in">
+                        <div class="award-ribbon" aria-hidden="true">
+                            <i class="fa-solid fa-trophy"></i>
+                        </div>
+                        <span class="award-year-pill">2024</span>
+                        <h3 class="award-name">Best Authentic Biryani House</h3>
+                        <div class="award-issuer">National Dining Guild Awards</div>
+                        <p class="award-note">
+                            Recognized for preserving traditional wood-ember dum cooking across dine-in and takeaway service.
+                        </p>
+                    </article>
+
+                    <article class="award-plaque scale-in">
+                        <div class="award-ribbon is-gold" aria-hidden="true">
+                            <i class="fa-solid fa-award"></i>
+                        </div>
+                        <span class="award-year-pill">2023</span>
+                        <h3 class="award-name">Golden Ladle Heritage Honor</h3>
+                        <div class="award-issuer">South Asian Culinary Council</div>
+                        <p class="award-note">
+                            Awarded for zero-shortcut spice milling and excellence in Hyderabadi &amp; Lucknowi regional craft.
+                        </p>
+                    </article>
+
+                    <article class="award-plaque scale-in">
+                        <div class="award-ribbon" aria-hidden="true">
+                            <i class="fa-solid fa-medal"></i>
+                        </div>
+                        <span class="award-year-pill">2023</span>
+                        <h3 class="award-name">Top Takeaway &amp; Delivery Kitchen</h3>
+                        <div class="award-issuer">Metro Food Critics Choice</div>
+                        <p class="award-note">
+                            Ranked #1 for heat-retaining clay-pot packaging and consistent 30-minute fresh dispatch.
+                        </p>
+                    </article>
+
+                    <article class="award-plaque scale-in">
+                        <div class="award-ribbon is-gold" aria-hidden="true">
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <span class="award-year-pill">2022</span>
+                        <h3 class="award-name">Premier Wedding Caterer</h3>
+                        <div class="award-issuer">Celebrations Hospitality Forum</div>
+                        <p class="award-note">
+                            Celebrated for live copper-deg unsealing stations serving 500+ guests without compromising aroma.
+                        </p>
+                    </article>
+
+                    <article class="award-plaque scale-in">
+                        <div class="award-ribbon" aria-hidden="true">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                        <span class="award-year-pill">2021 &ndash; 2024</span>
+                        <h3 class="award-name">5-Star Hygiene &amp; Safety Seal</h3>
+                        <div class="award-issuer">Food Standards Authority</div>
+                        <p class="award-note">
+                            Four consecutive years of spotless kitchen audit scores across all commissary and outlet kitchens.
+                        </p>
+                    </article>
+
+                    <article class="award-plaque scale-in">
+                        <div class="award-ribbon is-gold" aria-hidden="true">
+                            <i class="fa-solid fa-leaf"></i>
+                        </div>
+                        <span class="award-year-pill">2020</span>
+                        <h3 class="award-name">Ethical Spice Sourcing Badge</h3>
+                        <div class="award-issuer">Farm-to-Table Growers Alliance</div>
+                        <p class="award-note">
+                            Certified for direct fair-trade partnerships with independent growers in Punjab, Kashmir, and Kerala.
+                        </p>
+                    </article>
+                </div>
+
+                <div class="about-closing-cta fade-up">
+                    <span class="section-label">
+                        <i class="fa-solid fa-bowl-food"></i> TASTE THE TRADITION
+                    </span>
+                    <h3>Ready to Experience Our Next Fresh Handi?</h3>
+                    <p>
+                        Order piping-hot dum biryani for tonight&rsquo;s dinner or reach out to our team for bespoke catering and franchise inquiries.
+                    </p>
+                    <div class="story-cta-group">
+                        <a href="menu.html" class="btn btn-primary btn-lg">
+                            <i class="fa-solid fa-utensils"></i> View Full Menu
+                        </a>
+                        <a href="contact.html" class="btn btn-secondary btn-lg">
+                            <i class="fa-solid fa-envelope"></i> Contact Us
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="footer-placeholder"></div>
+    <script src="components.js"></script>
+</body>
+</html>

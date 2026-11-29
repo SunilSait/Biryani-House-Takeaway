@@ -1,0 +1,1719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Party Orders &amp; Catering — Biryani House &amp; Takeaway</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ── SHARED SECTION HEADER ─────────────────────────────────── */
+        .section-header-center {
+            text-align: center;
+            max-width: 720px;
+            margin: 0 auto 52px;
+        }
+
+        .section-header-center .section-label {
+            justify-content: center;
+        }
+
+        /* ── 1. PARTY HERO ─────────────────────────────────────────── */
+        .hero-section {
+            position: relative;
+            overflow: hidden;
+            padding: 88px 0 80px;
+            background: var(--secondary);
+            color: #FAFAF9;
+        }
+
+        .party-hero-backdrop {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+
+        .party-hero-backdrop img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.28;
+            filter: saturate(1.1);
+        }
+
+        .party-hero-backdrop::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                180deg,
+                rgba(12, 10, 9, 0.78) 0%,
+                rgba(28, 25, 23, 0.72) 55%,
+                rgba(12, 10, 9, 0.92) 100%
+            );
+        }
+
+        .party-hero-inner {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 860px;
+            margin: 0 auto;
+        }
+
+        .party-hero-inner .section-label {
+            color: var(--accent-light);
+            background: rgba(217, 119, 6, 0.14);
+            border: 1px solid rgba(245, 158, 11, 0.35);
+            padding: 6px 16px;
+            border-radius: var(--radius-full);
+            margin-bottom: 20px;
+        }
+
+        .party-hero-title {
+            color: #FFFFFF;
+            font-size: clamp(2.4rem, 5.5vw, 4rem);
+            font-weight: 600;
+            margin-bottom: 18px;
+            letter-spacing: -0.01em;
+        }
+
+        .party-hero-title span {
+            color: var(--accent-light);
+        }
+
+        .party-hero-subtitle {
+            color: #E7E5E4;
+            font-size: clamp(1rem, 2vw, 1.15rem);
+            font-weight: 400;
+            max-width: 660px;
+            margin: 0 auto 32px;
+            line-height: 1.75;
+        }
+
+        .party-hero-actions {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-bottom: 48px;
+        }
+
+        .party-hero-actions .btn-secondary {
+            color: #FFFFFF;
+            border-color: rgba(255, 255, 255, 0.35);
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .party-hero-actions .btn-secondary:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .party-hero-showcase {
+            display: grid;
+            grid-template-columns: 1.25fr 1fr;
+            gap: 24px;
+            align-items: stretch;
+            background: rgba(28, 25, 23, 0.78);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: var(--radius-xl);
+            padding: 18px;
+            box-shadow: var(--shadow-xl);
+            text-align: center;
+        }
+
+        .party-hero-platter {
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            height: 240px;
+        }
+
+        .party-hero-platter img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .party-hero-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .hero-stat-box {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-md);
+            padding: 16px 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+        }
+
+        .hero-stat-box i {
+            color: var(--accent-light);
+            font-size: 1.05rem;
+            margin-bottom: 4px;
+        }
+
+        .hero-stat-value {
+            font-family: var(--font-heading);
+            font-size: 1.45rem;
+            font-weight: 600;
+            color: #FFFFFF;
+            line-height: 1.1;
+        }
+
+        .hero-stat-label {
+            font-size: 0.78rem;
+            color: #D6D3D1;
+        }
+
+        /* ── 2. PARTY PACKAGES ─────────────────────────────────────── */
+        .packages-grid {
+            align-items: stretch;
+        }
+
+        .package-card {
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            text-align: center;
+        }
+
+        .package-card.popular {
+            border: 2px solid var(--primary);
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-6px);
+        }
+
+        .package-card.popular:hover {
+            transform: translateY(-10px);
+        }
+
+        .package-media {
+            position: relative;
+            height: 190px;
+            overflow: hidden;
+        }
+
+        .package-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform var(--transition-slow);
+        }
+
+        .package-card:hover .package-media img {
+            transform: scale(1.06);
+        }
+
+        .package-media::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(12, 10, 9, 0.1) 0%, rgba(12, 10, 9, 0.65) 100%);
+        }
+
+        .package-badge-float {
+            position: absolute;
+            top: 14px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            white-space: nowrap;
+        }
+
+        .package-badge-float.badge-popular {
+            background: var(--primary);
+            color: #FFFFFF;
+            box-shadow: var(--shadow-primary);
+        }
+
+        .package-badge-float.badge-tier {
+            background: rgba(28, 25, 23, 0.85);
+            color: #FAFAF9;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+        }
+
+        .package-guests-pill {
+            position: absolute;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 14px;
+            border-radius: var(--radius-full);
+            background: rgba(12, 10, 9, 0.78);
+            color: #FAFAF9;
+            font-size: 0.78rem;
+            font-weight: 500;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            white-space: nowrap;
+        }
+
+        .package-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 28px 24px;
+        }
+
+        .package-name {
+            font-size: 1.5rem;
+            margin-bottom: 6px;
+        }
+
+        .package-price {
+            font-family: var(--font-heading);
+            font-size: 1.9rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .package-per-head {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            margin-bottom: 18px;
+        }
+
+        .package-divider {
+            height: 1px;
+            background: var(--border-light);
+            margin: 0 0 18px;
+        }
+
+        .package-subhead {
+            font-family: var(--font-body);
+            font-size: 0.74rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+
+        .package-menu-list,
+        .package-feature-list {
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            margin-bottom: 20px;
+        }
+
+        [dir="rtl"] .package-menu-list,
+        [dir="rtl"] .package-feature-list {
+            text-align: right;
+        }
+
+        .package-menu-list li,
+        .package-feature-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            line-height: 1.45;
+        }
+
+        .package-menu-list li i {
+            color: var(--primary);
+            margin-top: 4px;
+            font-size: 0.78rem;
+            flex-shrink: 0;
+        }
+
+        .package-feature-list li i {
+            color: var(--accent);
+            margin-top: 4px;
+            font-size: 0.78rem;
+            flex-shrink: 0;
+        }
+
+        .package-cta {
+            margin-top: auto;
+            padding-top: 8px;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* ── 3. HOW IT WORKS (UNIQUE ARCHITECTURAL STEPPER) ────────── */
+        .stepper-wrapper {
+            position: relative;
+        }
+
+        .stepper-rail {
+            position: absolute;
+            top: 42px;
+            left: 12%;
+            right: 12%;
+            height: 2px;
+            background: repeating-linear-gradient(
+                90deg,
+                var(--primary) 0,
+                var(--primary) 8px,
+                transparent 8px,
+                transparent 16px
+            );
+            opacity: 0.35;
+            z-index: 0;
+        }
+
+        .stepper-grid {
+            position: relative;
+            z-index: 1;
+        }
+
+        .step-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-lg);
+            padding: 28px 20px 26px;
+            text-align: center;
+            position: relative;
+            transition: all var(--transition-base);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .step-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-card-hover);
+            border-color: var(--primary);
+        }
+
+        .step-badge-wrap {
+            position: relative;
+            width: 72px;
+            height: 72px;
+            border-radius: var(--radius-full);
+            background: var(--bg-section-alt);
+            border: 2px solid var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 18px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .step-badge-wrap i {
+            font-size: 1.45rem;
+            color: var(--primary);
+        }
+
+        .step-number-pill {
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            width: 26px;
+            height: 26px;
+            border-radius: var(--radius-full);
+            background: var(--primary);
+            color: #FFFFFF;
+            font-size: 0.72rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--bg-card);
+        }
+
+        [dir="rtl"] .step-number-pill {
+            right: auto;
+            left: -6px;
+        }
+
+        .step-arrow-badge {
+            display: none;
+        }
+
+        .step-title {
+            font-size: 1.15rem;
+            margin-bottom: 8px;
+        }
+
+        .step-desc {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            line-height: 1.65;
+        }
+
+        .step-timing {
+            margin-top: auto;
+            padding-top: 14px;
+            font-size: 0.76rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent);
+        }
+
+        /* ── 4. EVENT TYPES ────────────────────────────────────────── */
+        .event-card {
+            display: flex;
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .event-img-box {
+            height: 205px;
+            position: relative;
+            border-radius: 0;
+        }
+
+        .event-icon-float {
+            position: absolute;
+            bottom: 14px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 48px;
+            height: 48px;
+            border-radius: var(--radius-full);
+            background: var(--bg-card);
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            box-shadow: var(--shadow-md);
+            z-index: 2;
+        }
+
+        .event-card .card-body {
+            padding: 24px 22px 26px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .event-meta {
+            margin-top: auto;
+            padding-top: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        /* ── 5. ADD-ONS ────────────────────────────────────────────── */
+        .addon-card {
+            display: flex;
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .addon-media {
+            position: relative;
+            height: 185px;
+            overflow: hidden;
+        }
+
+        .addon-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform var(--transition-slow);
+        }
+
+        .addon-card:hover .addon-media img {
+            transform: scale(1.06);
+        }
+
+        .addon-price-tag {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            background: rgba(12, 10, 9, 0.85);
+            color: #FAFAF9;
+            padding: 6px 14px;
+            border-radius: var(--radius-full);
+            font-size: 0.8rem;
+            font-weight: 600;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+        }
+
+        [dir="rtl"] .addon-price-tag {
+            right: auto;
+            left: 14px;
+        }
+
+        .addon-body {
+            padding: 22px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .addon-title-row {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .addon-title-row i {
+            color: var(--primary);
+            font-size: 1rem;
+        }
+
+        .addon-body .card-text {
+            margin-bottom: 18px;
+        }
+
+        .addon-toggle-btn {
+            margin-top: auto;
+        }
+
+        .addon-toggle-btn.selected {
+            background: var(--primary);
+            color: #FFFFFF;
+            border-color: var(--primary);
+        }
+
+        /* ── 6. TESTIMONIALS (EDITORIAL EVENT SPOTLIGHT GRID) ──────── */
+        .event-story-card {
+            display: flex;
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .event-story-photo {
+            position: relative;
+            height: 215px;
+            overflow: hidden;
+        }
+
+        .event-story-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform var(--transition-slow);
+        }
+
+        .event-story-card:hover .event-story-photo img {
+            transform: scale(1.05);
+        }
+
+        .event-story-tag {
+            position: absolute;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(12, 10, 9, 0.84);
+            color: #FAFAF9;
+            padding: 5px 14px;
+            border-radius: var(--radius-full);
+            font-size: 0.76rem;
+            font-weight: 600;
+            white-space: nowrap;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+        }
+
+        .event-story-body {
+            padding: 26px 24px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .event-story-body .stars {
+            justify-content: center;
+            margin-bottom: 14px;
+        }
+
+        .event-story-quote {
+            font-family: var(--font-heading);
+            font-style: italic;
+            font-size: 1.02rem;
+            color: var(--text-primary);
+            line-height: 1.7;
+            margin-bottom: 22px;
+        }
+
+        .event-story-author {
+            margin-top: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border-light);
+            width: 100%;
+        }
+
+        .event-story-author .testimonial-avatar {
+            width: 48px;
+            height: 48px;
+        }
+
+        .event-story-author-meta {
+            text-align: left;
+        }
+
+        [dir="rtl"] .event-story-author-meta {
+            text-align: right;
+        }
+
+        /* ── 7. INQUIRY FORM ───────────────────────────────────────── */
+        .inquiry-layout {
+            display: grid;
+            grid-template-columns: 1fr 1.65fr;
+            gap: 32px;
+            align-items: start;
+        }
+
+        .inquiry-aside {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-card);
+            text-align: center;
+        }
+
+        .inquiry-aside-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .inquiry-aside-body {
+            padding: 28px 24px;
+        }
+
+        .inquiry-aside-title {
+            font-size: 1.35rem;
+            margin-bottom: 10px;
+        }
+
+        .inquiry-aside-desc {
+            font-size: 0.9rem;
+            margin-bottom: 22px;
+        }
+
+        .concierge-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            text-align: left;
+            margin-bottom: 24px;
+        }
+
+        [dir="rtl"] .concierge-list {
+            text-align: right;
+        }
+
+        .concierge-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+        }
+
+        .concierge-item i {
+            color: var(--primary);
+            margin-top: 3px;
+            width: 18px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .inquiry-form-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-xl);
+            padding: 36px 32px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .form-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .checkbox-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .checkbox-pill {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            border: 1.5px solid var(--border-color);
+            border-radius: var(--radius-md);
+            background: var(--bg-section-alt);
+            cursor: pointer;
+            font-size: 0.85rem;
+            color: var(--text-primary);
+            transition: all var(--transition-fast);
+        }
+
+        .checkbox-pill:hover {
+            border-color: var(--primary);
+        }
+
+        .checkbox-pill input[type="checkbox"] {
+            accent-color: var(--primary);
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+        }
+
+        .selected-addons-bar {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 12px 16px;
+            border-radius: var(--radius-md);
+            background: rgba(185, 28, 28, 0.06);
+            border: 1px dashed var(--primary);
+            margin-bottom: 20px;
+            font-size: 0.84rem;
+            color: var(--text-primary);
+        }
+
+        .selected-addons-bar.visible {
+            display: flex;
+        }
+
+        .form-submit-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            margin-top: 8px;
+            text-align: center;
+        }
+
+        .form-note {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .inquiry-success {
+            display: none;
+            text-align: center;
+            padding: 36px 24px;
+        }
+
+        .inquiry-success.visible {
+            display: block;
+        }
+
+        .inquiry-success-icon {
+            width: 68px;
+            height: 68px;
+            margin: 0 auto 18px;
+            border-radius: var(--radius-full);
+            background: rgba(185, 28, 28, 0.1);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+        }
+
+        /* ── DARK MODE TWEAKS ──────────────────────────────────────── */
+        html.dark .package-card.popular {
+            border-color: var(--primary-light);
+        }
+
+        html.dark .inquiry-aside,
+        html.dark .inquiry-form-card {
+            box-shadow: var(--shadow-card);
+        }
+
+        /* ── RESPONSIVE ────────────────────────────────────────────── */
+        @media (max-width: 1024px) {
+            .party-hero-showcase {
+                grid-template-columns: 1fr;
+            }
+
+            .package-card.popular {
+                transform: none;
+            }
+
+            .package-card.popular:hover {
+                transform: translateY(-4px);
+            }
+
+            .stepper-rail {
+                display: none;
+            }
+
+            .inquiry-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 56px 0 52px;
+            }
+
+            .party-hero-platter {
+                height: 200px;
+            }
+
+            .form-grid-2,
+            .checkbox-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .inquiry-form-card {
+                padding: 26px 20px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .party-hero-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .package-body,
+            .event-story-body,
+            .addon-body {
+                padding: 20px 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="navbar-placeholder"></div>
+
+    <!-- 1. PARTY HERO -->
+    <section class="hero-section">
+        <div class="party-hero-backdrop" aria-hidden="true">
+            <img src="assets/images/banner/party-hero-banner.jpg" alt="Festive Indian wedding and party catering banquet setup">
+        </div>
+
+        <div class="container party-hero-inner">
+            <div class="fade-up">
+                <span class="section-label"><i class="fa-solid fa-champagne-glasses"></i> ROYAL CATERING &amp; BULK ORDERS</span>
+                <h1 class="party-hero-title">Celebrate with <span>Biryani</span></h1>
+                <p class="party-hero-subtitle">
+                    From intimate house warmings to grand 500-guest wedding receptions, our master chefs slow-cook sealed copper handis of saffron-kissed Hyderabadi and Lucknowi biryani—delivered hot or served live at your venue.
+                </p>
+                <div class="party-hero-actions">
+                    <a href="#packages" class="btn btn-primary btn-lg">
+                        <i class="fa-solid fa-crown"></i>
+                        <span>Explore Packages</span>
+                    </a>
+                    <a href="#inquiry-form" class="btn btn-secondary btn-lg">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>Request a Quote</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="party-hero-showcase scale-in">
+                <div class="party-hero-platter">
+                    <img src="assets/images/placeholders/party-orders-01-aromatic-saffron-dum-biryani-feast-platt.svg" alt="Aromatic saffron dum biryani feast platter garnished with fried onions and herbs">
+                </div>
+                <div class="party-hero-stats">
+                    <div class="hero-stat-box">
+                        <i class="fa-solid fa-users"></i>
+                        <span class="hero-stat-value" data-count="1250" data-suffix="+">0</span>
+                        <span class="hero-stat-label">Events Catered</span>
+                    </div>
+                    <div class="hero-stat-box">
+                        <i class="fa-solid fa-fire"></i>
+                        <span class="hero-stat-value">50 – 1,000+</span>
+                        <span class="hero-stat-label">Guest Capacity</span>
+                    </div>
+                    <div class="hero-stat-box">
+                        <i class="fa-solid fa-bowl-food"></i>
+                        <span class="hero-stat-value">100%</span>
+                        <span class="hero-stat-label">Halal &amp; Fresh Handi</span>
+                    </div>
+                    <div class="hero-stat-box">
+                        <i class="fa-solid fa-clock"></i>
+                        <span class="hero-stat-value">24 hrs</span>
+                        <span class="hero-stat-label">Quote Turnaround</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. PARTY PACKAGES -->
+    <section class="section" id="packages">
+        <div class="container">
+            <div class="section-header-center fade-up">
+                <span class="section-label"><i class="fa-solid fa-crown"></i> CURATED TIERS</span>
+                <h2 class="section-title">Catering Packages for Every Gathering</h2>
+                <p class="section-desc">
+                    Transparent per-event pricing crafted for effortless hosting. Every tier includes aged basmati dum biryani, freshly ground whole spices, and thermal-insulated delivery.
+                </p>
+            </div>
+
+            <div class="grid-3 packages-grid stagger">
+                <!-- Silver Package -->
+                <article class="card package-card fade-up">
+                    <div class="package-media">
+                        <span class="badge package-badge-float badge-tier"><i class="fa-solid fa-award"></i> Silver Tier</span>
+                        <img src="assets/images/placeholders/party-orders-02-hyderabadi-chicken-dum-biryani-tray-for-.svg" alt="Hyderabadi chicken dum biryani tray for 50 guests">
+                        <span class="package-guests-pill"><i class="fa-solid fa-users"></i> 50 Guests</span>
+                    </div>
+                    <div class="package-body">
+                        <h3 class="package-name">Silver Feast</h3>
+                        <div class="package-price">$899 – $1,150</div>
+                        <p class="package-per-head">Approx. $18 – $23 per guest</p>
+                        <div class="package-divider"></div>
+
+                        <div class="package-subhead">Menu Items Included</div>
+                        <ul class="package-menu-list">
+                            <li><i class="fa-solid fa-utensils"></i><span>2 Signature Dum Biryanis (Chicken &amp; Vegetable)</span></li>
+                            <li><i class="fa-solid fa-utensils"></i><span>2 Classic Starters (Paneer Tikka &amp; Samosa Platter)</span></li>
+                            <li><i class="fa-solid fa-utensils"></i><span>Mirchi Ka Salan, Burani Raita &amp; Mint Chutney</span></li>
+                            <li><i class="fa-solid fa-utensils"></i><span>Warm Saffron Gulab Jamun (50 pcs)</span></li>
+                        </ul>
+
+                        <div class="package-subhead">Package Features</div>
+                        <ul class="package-feature-list">
+                            <li><i class="fa-solid fa-check"></i><span>Heavy-duty insulated hot-box delivery</span></li>
+                            <li><i class="fa-solid fa-check"></i><span>Eco-friendly plates, napkins &amp; serving tongs</span></li>
+                            <li><i class="fa-solid fa-check"></i><span>Customizable mild or medium spice level</span></li>
+                        </ul>
+
+                        <div class="package-cta">
+                            <a href="#inquiry-form" class="btn btn-secondary w-full package-select-btn" data-package="Silver Feast (50 Guests)">
+                                <i class="fa-solid fa-envelope"></i>
+                                <span>Enquire Now</span>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Gold Package (Popular) -->
+                <article class="card package-card popular fade-up">
+                    <div class="package-media">
+                        <span class="badge badge-gold package-badge-float badge-popular"><i class="fa-solid fa-star"></i> Most Popular</span>
+                        <img src="assets/images/placeholders/party-orders-03-royal-saffron-mutton-and-chicken-biryani.svg" alt="Royal saffron mutton and chicken biryani feast for 100 guests">
+                        <span class="package-guests-pill"><i class="fa-solid fa-users"></i> 100 Guests</span>
+                    </div>
+                    <div class="package-body">
+                        <h3 class="package-name">Gold Royal</h3>
+                        <div class="package-price">$1,650 – $2,100</div>
+                        <p class="package-per-head">Approx. $16.50 – $21 per guest</p>
+                        <div class="package-divider"></div>
+
+                        <div class="package-subhead">Menu Items Included</div>
+                        <ul class="package-menu-list">
+                            <li><i class="fa-solid fa-utensils"></i><span>3 Royal Dum Biryanis (Hyderabadi Chicken, Lucknowi Mutton &amp; Veg)</span></li>
+                            <li><i class="fa-solid fa-utensils"></i><span>3 Tandoori Appetizers (Chicken 65, Seekh Kebab &amp; Aloo Tikki)</span></li>
+                            <li><i class="fa-solid fa-utensils"></i><span>2 Heritage Curries (Butter Chicken &amp; Dal Makhani) + Garlic Naan</span></li>
+                            <li><i class="fa-solid fa-utensils"></i><span>Shahi Tukda, Gulab Jamun &amp; Spiced Masala Chai</span></li>
+                        </ul>
+
+                        <div class="package-subhead">Package Features</div>
+                        <ul class="package-feature-list">
+                            <li><i class="fa-solid fa-check"></i><span>Complimentary pre-event tasting for 2 guests</span></li>
+                            <li><i class="fa-solid fa-check"></i><span>Stainless chafing dishes &amp; fuel canisters included</span></li>
+                            <li><i class="fa-solid fa-check"></i><span>2 uniformed buffet stewards for 3 hours</span></li>
+                        </ul>
+
+                        <div class="package-cta">
+                            <a href="#inquiry-form" class="btn btn-primary w-full package-select-btn" data-package="Gold Royal (100 Guests)">
+                                <i class="fa-solid fa-crown"></i>
+                                <span>Enquire Now</span>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Platinum Package -->
+                <article class="card package-card fade-up">
+                    <div class="package-media">
+                        <span class="badge package-badge-float badge-tier"><i class="fa-solid fa-gem"></i> Grand Banquet</span>
+                        <img src="assets/images/placeholders/party-orders-04-grand-platinum-biryani-banquet-spread-fo.svg" alt="Grand platinum biryani banquet spread for 200+ guests">
+                        <span class="package-guests-pill"><i class="fa-solid fa-users"></i> 200+ Guests</span>
+                    </div>
+                    <div class="package-body">
+                        <h3 class="package-name">Platinum Grandeur</h3>
+                        <div class="package-price">$3,200+</div>
+                        <p class="package-per-head">Custom pricing from $15.50 per guest</p>
+                        <div class="package-divider"></div>
+
+                        <div class="package-subhead">Menu Items Included</div>
+                        <ul class="package-menu-list">
+                            <li><i class="fa-solid fa-utensils"></i><span>4 Heritage Biryanis (Hyderabadi, Awadi Mutton, Prawn &amp; Jackfruit)</span></li>
+                            <li><i class="fa-solid fa-utensils"></i><span>4 Chef-Curated Starters + Signature Chaat Platter</span></li>
+                            <li><i class="fa-solid fa-utensils"></i><span>3 Regional Curries, Assorted Artisanal Breads &amp; Saffron Pulao</span></li>
+                            <li><i class="fa-solid fa-utensils"></i><span>Royal Dessert Trio, Mango Lassi &amp; Sweet Paan Service</span></li>
+                        </ul>
+
+                        <div class="package-subhead">Package Features</div>
+                        <ul class="package-feature-list">
+                            <li><i class="fa-solid fa-check"></i><span>Live copper-handi seal-breaking presentation</span></li>
+                            <li><i class="fa-solid fa-check"></i><span>Dedicated Catering Captain &amp; 4+ service staff</span></li>
+                            <li><i class="fa-solid fa-check"></i><span>Full linen buffet setup &amp; post-event teardown</span></li>
+                        </ul>
+
+                        <div class="package-cta">
+                            <a href="#inquiry-form" class="btn btn-secondary w-full package-select-btn" data-package="Platinum Grandeur (200+ Guests)">
+                                <i class="fa-solid fa-envelope"></i>
+                                <span>Enquire Now</span>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. HOW IT WORKS -->
+    <section class="section section-alt" id="how-it-works">
+        <div class="container">
+            <div class="section-header-center fade-up">
+                <span class="section-label"><i class="fa-solid fa-route"></i> HOW IT WORKS</span>
+                <h2 class="section-title">Four Effortless Steps to Your Feast</h2>
+                <p class="section-desc">
+                    From menu curation to the final garnish on the buffet line, our dedicated catering concierge keeps every milestone stress-free.
+                </p>
+            </div>
+
+            <div class="stepper-wrapper">
+                <div class="stepper-rail" aria-hidden="true"></div>
+                <div class="grid-4 stepper-grid stagger">
+                    <div class="step-card fade-up">
+                        <div class="step-badge-wrap">
+                            <i class="fa-solid fa-book-open"></i>
+                            <span class="step-number-pill">01</span>
+                        </div>
+                        <h3 class="step-title">Browse Packages</h3>
+                        <p class="step-desc">Compare Silver, Gold, and Platinum tiers based on your guest count, service style, and celebration scale.</p>
+                        <span class="step-timing">Step One</span>
+                    </div>
+
+                    <div class="step-card fade-up">
+                        <div class="step-badge-wrap">
+                            <i class="fa-solid fa-sliders"></i>
+                            <span class="step-number-pill">02</span>
+                        </div>
+                        <h3 class="step-title">Customize Menu</h3>
+                        <p class="step-desc">Select regional biryani cuts, vegetarian or vegan ratios, spice warmth, and optional live chef stations.</p>
+                        <span class="step-timing">Step Two</span>
+                    </div>
+
+                    <div class="step-card fade-up">
+                        <div class="step-badge-wrap">
+                            <i class="fa-solid fa-calendar-check"></i>
+                            <span class="step-number-pill">03</span>
+                        </div>
+                        <h3 class="step-title">Confirm Date &amp; Venue</h3>
+                        <p class="step-desc">Enjoy a complimentary tasting, lock your date with a deposit, and finalize venue access &amp; timing.</p>
+                        <span class="step-timing">Step Three</span>
+                    </div>
+
+                    <div class="step-card fade-up">
+                        <div class="step-badge-wrap">
+                            <i class="fa-solid fa-fire"></i>
+                            <span class="step-number-pill">04</span>
+                        </div>
+                        <h3 class="step-title">We Handle the Rest</h3>
+                        <p class="step-desc">We slow-cook fresh handis right before service, set up elegant chafing stations, and serve your guests.</p>
+                        <span class="step-timing">Event Day</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. EVENT TYPES -->
+    <section class="section" id="event-types">
+        <div class="container">
+            <div class="section-header-center fade-up">
+                <span class="section-label"><i class="fa-solid fa-calendar-days"></i> EVENT TYPES</span>
+                <h2 class="section-title">Tailored Catering for Every Occasion</h2>
+                <p class="section-desc">
+                    Whether your celebration calls for regal white-glove banquets or relaxed family-style platters, we adapt presentation and pacing to suit the moment.
+                </p>
+            </div>
+
+            <div class="grid-3 stagger">
+                <article class="card event-card fade-up">
+                    <div class="img-overlay-wrap event-img-box">
+                        <img src="assets/images/placeholders/party-orders-05-grand-wedding-reception-dining-tables-an.svg" alt="Grand wedding reception dining tables and celebration lights">
+                        <div class="event-icon-float"><i class="fa-solid fa-gem"></i></div>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Weddings</h3>
+                        <p class="card-text">Sangeet nights, nikah banquets, and grand receptions featuring ceremonial dum-handi unsealing and full hospitality teams.</p>
+                        <span class="event-meta">100 – 1,000+ Guests</span>
+                    </div>
+                </article>
+
+                <article class="card event-card fade-up">
+                    <div class="img-overlay-wrap event-img-box">
+                        <img src="https://images.unsplash.com/photo-1555244162-803834f70033?w=600&h=420&fit=crop" alt="Corporate luncheon and executive event catering buffet">
+                        <div class="event-icon-float"><i class="fa-solid fa-briefcase"></i></div>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Corporate Events</h3>
+                        <p class="card-text">Punctual executive lunches, product launches, and annual galas with clearly labeled dietary &amp; allergen cards.</p>
+                        <span class="event-meta">50 – 500 Guests</span>
+                    </div>
+                </article>
+
+                <article class="card event-card fade-up">
+                    <div class="img-overlay-wrap event-img-box">
+                        <img src="assets/images/placeholders/party-orders-06-joyful-birthday-dinner-celebration-with-.svg" alt="Joyful birthday dinner celebration with family and friends">
+                        <div class="event-icon-float"><i class="fa-solid fa-cake-candles"></i></div>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Birthday Parties</h3>
+                        <p class="card-text">Milestone birthdays with kid-friendly mild biryanis, crispy tandoori bites, and vibrant dessert spreads.</p>
+                        <span class="event-meta">50 – 150 Guests</span>
+                    </div>
+                </article>
+
+                <article class="card event-card fade-up">
+                    <div class="img-overlay-wrap event-img-box">
+                        <img src="assets/images/placeholders/party-orders-07-community-and-religious-gathering-shared.svg" alt="Community and religious gathering shared meal setup">
+                        <div class="event-icon-float"><i class="fa-solid fa-hands-praying"></i></div>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Religious Gatherings</h3>
+                        <p class="card-text">Respectful, 100% Halal or pure-vegetarian sattvic kitchens prepared for prayer meets, iftars, and pujas.</p>
+                        <span class="event-meta">50 – 600 Guests</span>
+                    </div>
+                </article>
+
+                <article class="card event-card fade-up">
+                    <div class="img-overlay-wrap event-img-box">
+                        <img src="assets/images/placeholders/party-orders-08-warm-house-warming-feast-shared-around-a.svg" alt="Warm house warming feast shared around a dining table">
+                        <div class="event-icon-float"><i class="fa-solid fa-house-chimney"></i></div>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">House Warmings</h3>
+                        <p class="card-text">Effortless drop-off handis and warm appetizers that turn your new home into a welcoming feast without kitchen stress.</p>
+                        <span class="event-meta">50 – 120 Guests</span>
+                    </div>
+                </article>
+
+                <article class="card event-card fade-up">
+                    <div class="img-overlay-wrap event-img-box">
+                        <img src="assets/images/placeholders/party-orders-09-festive-indian-spices-and-celebratory-di.svg" alt="Festive Indian spices and celebratory Diwali and Eid dishes">
+                        <div class="event-icon-float"><i class="fa-solid fa-sun"></i></div>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Festivals</h3>
+                        <p class="card-text">Eid, Diwali, Holi, and community melas catered at scale with rich saffron sweets and aromatic chai bars.</p>
+                        <span class="event-meta">75 – 800 Guests</span>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. ADD-ONS -->
+    <section class="section section-alt" id="add-ons">
+        <div class="container">
+            <div class="section-header-center fade-up">
+                <span class="section-label"><i class="fa-solid fa-plus"></i> LIVE STATIONS &amp; ADD-ONS</span>
+                <h2 class="section-title">Elevate Your Catering Experience</h2>
+                <p class="section-desc">
+                    Pair any package with interactive chef counters, artisanal beverages, and curated ambiance. Click any add-on below to pre-load it into your inquiry.
+                </p>
+            </div>
+
+            <div class="grid-3 stagger">
+                <article class="card addon-card fade-up">
+                    <div class="addon-media">
+                        <img src="assets/images/placeholders/party-orders-10-freshly-baked-flatbreads-and-naan-from-t.svg" alt="Freshly baked flatbreads and naan from the tandoor">
+                        <span class="addon-price-tag">$4.50 / guest</span>
+                    </div>
+                    <div class="addon-body">
+                        <div class="addon-title-row">
+                            <i class="fa-solid fa-bread-slice"></i>
+                            <h3 class="card-title">Naan Bread Station</h3>
+                        </div>
+                        <p class="card-text">Blistered butter, roasted garlic, and Peshawari stuffed naans brushed with ghee and served steaming hot.</p>
+                        <button type="button" class="btn btn-secondary btn-sm addon-toggle-btn" data-addon="Naan Bread Station ($4.50/guest)">
+                            <i class="fa-solid fa-plus"></i>
+                            <span>Add to Enquiry</span>
+                        </button>
+                    </div>
+                </article>
+
+                <article class="card addon-card fade-up">
+                    <div class="addon-media">
+                        <img src="https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=600&h=400&fit=crop" alt="Charcoal grilled skewers and kebab platters">
+                        <span class="addon-price-tag">$7.00 / guest</span>
+                    </div>
+                    <div class="addon-body">
+                        <div class="addon-title-row">
+                            <i class="fa-solid fa-fire"></i>
+                            <h3 class="card-title">Live Kebab Counter</h3>
+                        </div>
+                        <p class="card-text">On-site chef searing lamb seekh kebabs, malai chicken tikka, and charred paneer over glowing charcoal.</p>
+                        <button type="button" class="btn btn-secondary btn-sm addon-toggle-btn" data-addon="Live Kebab Counter ($7.00/guest)">
+                            <i class="fa-solid fa-plus"></i>
+                            <span>Add to Enquiry</span>
+                        </button>
+                    </div>
+                </article>
+
+                <article class="card addon-card fade-up">
+                    <div class="addon-media">
+                        <img src="assets/images/placeholders/party-orders-11-curated-festive-dessert-table-and-sweet-.svg" alt="Curated festive dessert table and sweet platters">
+                        <span class="addon-price-tag">$5.50 / guest</span>
+                    </div>
+                    <div class="addon-body">
+                        <div class="addon-title-row">
+                            <i class="fa-solid fa-cookie-bite"></i>
+                            <h3 class="card-title">Dessert Bar</h3>
+                        </div>
+                        <p class="card-text">Pistachio rasmalai, saffron gulab jamun, warm gajar halwa, and cardamom kheer in brass bowls.</p>
+                        <button type="button" class="btn btn-secondary btn-sm addon-toggle-btn" data-addon="Dessert Bar ($5.50/guest)">
+                            <i class="fa-solid fa-plus"></i>
+                            <span>Add to Enquiry</span>
+                        </button>
+                    </div>
+                </article>
+
+                <article class="card addon-card fade-up">
+                    <div class="addon-media">
+                        <img src="assets/images/placeholders/party-orders-12-refreshing-indian-beverages-and-mango-la.svg" alt="Refreshing Indian beverages and mango lassi bar">
+                        <span class="addon-price-tag">$3.50 / guest</span>
+                    </div>
+                    <div class="addon-body">
+                        <div class="addon-title-row">
+                            <i class="fa-solid fa-mug-hot"></i>
+                            <h3 class="card-title">Beverage Package</h3>
+                        </div>
+                        <p class="card-text">Chilled Alphonso mango lassi, rose falooda, mint nimbu pani, and freshly brewed ginger masala chai.</p>
+                        <button type="button" class="btn btn-secondary btn-sm addon-toggle-btn" data-addon="Beverage Package ($3.50/guest)">
+                            <i class="fa-solid fa-plus"></i>
+                            <span>Add to Enquiry</span>
+                        </button>
+                    </div>
+                </article>
+
+                <article class="card addon-card fade-up">
+                    <div class="addon-media">
+                        <img src="assets/images/placeholders/party-orders-13-warm-festive-banquet-table-styling-and-f.svg" alt="Warm festive banquet table styling and floral decor">
+                        <span class="addon-price-tag">From $450</span>
+                    </div>
+                    <div class="addon-body">
+                        <div class="addon-title-row">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            <h3 class="card-title">Decoration Setup</h3>
+                        </div>
+                        <p class="card-text">Hammered copper chafing vessels, marigold &amp; jasmine garlands, crimson linen draping, and brass lanterns.</p>
+                        <button type="button" class="btn btn-secondary btn-sm addon-toggle-btn" data-addon="Decoration Setup (From $450)">
+                            <i class="fa-solid fa-plus"></i>
+                            <span>Add to Enquiry</span>
+                        </button>
+                    </div>
+                </article>
+
+                <article class="card addon-card fade-up">
+                    <div class="addon-media">
+                        <img src="assets/images/placeholders/party-orders-14-atmospheric-evening-dining-room-with-liv.svg" alt="Atmospheric evening dining room with live musical ambiance">
+                        <span class="addon-price-tag">From $600</span>
+                    </div>
+                    <div class="addon-body">
+                        <div class="addon-title-row">
+                            <i class="fa-solid fa-music"></i>
+                            <h3 class="card-title">Live Music</h3>
+                        </div>
+                        <p class="card-text">Classical sitar &amp; tabla duo or soulful acoustic Sufi trio curated to match your reception or festive dinner.</p>
+                        <button type="button" class="btn btn-secondary btn-sm addon-toggle-btn" data-addon="Live Music (From $600)">
+                            <i class="fa-solid fa-plus"></i>
+                            <span>Add to Enquiry</span>
+                        </button>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. TESTIMONIALS (EVENT SPOTLIGHT GRID) -->
+    <section class="section" id="event-testimonials">
+        <div class="container">
+            <div class="section-header-center fade-up">
+                <span class="section-label"><i class="fa-solid fa-quote-left"></i> CLIENT STORIES</span>
+                <h2 class="section-title">Memorable Feasts, Told by Our Hosts</h2>
+                <p class="section-desc">
+                    Real moments from weddings, executive galas, and community festivals where our copper handis took center stage.
+                </p>
+            </div>
+
+            <div class="grid-3 stagger">
+                <article class="card event-story-card fade-up">
+                    <div class="event-story-photo">
+                        <img src="assets/images/placeholders/party-orders-15-plated-wedding-reception-dinner-service-.svg" alt="Plated wedding reception dinner service by Biryani House">
+                        <span class="event-story-tag"><i class="fa-solid fa-gem"></i> Wedding Reception • 280 Guests</span>
+                    </div>
+                    <div class="event-story-body">
+                        <div class="stars" aria-label="5 out of 5 stars">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="event-story-quote">
+                            "When the chefs broke open the dough seal on the Lucknowi mutton handis, the saffron aroma filled the entire marquee. Three weeks later, our guests are still texting us about the biryani and live kebab station."
+                        </p>
+                        <div class="event-story-author">
+                            <img src="assets/images/placeholders/party-orders-16-tariq-and-sana-rahman.svg" alt="Tariq and Sana Rahman" class="testimonial-avatar">
+                            <div class="event-story-author-meta">
+                                <div class="testimonial-name">Tariq &amp; Sana Rahman</div>
+                                <div class="testimonial-role">Platinum Grandeur Package</div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card event-story-card fade-up">
+                    <div class="event-story-photo">
+                        <img src="assets/images/placeholders/party-orders-17-corporate-annual-summit-catering-buffet-.svg" alt="Corporate annual summit catering buffet setup">
+                        <span class="event-story-tag"><i class="fa-solid fa-briefcase"></i> Corporate Gala • 150 Guests</span>
+                    </div>
+                    <div class="event-story-body">
+                        <div class="stars" aria-label="5 out of 5 stars">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="event-story-quote">
+                            "Setup finished 25 minutes ahead of schedule, every vegan and halal tray was impeccably labeled, and the Hyderabadi chicken biryani stayed piping hot through two keynote speeches."
+                        </p>
+                        <div class="event-story-author">
+                            <img src="assets/images/placeholders/party-orders-18-priya-deshmukh.svg" alt="Priya Deshmukh" class="testimonial-avatar">
+                            <div class="event-story-author-meta">
+                                <div class="testimonial-name">Priya Deshmukh</div>
+                                <div class="testimonial-role">Operations Lead, Northstar Tech</div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card event-story-card fade-up">
+                    <div class="event-story-photo">
+                        <img src="assets/images/placeholders/party-orders-19-festive-community-diwali-dinner-evening-.svg" alt="Festive community Diwali dinner evening ambiance">
+                        <span class="event-story-tag"><i class="fa-solid fa-sun"></i> Diwali Feast • 110 Guests</span>
+                    </div>
+                    <div class="event-story-body">
+                        <div class="stars" aria-label="5 out of 5 stars">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="event-story-quote">
+                            "From the marigold buffet styling to the mango lassi bar and jackfruit biryani for our vegetarian elders, Biryani House made hosting 110 neighbors feel completely effortless."
+                        </p>
+                        <div class="event-story-author">
+                            <img src="assets/images/placeholders/party-orders-20-vikram-meera-nair.svg" alt="Vikram &amp; Meera Nair" class="testimonial-avatar">
+                            <div class="event-story-author-meta">
+                                <div class="testimonial-name">Vikram &amp; Meera Nair</div>
+                                <div class="testimonial-role">Gold Royal + Decoration Setup</div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. INQUIRY FORM -->
+    <section class="section section-alt" id="inquiry-form">
+        <div class="container">
+            <div class="section-header-center fade-up">
+                <span class="section-label"><i class="fa-solid fa-envelope-open-text"></i> CATERING ENQUIRY</span>
+                <h2 class="section-title">Reserve Your Event Date</h2>
+                <p class="section-desc">
+                    Tell us about your celebration and preferred flavors. Our catering director responds within 24 hours with a tailored menu proposal and quote.
+                </p>
+            </div>
+
+            <div class="inquiry-layout">
+                <!-- Concierge Aside -->
+                <aside class="inquiry-aside slide-left">
+                    <img src="assets/images/placeholders/party-orders-21-chef-prepared-traditional-copper-pot-dum.svg" alt="Chef-prepared traditional copper pot dum biryani" class="inquiry-aside-img">
+                    <div class="inquiry-aside-body">
+                        <h3 class="inquiry-aside-title">Catering Concierge</h3>
+                        <p class="inquiry-aside-desc">
+                            Need urgent bulk delivery or a custom tasting for 300+ guests? Reach our events desk directly.
+                        </p>
+                        <div class="concierge-list">
+                            <div class="concierge-item">
+                                <i class="fa-solid fa-phone"></i>
+                                <span><strong>Events Desk:</strong> +1 (555) 234-8910</span>
+                            </div>
+                            <div class="concierge-item">
+                                <i class="fa-solid fa-envelope"></i>
+                                <span><strong>Email:</strong> catering@biryanihouse.com</span>
+                            </div>
+                            <div class="concierge-item">
+                                <i class="fa-regular fa-clock"></i>
+                                <span><strong>Lead Time:</strong> 72 hrs standard (24 hrs express trays)</span>
+                            </div>
+                            <div class="concierge-item">
+                                <i class="fa-solid fa-location-dot"></i>
+                                <span><strong>Service Radius:</strong> Metro Area &amp; 45-Mile Surroundings</span>
+                            </div>
+                        </div>
+                        <a href="menu.html" class="btn btn-secondary w-full">
+                            <i class="fa-solid fa-book-open"></i>
+                            <span>View Full A La Carte Menu</span>
+                        </a>
+                    </div>
+                </aside>
+
+                <!-- Full Inquiry Form -->
+                <div class="inquiry-form-card slide-right">
+                    <div class="selected-addons-bar" id="selected-addons-bar">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span id="selected-summary-text"></span>
+                    </div>
+
+                    <form id="catering-inquiry-form" novalidate>
+                        <div class="form-grid-2">
+                            <div class="form-group">
+                                <label for="inq-name" class="form-label">Full Name *</label>
+                                <input type="text" id="inq-name" name="name" class="form-input" placeholder="Your full name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="inq-email" class="form-label">Email Address *</label>
+                                <input type="email" id="inq-email" name="email" class="form-input" placeholder="you@example.com" required>
+                            </div>
+                        </div>
+
+                        <div class="form-grid-2">
+                            <div class="form-group">
+                                <label for="inq-phone" class="form-label">Phone Number *</label>
+                                <input type="tel" id="inq-phone" name="phone" class="form-input" placeholder="+1 (555) 000-0000" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="inq-event-type" class="form-label">Event Type *</label>
+                                <select id="inq-event-type" name="eventType" class="form-input" required>
+                                    <option value="">Select event type</option>
+                                    <option value="Wedding / Reception">Wedding / Reception</option>
+                                    <option value="Corporate Event">Corporate Event</option>
+                                    <option value="Birthday Party">Birthday Party</option>
+                                    <option value="Religious Gathering">Religious Gathering</option>
+                                    <option value="House Warming">House Warming</option>
+                                    <option value="Festival Celebration">Festival Celebration</option>
+                                    <option value="Other Celebration">Other Celebration</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-grid-2">
+                            <div class="form-group">
+                                <label for="inq-guests" class="form-label">Number of Guests *</label>
+                                <input type="number" id="inq-guests" name="guests" class="form-input" min="20" max="5000" placeholder="e.g. 100" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="inq-date" class="form-label">Preferred Date *</label>
+                                <input type="date" id="inq-date" name="preferredDate" class="form-input" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <span class="form-label">Menu Preferences</span>
+                            <div class="checkbox-grid">
+                                <label class="checkbox-pill">
+                                    <input type="checkbox" name="menuPref" value="Hyderabadi Chicken Dum Biryani">
+                                    <span>Hyderabadi Chicken Dum Biryani</span>
+                                </label>
+                                <label class="checkbox-pill">
+                                    <input type="checkbox" name="menuPref" value="Lucknowi Mutton Biryani">
+                                    <span>Lucknowi Mutton Biryani</span>
+                                </label>
+                                <label class="checkbox-pill">
+                                    <input type="checkbox" name="menuPref" value="Royal Paneer & Jackfruit (Veg)">
+                                    <span>Royal Paneer &amp; Jackfruit (Veg)</span>
+                                </label>
+                                <label class="checkbox-pill">
+                                    <input type="checkbox" name="menuPref" value="Vegan & Gluten-Free Trays">
+                                    <span>Vegan &amp; Gluten-Free Trays</span>
+                                </label>
+                                <label class="checkbox-pill">
+                                    <input type="checkbox" name="menuPref" value="Mild / Kid-Friendly Spice">
+                                    <span>Mild / Kid-Friendly Spice</span>
+                                </label>
+                                <label class="checkbox-pill">
+                                    <input type="checkbox" name="menuPref" value="Live Counters & Service Staff">
+                                    <span>Live Counters &amp; Service Staff</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="inq-notes" class="form-label">Special Requirements</label>
+                            <textarea id="inq-notes" name="specialRequirements" class="form-input form-textarea" placeholder="Share selected package, add-ons, venue address, nut/dairy allergies, or serving time..."></textarea>
+                        </div>
+
+                        <div class="form-submit-wrap">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                <span>Submit Catering Enquiry</span>
+                            </button>
+                            <p class="form-note">No upfront payment required to receive your custom catering proposal.</p>
+                        </div>
+                    </form>
+
+                    <div class="inquiry-success" id="inquiry-success" role="status" aria-live="polite">
+                        <div class="inquiry-success-icon">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+                        <h3 class="card-title">Enquiry Received — Thank You!</h3>
+                        <p class="card-text" id="inquiry-success-msg"></p>
+                        <div style="margin-top: 22px; display: flex; justify-content: center;">
+                            <button type="button" class="btn btn-secondary" id="inquiry-reset-btn">
+                                <i class="fa-solid fa-rotate-left"></i>
+                                <span>Send Another Enquiry</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="footer-placeholder"></div>
+    <script src="components.js"></script>
+    <script>
+        (function initPartyOrdersPage() {
+            const form = document.getElementById('catering-inquiry-form');
+            const successBox = document.getElementById('inquiry-success');
+            const successMsg = document.getElementById('inquiry-success-msg');
+            const resetBtn = document.getElementById('inquiry-reset-btn');
+            const notesField = document.getElementById('inq-notes');
+            const dateInput = document.getElementById('inq-date');
+            const summaryBar = document.getElementById('selected-addons-bar');
+            const summaryText = document.getElementById('selected-summary-text');
+
+            let selectedPackage = '';
+            const selectedAddons = new Set();
+
+            if (dateInput) {
+                const today = new Date().toISOString().split('T')[0];
+                dateInput.setAttribute('min', today);
+            }
+
+            function syncSelectionBanner() {
+                const parts = [];
+                if (selectedPackage) parts.push('Package: ' + selectedPackage);
+                if (selectedAddons.size > 0) parts.push('Add-ons: ' + Array.from(selectedAddons).join(', '));
+
+                if (parts.length > 0) {
+                    summaryText.textContent = parts.join(' | ');
+                    summaryBar.classList.add('visible');
+                } else {
+                    summaryBar.classList.remove('visible');
+                }
+            }
+
+            function appendSelectionToNotes() {
+                const lines = [];
+                if (selectedPackage) lines.push('Selected Package: ' + selectedPackage);
+                if (selectedAddons.size > 0) lines.push('Selected Add-ons: ' + Array.from(selectedAddons).join(', '));
+                const existing = notesField.value
+                    .split('\n')
+                    .filter(line => !line.startsWith('Selected Package:') && !line.startsWith('Selected Add-ons:'))
+                    .join('\n')
+                    .trim();
+                notesField.value = [lines.join('\n'), existing].filter(Boolean).join('\n\n');
+            }
+
+            document.querySelectorAll('.package-select-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    selectedPackage = btn.dataset.package || '';
+                    syncSelectionBanner();
+                    appendSelectionToNotes();
+                });
+            });
+
+            document.querySelectorAll('.addon-toggle-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const addon = btn.dataset.addon;
+                    if (!addon) return;
+                    if (selectedAddons.has(addon)) {
+                        selectedAddons.delete(addon);
+                        btn.classList.remove('selected');
+                        btn.innerHTML = '<i class="fa-solid fa-plus"></i><span>Add to Enquiry</span>';
+                    } else {
+                        selectedAddons.add(addon);
+                        btn.classList.add('selected');
+                        btn.innerHTML = '<i class="fa-solid fa-check"></i><span>Added to Enquiry</span>';
+                    }
+                    syncSelectionBanner();
+                    appendSelectionToNotes();
+                });
+            });
+
+            if (form) {
+                form.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    if (!form.reportValidity()) return;
+
+                    const name = document.getElementById('inq-name').value.trim();
+                    const guests = document.getElementById('inq-guests').value.trim();
+                    const eventType = document.getElementById('inq-event-type').value;
+                    const date = document.getElementById('inq-date').value;
+                    const ref = 'BH-' + Math.floor(100000 + Math.random() * 900000);
+
+                    successMsg.textContent =
+                        'Reference ' + ref + ' — Thank you, ' + name + '. Our catering concierge has received your ' +
+                        eventType + ' enquiry for ' + guests + ' guests on ' + date +
+                        ' and will send your tailored menu quote within 24 hours.';
+
+                    form.style.display = 'none';
+                    summaryBar.classList.remove('visible');
+                    successBox.classList.add('visible');
+                });
+            }
+
+            if (resetBtn) {
+                resetBtn.addEventListener('click', () => {
+                    form.reset();
+                    selectedPackage = '';
+                    selectedAddons.clear();
+                    document.querySelectorAll('.addon-toggle-btn').forEach(btn => {
+                        btn.classList.remove('selected');
+                        btn.innerHTML = '<i class="fa-solid fa-plus"></i><span>Add to Enquiry</span>';
+                    });
+                    syncSelectionBanner();
+                    successBox.classList.remove('visible');
+                    form.style.display = '';
+                });
+            }
+        })();
+    </script>
+</body>
+</html>

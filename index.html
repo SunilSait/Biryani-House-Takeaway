@@ -1,0 +1,1611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home — Biryani House & Takeaway</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ─── SHARED PAGE HELPERS ───────────────────────────── */
+        .section-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .section-cta-wrap {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        [dir="rtl"] .rtl-flip {
+            transform: scaleX(-1);
+        }
+
+        /* ─── 1. HERO SECTION ───────────────────────────────── */
+        .hero-section {
+            position: relative;
+            min-height: calc(100vh - var(--header-height));
+            min-height: 640px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 88px 0 72px;
+            overflow: hidden;
+            background-color: var(--secondary-dark);
+            background-image:
+                linear-gradient(160deg, rgba(12, 10, 9, 0.82) 0%, rgba(28, 25, 23, 0.72) 55%, rgba(153, 27, 27, 0.42) 100%),
+                url('assets/images/hero-biryani.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 820px;
+            margin: 0 auto;
+        }
+
+        .hero-section .section-label {
+            background: rgba(217, 119, 6, 0.18);
+            border: 1px solid rgba(245, 158, 11, 0.4);
+            color: #FDE68A;
+            padding: 8px 18px;
+            border-radius: var(--radius-full);
+            margin-bottom: 22px;
+        }
+
+        .hero-title {
+            color: #FAFAF9;
+            font-weight: 600;
+            margin-bottom: 20px;
+            letter-spacing: -0.01em;
+            text-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
+        }
+
+        .hero-subtitle {
+            color: #E7E5E4;
+            font-size: clamp(1rem, 2vw, 1.18rem);
+            font-weight: 400;
+            max-width: 650px;
+            margin: 0 auto 34px;
+            line-height: 1.75;
+        }
+
+        .hero-ctas {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 48px;
+        }
+
+        .hero-btn-outline {
+            color: #FAFAF9;
+            border-color: rgba(250, 250, 249, 0.45);
+            background: rgba(28, 25, 23, 0.45);
+            backdrop-filter: blur(8px);
+        }
+
+        .hero-btn-outline:hover {
+            background: #FAFAF9;
+            color: var(--secondary);
+            border-color: #FAFAF9;
+        }
+
+        .hero-highlights {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 28px;
+            flex-wrap: wrap;
+            padding-top: 28px;
+            border-top: 1px solid rgba(255, 255, 255, 0.16);
+        }
+
+        .hero-highlight-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: #E7E5E4;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .hero-highlight-item i {
+            color: #F59E0B;
+            font-size: 0.95rem;
+        }
+
+        /* ─── 2. SIGNATURE DISHES (ASYMMETRIC BENTO GRID) ───── */
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 24px;
+        }
+
+        .bento-card {
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .bento-card-featured {
+            grid-column: span 6;
+            grid-row: span 2;
+        }
+
+        .bento-card-wide {
+            grid-column: span 6;
+            flex-direction: row;
+        }
+
+        .bento-card-compact {
+            grid-column: span 3;
+        }
+
+        .bento-img-wrap {
+            position: relative;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .bento-card-featured .bento-img-wrap {
+            height: 360px;
+        }
+
+        .bento-card-wide .bento-img-wrap {
+            width: 44%;
+            min-height: 230px;
+        }
+
+        .bento-card-compact .bento-img-wrap {
+            height: 195px;
+        }
+
+        .bento-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform var(--transition-slow);
+        }
+
+        .bento-card:hover .bento-img-wrap img {
+            transform: scale(1.06);
+        }
+
+        .bento-badge-float {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            background: rgba(28, 25, 23, 0.85);
+            color: #FAFAF9;
+            backdrop-filter: blur(6px);
+        }
+
+        [dir="rtl"] .bento-badge-float {
+            left: auto;
+            right: 14px;
+        }
+
+        .bento-body {
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            flex: 1;
+            text-align: center;
+        }
+
+        .bento-card-wide .bento-body {
+            justify-content: center;
+        }
+
+        .bento-meta {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border-light);
+            flex-wrap: wrap;
+        }
+
+        .bento-price {
+            font-family: var(--font-heading);
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        /* ─── 3. ABOUT PREVIEW (SPLIT + STATS) ─────────────── */
+        .about-split {
+            display: grid;
+            grid-template-columns: 1.05fr 1fr;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .about-media {
+            position: relative;
+        }
+
+        .about-media .img-overlay-wrap {
+            height: 500px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .about-est-badge {
+            position: absolute;
+            bottom: 24px;
+            left: 24px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-lg);
+            padding: 16px 22px;
+            box-shadow: var(--shadow-lg);
+            text-align: center;
+        }
+
+        [dir="rtl"] .about-est-badge {
+            left: auto;
+            right: 24px;
+        }
+
+        .about-est-year {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary);
+            display: block;
+            line-height: 1.1;
+        }
+
+        .about-est-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-muted);
+        }
+
+        .about-story {
+            text-align: center;
+        }
+
+        .about-story p {
+            margin-bottom: 16px;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin: 28px 0 30px;
+        }
+
+        .stat-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-md);
+            padding: 18px 14px;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .stat-number {
+            font-family: var(--font-heading);
+            font-size: 1.85rem;
+            font-weight: 600;
+            color: var(--primary);
+            line-height: 1.2;
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        /* ─── 4. WHY CHOOSE US ──────────────────────────────── */
+        .feature-card {
+            text-align: center;
+            padding: 32px 24px;
+            border-top: 3px solid transparent;
+        }
+
+        .feature-card:hover {
+            border-top-color: var(--primary);
+        }
+
+        .feature-icon-box {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 20px;
+            border-radius: var(--radius-full);
+            background: rgba(185, 28, 28, 0.09);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            transition: all var(--transition-base);
+        }
+
+        html.dark .feature-icon-box {
+            background: rgba(239, 68, 68, 0.14);
+        }
+
+        .feature-card:hover .feature-icon-box {
+            background: var(--primary);
+            color: #FFFFFF;
+            transform: scale(1.06);
+        }
+
+        /* ─── 5. MENU HIGHLIGHTS (TABS + CARDS) ─────────────── */
+        .menu-tabs-bar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 36px;
+        }
+
+        .menu-tab {
+            padding: 10px 22px;
+            border-radius: var(--radius-full);
+            border: 1.5px solid var(--border-color);
+            background: var(--bg-card);
+            color: var(--text-secondary);
+            font-size: 0.88rem;
+            font-weight: 600;
+            transition: all var(--transition-fast);
+        }
+
+        .menu-tab:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .menu-tab.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #FFFFFF;
+            box-shadow: var(--shadow-primary);
+        }
+
+        .menu-card {
+            display: flex;
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .menu-card .card-body {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            flex: 1;
+        }
+
+        .menu-card-top {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        .menu-spice-level {
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .menu-card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            margin-top: 18px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .menu-price {
+            font-family: var(--font-heading);
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        /* ─── 6. SPECIAL OFFERS PARALLAX BANNER ─────────────── */
+        .offer-banner {
+            position: relative;
+            padding: 96px 0;
+            text-align: center;
+            overflow: hidden;
+            background-color: var(--secondary-dark);
+            background-image:
+                linear-gradient(135deg, rgba(12, 10, 9, 0.88) 0%, rgba(153, 27, 27, 0.72) 100%),
+                url('https://images.unsplash.com/photo-1530062845289-9109b2c9c868?w=1920&h=900&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .offer-pattern {
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(rgba(245, 158, 11, 0.16) 1.5px, transparent 1.5px);
+            background-size: 26px 26px;
+            pointer-events: none;
+        }
+
+        .offer-inner {
+            position: relative;
+            z-index: 2;
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 40px 32px;
+            border-radius: var(--radius-xl);
+            border: 1px solid rgba(253, 230, 138, 0.28);
+            background: rgba(28, 25, 23, 0.58);
+            backdrop-filter: blur(10px);
+        }
+
+        .offer-inner .section-label {
+            color: #FDE68A;
+        }
+
+        .offer-inner h2 {
+            color: #FAFAF9;
+            margin-bottom: 14px;
+        }
+
+        .offer-inner p {
+            color: #E7E5E4;
+            margin-bottom: 24px;
+        }
+
+        .offer-code-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 20px;
+            border-radius: var(--radius-full);
+            border: 1px dashed #F59E0B;
+            background: rgba(217, 119, 6, 0.16);
+            color: #FDE68A;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            margin-bottom: 26px;
+        }
+
+        /* ─── 7. TESTIMONIALS ENHANCEMENTS ──────────────────── */
+        .testimonial-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-xl);
+            padding: 36px 32px;
+            box-shadow: var(--shadow-card);
+            text-align: center;
+        }
+
+        .testimonial-slider {
+            min-height: 270px;
+        }
+
+        .testimonial-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .testimonial-quote-icon {
+            font-size: 1.4rem;
+            color: var(--primary);
+            margin-bottom: 12px;
+            opacity: 0.85;
+        }
+
+        .testimonial-card .stars {
+            justify-content: center;
+            margin-bottom: 14px;
+        }
+
+        /* ─── 8. OUR PROCESS (HORIZONTAL STEPPED TIMELINE) ───── */
+        .process-timeline {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            position: relative;
+        }
+
+        .process-timeline::before {
+            content: '';
+            position: absolute;
+            top: 44px;
+            left: 12%;
+            right: 12%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 50%, var(--primary) 100%);
+            opacity: 0.35;
+            z-index: 0;
+        }
+
+        .process-step {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 16px;
+        }
+
+        .process-icon-wrap {
+            width: 68px;
+            height: 68px;
+            margin: 0 auto 18px;
+            border-radius: var(--radius-full);
+            background: var(--bg-card);
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.35rem;
+            box-shadow: var(--shadow-md);
+            position: relative;
+            transition: all var(--transition-base);
+        }
+
+        .process-step:hover .process-icon-wrap {
+            background: var(--primary);
+            color: #FFFFFF;
+            transform: translateY(-4px);
+        }
+
+        .process-step-num {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            width: 26px;
+            height: 26px;
+            border-radius: var(--radius-full);
+            background: var(--accent);
+            color: #FFFFFF;
+            font-size: 0.72rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        [dir="rtl"] .process-step-num {
+            right: auto;
+            left: -8px;
+        }
+
+        .process-step h4 {
+            margin-bottom: 8px;
+        }
+
+        .process-step p {
+            font-size: 0.88rem;
+        }
+
+        /* ─── 9. INSTAGRAM FEED (MASONRY-STYLE LAYOUT) ──────── */
+        .insta-masonry {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-auto-rows: 170px;
+            gap: 18px;
+        }
+
+        .insta-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-card);
+        }
+
+        .insta-item-tall {
+            grid-row: span 2;
+        }
+
+        .insta-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform var(--transition-slow);
+        }
+
+        .insta-item:hover img {
+            transform: scale(1.07);
+        }
+
+        .insta-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(28, 25, 23, 0.65);
+            color: #FAFAF9;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 16px;
+            text-align: center;
+            opacity: 0;
+            transition: opacity var(--transition-base);
+        }
+
+        .insta-item:hover .insta-overlay {
+            opacity: 1;
+        }
+
+        .insta-overlay i {
+            font-size: 1.4rem;
+        }
+
+        .insta-overlay span {
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        /* ─── 10. NEWSLETTER & APP CTA SECTION ──────────────── */
+        .cta-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-xl);
+            padding: 52px 36px;
+            box-shadow: var(--shadow-lg);
+            text-align: center;
+            max-width: 880px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 50%, var(--primary) 100%);
+        }
+
+        .newsletter-form {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            max-width: 520px;
+            margin: 28px auto 32px;
+        }
+
+        .newsletter-form .form-input {
+            border-radius: var(--radius-full);
+            flex: 1;
+        }
+
+        .app-divider {
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+        }
+
+        .app-buttons {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .app-store-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 22px;
+            border-radius: var(--radius-md);
+            background: var(--secondary);
+            color: #FAFAF9;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            text-align: left;
+            transition: all var(--transition-base);
+        }
+
+        [dir="rtl"] .app-store-btn {
+            text-align: right;
+        }
+
+        .app-store-btn:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-primary);
+        }
+
+        .app-store-btn i {
+            font-size: 1.45rem;
+        }
+
+        .app-btn-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+
+        .app-btn-sub {
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            opacity: 0.8;
+        }
+
+        .app-btn-main {
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        /* ─── RESPONSIVE BREAKPOINTS (1024px, 768px, 360px) ─── */
+        @media (max-width: 1024px) {
+            .bento-card-featured,
+            .bento-card-wide,
+            .bento-card-compact {
+                grid-column: span 6;
+                grid-row: span 1;
+                flex-direction: column;
+            }
+
+            .bento-card-featured .bento-img-wrap,
+            .bento-card-wide .bento-img-wrap,
+            .bento-card-compact .bento-img-wrap {
+                width: 100%;
+                height: 220px;
+                min-height: 0;
+            }
+
+            .about-split {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .about-media .img-overlay-wrap {
+                height: 380px;
+            }
+
+            .process-timeline {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .process-timeline::before {
+                display: none;
+            }
+
+            .insta-masonry {
+                grid-template-columns: repeat(2, 1fr);
+                grid-auto-rows: 190px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-section {
+                min-height: 540px;
+                padding: 64px 0 56px;
+            }
+
+            .bento-card-featured,
+            .bento-card-wide,
+            .bento-card-compact {
+                grid-column: span 12;
+            }
+
+            .offer-banner {
+                background-attachment: scroll;
+                padding: 64px 0;
+            }
+
+            .offer-inner {
+                padding: 28px 20px;
+            }
+
+            .testimonial-box {
+                padding: 28px 18px;
+            }
+
+            .testimonial-slider {
+                min-height: 310px;
+            }
+
+            .process-timeline {
+                grid-template-columns: 1fr;
+            }
+
+            .insta-masonry {
+                grid-template-columns: 1fr;
+                grid-auto-rows: 220px;
+            }
+
+            .insta-item-tall {
+                grid-row: span 1;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .cta-card {
+                padding: 36px 20px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .about-media .img-overlay-wrap {
+                height: 280px;
+            }
+
+            .about-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .testimonial-slider {
+                min-height: 340px;
+            }
+
+            .testimonial-quote {
+                font-size: 1.05rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="navbar-placeholder"></div>
+
+    <main>
+        <!-- 1. HERO SECTION -->
+        <section class="hero-section">
+            <div class="container hero-content">
+                <span class="section-label"><i class="fa-solid fa-fire"></i> Handcrafted Dum Tradition</span>
+                <h1 class="hero-title">Authentic Dum-Cooked Biryanis</h1>
+                <p class="hero-subtitle">
+                    Slow-sealed in traditional clay and copper handis with aged Himalayan basmati, hand-roasted whole spices, and saffron threads steeped in warm milk — honouring centuries of royal Indian culinary craft.
+                </p>
+                <div class="hero-ctas">
+                    <a href="party-orders.html" class="btn btn-primary btn-lg">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <span>Order Now</span>
+                    </a>
+                    <a href="menu.html" class="btn btn-secondary btn-lg hero-btn-outline">
+                        <i class="fa-solid fa-book-open"></i>
+                        <span>View Menu</span>
+                    </a>
+                </div>
+                <div class="hero-highlights">
+                    <span class="hero-highlight-item"><i class="fa-solid fa-circle-check"></i> 100% Freshly Sealed Dum</span>
+                    <span class="hero-highlight-item"><i class="fa-solid fa-wheat-awn"></i> 2-Year Aged Basmati</span>
+                    <span class="hero-highlight-item"><i class="fa-solid fa-truck"></i> Hot Takeaway &amp; Delivery</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. SIGNATURE DISHES (ASYMMETRIC BENTO GRID) -->
+        <section class="section">
+            <div class="container">
+                <div class="section-header fade-up">
+                    <span class="section-label"><i class="fa-solid fa-crown"></i> Chef's Signatures</span>
+                    <h2 class="section-title">Signature Dum Biryanis</h2>
+                    <p class="section-desc">
+                        Our most-requested handis, layered to order with aromatic basmati, crisp caramelized shallots, and tender marinades.
+                    </p>
+                </div>
+
+                <div class="bento-grid stagger">
+                    <!-- Signature Card 1 (Featured Large) -->
+                    <article class="card bento-card bento-card-featured fade-up">
+                        <div class="bento-img-wrap">
+                            <img src="assets/images/img/hyderabadi-biryani.jpg" alt="Royal Hyderabadi Mutton Dum Biryani">
+                            <span class="badge bento-badge-float"><i class="fa-solid fa-award"></i> Chef's Choice</span>
+                        </div>
+                        <div class="bento-body">
+                            <div>
+                                <h3 class="card-title">Royal Hyderabadi Mutton Dum</h3>
+                                <p class="card-text">
+                                    Bone-in goat shoulder marinated overnight in hung curd, green chilies, and crushed cardamom, slow-steamed beneath dough-sealed saffron rice and served with roasted peanut mirchi ka salan.
+                                </p>
+                            </div>
+                            <div class="bento-meta">
+                                <span class="bento-price">$21.99</span>
+                                <a href="party-orders.html" class="btn btn-primary btn-sm">
+                                    <i class="fa-solid fa-cart-plus"></i> Order
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Signature Card 2 (Wide Split) -->
+                    <article class="card bento-card bento-card-wide fade-up">
+                        <div class="bento-img-wrap">
+                            <img src="https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?w=700&h=500&fit=crop" alt="Nizami Chicken Kacchi Biryani">
+                            <span class="badge bento-badge-float"><i class="fa-solid fa-fire"></i> Bestseller</span>
+                        </div>
+                        <div class="bento-body">
+                            <div>
+                                <h3 class="card-title">Nizami Chicken Kacchi</h3>
+                                <p class="card-text">
+                                    Succulent chicken thighs infused with mint, fried onions, and smoky mace, sealed raw with parboiled basmati for pure aroma.
+                                </p>
+                            </div>
+                            <div class="bento-meta">
+                                <span class="bento-price">$18.49</span>
+                                <a href="party-orders.html" class="btn btn-primary btn-sm">
+                                    <i class="fa-solid fa-cart-plus"></i> Order
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Signature Card 3 (Compact) -->
+                    <article class="card bento-card bento-card-compact fade-up">
+                        <div class="bento-img-wrap">
+                            <img src="https://images.unsplash.com/photo-1596560548464-f010549b84d7?w=700&h=500&fit=crop" alt="Subz Zafrani Vegetable Biryani">
+                            <span class="badge bento-badge-float"><i class="fa-solid fa-leaf"></i> Vegetarian</span>
+                        </div>
+                        <div class="bento-body">
+                            <div>
+                                <h3 class="card-title">Subz Zafrani Handi</h3>
+                                <p class="card-text">
+                                    Char-grilled paneer, baby potatoes, and seasonal vegetables kissed with rosewater.
+                                </p>
+                            </div>
+                            <div class="bento-meta">
+                                <span class="bento-price">$15.99</span>
+                                <a href="party-orders.html" class="btn btn-primary btn-sm">
+                                    <i class="fa-solid fa-cart-plus"></i> Order
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Signature Card 4 (Compact) -->
+                    <article class="card bento-card bento-card-compact fade-up">
+                        <div class="bento-img-wrap">
+                            <img src="https://images.unsplash.com/photo-1593560704563-f176a2eb61db?w=700&h=500&fit=crop" alt="Awadhi Lamb Shank Biryani">
+                            <span class="badge bento-badge-float"><i class="fa-solid fa-star"></i> Signature</span>
+                        </div>
+                        <div class="bento-body">
+                            <div>
+                                <h3 class="card-title">Awadhi Lamb Shank</h3>
+                                <p class="card-text">
+                                    Fall-off-the-bone lamb braised in kewra essence and golden ghee-toasted cashews.
+                                </p>
+                            </div>
+                            <div class="bento-meta">
+                                <span class="bento-price">$23.49</span>
+                                <a href="party-orders.html" class="btn btn-primary btn-sm">
+                                    <i class="fa-solid fa-cart-plus"></i> Order
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. ABOUT PREVIEW (SPLIT + STATS) -->
+        <section class="section section-alt">
+            <div class="container">
+                <div class="about-split">
+                    <div class="about-media slide-left">
+                        <div class="img-overlay-wrap">
+                            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=900&h=750&fit=crop" alt="Warm dining room of Biryani House & Takeaway">
+                        </div>
+                        <div class="about-est-badge">
+                            <span class="about-est-year">Est. 2015</span>
+                            <span class="about-est-label">Heritage Kitchen</span>
+                        </div>
+                    </div>
+
+                    <div class="about-story slide-right">
+                        <span class="section-label"><i class="fa-solid fa-utensils"></i> Our Story</span>
+                        <h2 class="section-title">Crafted Over Slow Charcoal Since 2015</h2>
+                        <p>
+                            Born from a family recipe book passed down across three generations, Biryani House &amp; Takeaway opened its doors in 2015 with a single promise: never rush a handi. Every pot is layered by hand, sealed with wheat dough, and rested so every grain absorbs bone broth, saffron, and caramelized onion.
+                        </p>
+                        <p>
+                            Whether you dine beneath our warm brass lanterns or unseal a steaming takeaway clay pot at home, the fragrance tells the story before the first spoonful.
+                        </p>
+
+                        <div class="about-stats">
+                            <div class="stat-box">
+                                <div class="stat-number" data-count="11" data-suffix="+">0</div>
+                                <div class="stat-label">Years of Excellence</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-number" data-count="28" data-suffix="+">0</div>
+                                <div class="stat-label">Spices Used</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-number" data-count="45000" data-suffix="+">0</div>
+                                <div class="stat-label">Happy Customers</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-number" data-count="180000" data-suffix="+">0</div>
+                                <div class="stat-label">Dishes Served</div>
+                            </div>
+                        </div>
+
+                        <a href="about.html" class="btn btn-secondary">
+                            <span>Explore Our Heritage</span>
+                            <i class="fa-solid fa-arrow-right rtl-flip"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. WHY CHOOSE US -->
+        <section class="section">
+            <div class="container">
+                <div class="section-header fade-up">
+                    <span class="section-label"><i class="fa-solid fa-award"></i> Why Choose Us</span>
+                    <h2 class="section-title">Four Pillars of Authentic Dum</h2>
+                    <p class="section-desc">
+                        Great biryani cannot be faked. From grain selection to final coal-rest, every detail is measured and unhurried.
+                    </p>
+                </div>
+
+                <div class="grid-4 stagger">
+                    <div class="card feature-card fade-up">
+                        <div class="feature-icon-box">
+                            <i class="fa-solid fa-fire"></i>
+                        </div>
+                        <h3 class="card-title">Dum Cooking Tradition</h3>
+                        <p class="card-text">
+                            Heavy-bottomed handis sealed with dough trap natural steam, letting meats tenderize in their own aromatic juices.
+                        </p>
+                    </div>
+
+                    <div class="card feature-card fade-up">
+                        <div class="feature-icon-box">
+                            <i class="fa-solid fa-wheat-awn"></i>
+                        </div>
+                        <h3 class="card-title">Premium Basmati Rice</h3>
+                        <p class="card-text">
+                            Extra-long 2-year aged Himalayan basmati grains that lengthen cleanly without breaking and stay light and fluffy.
+                        </p>
+                    </div>
+
+                    <div class="card feature-card fade-up">
+                        <div class="feature-icon-box">
+                            <i class="fa-solid fa-mortar-pestle"></i>
+                        </div>
+                        <h3 class="card-title">Secret Spice Blend</h3>
+                        <p class="card-text">
+                            Stone-ground weekly in small batches using Kashmiri saffron, black cardamom, star anise, javitri, and roasted shahi jeera.
+                        </p>
+                    </div>
+
+                    <div class="card feature-card fade-up">
+                        <div class="feature-icon-box">
+                            <i class="fa-solid fa-leaf"></i>
+                        </div>
+                        <h3 class="card-title">Fresh Ingredients</h3>
+                        <p class="card-text">
+                            Farm-sourced herbs, pure cow ghee, and daily-delivered cuts marinated fresh every morning — never frozen, never artificial.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. MENU HIGHLIGHTS (TABBED REGIONAL STYLES) -->
+        <section class="section section-alt">
+            <div class="container">
+                <div class="section-header fade-up">
+                    <span class="section-label"><i class="fa-solid fa-bowl-food"></i> Menu Highlights</span>
+                    <h2 class="section-title">Four Regional Biryani Traditions</h2>
+                    <p class="section-desc">
+                        Switch between India's iconic biryani capitals and discover how spice, ghee, and aroma vary across regions.
+                    </p>
+                </div>
+
+                <div class="menu-tabs-bar fade-up" role="tablist" aria-label="Biryani Style Filter">
+                    <button type="button" class="menu-tab active" data-category="all">All Styles</button>
+                    <button type="button" class="menu-tab" data-category="hyderabadi">Hyderabadi</button>
+                    <button type="button" class="menu-tab" data-category="lucknowi">Lucknowi</button>
+                    <button type="button" class="menu-tab" data-category="kolkata">Kolkata</button>
+                    <button type="button" class="menu-tab" data-category="malabar">Malabar</button>
+                </div>
+
+                <div class="grid-4 stagger">
+                    <!-- Hyderabadi 1 -->
+                    <article class="card menu-card fade-up" data-category="hyderabadi">
+                        <img src="assets/images/placeholders/index-01-hyderabadi-chicken-dum-biryani.svg" alt="Hyderabadi Chicken Dum Biryani" class="card-img">
+                        <div class="card-body">
+                            <div>
+                                <div class="menu-card-top">
+                                    <span class="badge">Hyderabadi</span>
+                                    <span class="menu-spice-level" title="Medium-Hot Spice">
+                                        <i class="fa-solid fa-pepper-hot"></i>
+                                        <i class="fa-solid fa-pepper-hot"></i>
+                                    </span>
+                                </div>
+                                <h3 class="card-title">Nizami Chicken Dum</h3>
+                                <p class="card-text">Fiery green chili, crispy birista onions, mint, and saffron-layered kacchi dum rice.</p>
+                            </div>
+                            <div class="menu-card-footer">
+                                <span class="menu-price">$17.99</span>
+                                <a href="menu.html" class="btn btn-secondary btn-sm">Details</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Hyderabadi 2 -->
+                    <article class="card menu-card fade-up" data-category="hyderabadi">
+                        <img src="https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?w=600&h=440&fit=crop" alt="Hyderabadi Kacche Gosht Ki Biryani" class="card-img">
+                        <div class="card-body">
+                            <div>
+                                <div class="menu-card-top">
+                                    <span class="badge">Hyderabadi</span>
+                                    <span class="menu-spice-level" title="Bold Spice">
+                                        <i class="fa-solid fa-pepper-hot"></i>
+                                        <i class="fa-solid fa-pepper-hot"></i>
+                                        <i class="fa-solid fa-pepper-hot"></i>
+                                    </span>
+                                </div>
+                                <h3 class="card-title">Kacche Gosht Biryani</h3>
+                                <p class="card-text">Prime lamb cuts slow-cooked from raw inside spiced curd beneath fragrant basmati.</p>
+                            </div>
+                            <div class="menu-card-footer">
+                                <span class="menu-price">$21.49</span>
+                                <a href="menu.html" class="btn btn-secondary btn-sm">Details</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Lucknowi 1 -->
+                    <article class="card menu-card fade-up" data-category="lucknowi">
+                        <img src="assets/images/img/lucknowi-biryani.jpg" alt="Lucknowi Awadhi Murgh Biryani" class="card-img">
+                        <div class="card-body">
+                            <div>
+                                <div class="menu-card-top">
+                                    <span class="badge badge-gold">Lucknowi</span>
+                                    <span class="menu-spice-level" title="Mild Aromatic">
+                                        <i class="fa-solid fa-pepper-hot"></i>
+                                    </span>
+                                </div>
+                                <h3 class="card-title">Awadhi Murgh Pukhtan</h3>
+                                <p class="card-text">Delicate yakhni stock, kewra water, and mace-infused chicken with silky saffron rice.</p>
+                            </div>
+                            <div class="menu-card-footer">
+                                <span class="menu-price">$18.99</span>
+                                <a href="menu.html" class="btn btn-secondary btn-sm">Details</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Lucknowi 2 -->
+                    <article class="card menu-card fade-up" data-category="lucknowi">
+                        <img src="https://images.unsplash.com/photo-1587131782738-de30ea91a542?w=600&h=440&fit=crop" alt="Lucknowi Mutton Tehri" class="card-img">
+                        <div class="card-body">
+                            <div>
+                                <div class="menu-card-top">
+                                    <span class="badge badge-gold">Lucknowi</span>
+                                    <span class="menu-spice-level" title="Medium Aromatic">
+                                        <i class="fa-solid fa-pepper-hot"></i>
+                                        <i class="fa-solid fa-pepper-hot"></i>
+                                    </span>
+                                </div>
+                                <h3 class="card-title">Nawab Gosht Yakhni</h3>
+                                <p class="card-text">Slow-braised goat in fennel-coriander potli broth finished with sweet rose petals.</p>
+                            </div>
+                            <div class="menu-card-footer">
+                                <span class="menu-price">$22.49</span>
+                                <a href="menu.html" class="btn btn-secondary btn-sm">Details</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Kolkata 1 -->
+                    <article class="card menu-card fade-up" data-category="kolkata">
+                        <img src="assets/images/placeholders/index-02-kolkata-royal-chicken-biryani-with-aloo.svg" alt="Kolkata Royal Chicken Biryani with Aloo" class="card-img">
+                        <div class="card-body">
+                            <div>
+                                <div class="menu-card-top">
+                                    <span class="badge">Kolkata</span>
+                                    <span class="menu-spice-level" title="Mild Floral">
+                                        <i class="fa-solid fa-pepper-hot"></i>
+                                    </span>
+                                </div>
+                                <h3 class="card-title">Kolkata Shahi Chicken</h3>
+                                <p class="card-text">Fragrant nutmeg rice paired with golden saffron-simmered aloo and a soft boiled egg.</p>
+                            </div>
+                            <div class="menu-card-footer">
+                                <span class="menu-price">$17.49</span>
+                                <a href="menu.html" class="btn btn-secondary btn-sm">Details</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Kolkata 2 -->
+                    <article class="card menu-card fade-up" data-category="kolkata">
+                        <img src="assets/images/placeholders/index-03-kolkata-mutton-barrackpore-biryani.svg" alt="Kolkata Mutton Barrackpore Biryani" class="card-img">
+                        <div class="card-body">
+                            <div>
+                                <div class="menu-card-top">
+                                    <span class="badge">Kolkata</span>
+                                    <span class="menu-spice-level" title="Mild-Medium">
+                                        <i class="fa-solid fa-pepper-hot"></i>
+                                        <i class="fa-solid fa-pepper-hot"></i>
+                                    </span>
+                                </div>
+                                <h3 class="card-title">Barrackpore Mutton</h3>
+                                <p class="card-text">Velvety ghee-kissed basmati, spiced potato medallions, and tender mutton shanks.</p>
+                            </div>
+                            <div class="menu-card-footer">
+                                <span class="menu-price">$20.99</span>
+                                <a href="menu.html" class="btn btn-secondary btn-sm">Details</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Malabar 1 -->
+                    <article class="card menu-card fade-up" data-category="malabar">
+                        <img src="assets/images/placeholders/index-04-malabar-thalassery-chicken-biryani.svg" alt="Malabar Thalassery Chicken Biryani" class="card-img">
+                        <div class="card-body">
+                            <div>
+                                <div class="menu-card-top">
+                                    <span class="badge badge-gold">Malabar</span>
+                                    <span class="menu-spice-level" title="Medium Coastal">
+                                        <i class="fa-solid fa-pepper-hot"></i>
+                                        <i class="fa-solid fa-pepper-hot"></i>
+                                    </span>
+                                </div>
+                                <h3 class="card-title">Thalassery Chicken</h3>
+                                <p class="card-text">Short-grain jeerakasala rice tossed with curry leaves, Tellicherry pepper, and toasted cashews.</p>
+                            </div>
+                            <div class="menu-card-footer">
+                                <span class="menu-price">$18.49</span>
+                                <a href="menu.html" class="btn btn-secondary btn-sm">Details</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Malabar 2 -->
+                    <article class="card menu-card fade-up" data-category="malabar">
+                        <img src="assets/images/placeholders/index-05-malabar-coastal-prawn-biryani.svg" alt="Malabar Coastal Prawn Biryani" class="card-img">
+                        <div class="card-body">
+                            <div>
+                                <div class="menu-card-top">
+                                    <span class="badge badge-gold">Malabar</span>
+                                    <span class="menu-spice-level" title="Bold Coastal">
+                                        <i class="fa-solid fa-pepper-hot"></i>
+                                        <i class="fa-solid fa-pepper-hot"></i>
+                                        <i class="fa-solid fa-pepper-hot"></i>
+                                    </span>
+                                </div>
+                                <h3 class="card-title">Kozhikode Prawn Dum</h3>
+                                <p class="card-text">Jumbo tiger prawns seared in shallot-fennel masala and steamed with golden raisins.</p>
+                            </div>
+                            <div class="menu-card-footer">
+                                <span class="menu-price">$22.99</span>
+                                <a href="menu.html" class="btn btn-secondary btn-sm">Details</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="section-cta-wrap">
+                    <a href="menu.html" class="btn btn-primary btn-lg">
+                        <i class="fa-solid fa-utensils"></i>
+                        <span>View Full Menu</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. SPECIAL OFFERS PARALLAX BANNER -->
+        <section class="offer-banner">
+            <div class="offer-pattern" aria-hidden="true"></div>
+            <div class="container">
+                <div class="offer-inner scale-in">
+                    <span class="section-label"><i class="fa-solid fa-gift"></i> Celebration Feast Offer</span>
+                    <h2>20% Off All Party &amp; Catering Orders</h2>
+                    <p>
+                        Hosting a wedding dinner, milestone birthday, or office feast? Book our full-size sealed dum handis for 15 to 500 guests and enjoy 20% off plus complimentary burhani raita and mirchi ka salan.
+                    </p>
+                    <div class="offer-code-pill">
+                        <i class="fa-solid fa-tag"></i>
+                        <span>USE CODE: PARTY20</span>
+                    </div>
+                    <div>
+                        <a href="party-orders.html" class="btn btn-primary btn-lg">
+                            <i class="fa-solid fa-champagne-glasses"></i>
+                            <span>Book Party Order</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. TESTIMONIALS (SLIDER) -->
+        <section class="section">
+            <div class="container">
+                <div class="section-header fade-up">
+                    <span class="section-label"><i class="fa-solid fa-heart"></i> Guest Stories</span>
+                    <h2 class="section-title">What Our Diners Say</h2>
+                    <p class="section-desc">
+                        Real impressions from biryani lovers across family dinners, weekend takeaways, and festive gatherings.
+                    </p>
+                </div>
+
+                <div class="testimonial-slider-wrap fade-up">
+                    <div class="testimonial-box">
+                        <div class="testimonial-slider">
+                            <article class="testimonial-card active">
+                                <i class="fa-solid fa-quote-left testimonial-quote-icon" aria-hidden="true"></i>
+                                <div class="stars" aria-label="5 out of 5 stars">
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                </div>
+                                <p class="testimonial-quote">
+                                    "Unsealing the clay handi at our dinner table filled the entire room with saffron and cardamom. The mutton was remarkably tender and every grain of rice stood apart."
+                                </p>
+                                <div class="testimonial-author">
+                                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop" alt="Aarav Mehta" class="testimonial-avatar">
+                                    <div>
+                                        <div class="testimonial-name">Aarav Mehta</div>
+                                        <div class="testimonial-role">Weekend Regular &amp; Food Enthusiast</div>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="testimonial-card">
+                                <i class="fa-solid fa-quote-left testimonial-quote-icon" aria-hidden="true"></i>
+                                <div class="stars" aria-label="5 out of 5 stars">
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                </div>
+                                <p class="testimonial-quote">
+                                    "We ordered three party trays for 60 office guests and everything arrived piping hot right on schedule. The Kolkata Shahi and Thalassery Chicken were gone in twenty minutes."
+                                </p>
+                                <div class="testimonial-author">
+                                    <img src="assets/images/placeholders/index-06-nadia-siddiqui.svg" alt="Nadia Siddiqui" class="testimonial-avatar">
+                                    <div>
+                                        <div class="testimonial-name">Nadia Siddiqui</div>
+                                        <div class="testimonial-role">Corporate Event Host</div>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="testimonial-card">
+                                <i class="fa-solid fa-quote-left testimonial-quote-icon" aria-hidden="true"></i>
+                                <div class="stars" aria-label="5 out of 5 stars">
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                </div>
+                                <p class="testimonial-quote">
+                                    "Finally a kitchen that respects regional differences instead of using one base sauce. Their Lucknowi Awadhi Murgh has the exact kewra delicacy I grew up with."
+                                </p>
+                                <div class="testimonial-author">
+                                    <img src="assets/images/placeholders/index-07-rohan-deshmukh.svg" alt="Rohan Deshmukh" class="testimonial-avatar">
+                                    <div>
+                                        <div class="testimonial-name">Rohan Deshmukh</div>
+                                        <div class="testimonial-role">Culinary Columnist</div>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+
+                    <button type="button" class="slider-prev" aria-label="Previous testimonial">
+                        <i class="fa-solid fa-chevron-left rtl-flip"></i>
+                    </button>
+                    <button type="button" class="slider-next" aria-label="Next testimonial">
+                        <i class="fa-solid fa-chevron-right rtl-flip"></i>
+                    </button>
+
+                    <div class="slider-dots">
+                        <button type="button" class="slider-dot active" aria-label="Slide 1"></button>
+                        <button type="button" class="slider-dot" aria-label="Slide 2"></button>
+                        <button type="button" class="slider-dot" aria-label="Slide 3"></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. OUR PROCESS (4-STEP HORIZONTAL TIMELINE) -->
+        <section class="section section-alt">
+            <div class="container">
+                <div class="section-header fade-up">
+                    <span class="section-label"><i class="fa-solid fa-clock"></i> How It Works</span>
+                    <h2 class="section-title">From Our Handi to Your Table</h2>
+                    <p class="section-desc">
+                        Four deliberate steps ensure your biryani reaches you steaming, balanced, and sealed with fresh aroma.
+                    </p>
+                </div>
+
+                <div class="process-timeline stagger">
+                    <div class="process-step fade-up">
+                        <div class="process-icon-wrap">
+                            <i class="fa-solid fa-bowl-rice"></i>
+                            <span class="process-step-num">01</span>
+                        </div>
+                        <h4>Select Your Biryani</h4>
+                        <p>Choose your regional style — Hyderabadi, Lucknowi, Kolkata, or Malabar — in single or family handis.</p>
+                    </div>
+
+                    <div class="process-step fade-up">
+                        <div class="process-icon-wrap">
+                            <i class="fa-solid fa-pepper-hot"></i>
+                            <span class="process-step-num">02</span>
+                        </div>
+                        <h4>Customise Spice Level</h4>
+                        <p>Pick mild aromatic, medium classic, or fiery Nizam spice along with extra raita, salan, or boiled eggs.</p>
+                    </div>
+
+                    <div class="process-step fade-up">
+                        <div class="process-icon-wrap">
+                            <i class="fa-solid fa-fire"></i>
+                            <span class="process-step-num">03</span>
+                        </div>
+                        <h4>Dum Cooking</h4>
+                        <p>Our chefs layer saffron basmati over marinated cuts and slow-steam in a sealed vessel for peak tenderness.</p>
+                    </div>
+
+                    <div class="process-step fade-up">
+                        <div class="process-icon-wrap">
+                            <i class="fa-solid fa-truck"></i>
+                            <span class="process-step-num">04</span>
+                        </div>
+                        <h4>Fresh to Your Door</h4>
+                        <p>Dispatched in heat-retaining foil-sealed clay pots so you experience the first aroma burst at home.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. INSTAGRAM FEED (MASONRY-STYLE 6-PHOTO GRID) -->
+        <section class="section">
+            <div class="container">
+                <div class="section-header fade-up">
+                    <span class="section-label"><i class="fa-brands fa-instagram"></i> @biryanihouse.takeaway</span>
+                    <h2 class="section-title">Steaming Moments on Instagram</h2>
+                    <p class="section-desc">
+                        Daily handi unsealings, spice roasting sessions, and festive catering spreads straight from our kitchen.
+                    </p>
+                </div>
+
+                <div class="insta-masonry stagger">
+                    <a href="menu.html" class="insta-item insta-item-tall fade-up">
+                        <img src="assets/images/placeholders/index-08-freshly-unsealed-saffron-biryani-handi.svg" alt="Freshly unsealed saffron biryani handi">
+                        <div class="insta-overlay">
+                            <i class="fa-brands fa-instagram"></i>
+                            <span>Sunday Handi Unsealing</span>
+                        </div>
+                    </a>
+
+                    <a href="menu.html" class="insta-item fade-up">
+                        <img src="https://images.unsplash.com/photo-1567337710282-00832b415979?w=700&h=500&fit=crop" alt="Artisan Indian spiced platter">
+                        <div class="insta-overlay">
+                            <i class="fa-brands fa-instagram"></i>
+                            <span>Charred Tandoori Starters</span>
+                        </div>
+                    </a>
+
+                    <a href="menu.html" class="insta-item insta-item-tall fade-up">
+                        <img src="assets/images/placeholders/index-09-family-feast-table-spread.svg" alt="Family feast table spread">
+                        <div class="insta-overlay">
+                            <i class="fa-brands fa-instagram"></i>
+                            <span>Weekend Family Feast</span>
+                        </div>
+                    </a>
+
+                    <a href="menu.html" class="insta-item fade-up">
+                        <img src="assets/images/placeholders/index-10-freshly-prepared-takeaway-biryani-bowl.svg" alt="Freshly prepared takeaway biryani bowl">
+                        <div class="insta-overlay">
+                            <i class="fa-brands fa-instagram"></i>
+                            <span>Packed Hot for Takeaway</span>
+                        </div>
+                    </a>
+
+                    <a href="menu.html" class="insta-item fade-up">
+                        <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?w=700&h=500&fit=crop" alt="Herbs, mint chutney and accompaniments">
+                        <div class="insta-overlay">
+                            <i class="fa-brands fa-instagram"></i>
+                            <span>Mint Raita &amp; Salan Sides</span>
+                        </div>
+                    </a>
+
+                    <a href="menu.html" class="insta-item fade-up">
+                        <img src="assets/images/placeholders/index-11-garnished-aromatic-rice-bowl.svg" alt="Garnished aromatic rice bowl">
+                        <div class="insta-overlay">
+                            <i class="fa-brands fa-instagram"></i>
+                            <span>Fresh Herb &amp; Saffron Finish</span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="section-cta-wrap">
+                    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                        <i class="fa-brands fa-instagram"></i>
+                        <span>Follow @biryanihouse.takeaway</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 10. NEWSLETTER & APP DOWNLOAD CTA SECTION -->
+        <section class="section section-alt">
+            <div class="container">
+                <div class="cta-card fade-up">
+                    <span class="section-label"><i class="fa-solid fa-envelope"></i> Join The Spice Club</span>
+                    <h2 class="section-title">Fresh Handi Alerts &amp; Instant Ordering</h2>
+                    <p class="section-desc">
+                        Subscribe for weekend seasonal specials, festival feast pre-orders, and member-only takeaway rewards straight to your inbox.
+                    </p>
+
+                    <form class="newsletter-form" onsubmit="event.preventDefault(); const note = document.getElementById('home-newsletter-status'); if (note) note.style.display = 'inline-flex'; this.reset();">
+                        <input type="email" class="form-input" placeholder="Enter your email address" aria-label="Email address" required>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>Subscribe</span>
+                        </button>
+                    </form>
+                    <p id="home-newsletter-status" style="display:none;align-items:center;justify-content:center;gap:8px;margin-top:14px;font-size:0.88rem;color:var(--primary);font-weight:500;">
+                        <i class="fa-solid fa-circle-check"></i><span>Welcome to the Biryani House Spice Club! Your rewards invite is on the way.</span>
+                    </p>
+
+                    <div class="app-divider">Order Faster on Mobile</div>
+                    <div class="app-buttons">
+                        <a href="coming-soon.html" class="app-store-btn">
+                            <i class="fa-brands fa-apple"></i>
+                            <div class="app-btn-text">
+                                <span class="app-btn-sub">Download on the</span>
+                                <span class="app-btn-main">App Store</span>
+                            </div>
+                        </a>
+                        <a href="coming-soon.html" class="app-store-btn">
+                            <i class="fa-brands fa-google-play"></i>
+                            <div class="app-btn-text">
+                                <span class="app-btn-sub">Get it on</span>
+                                <span class="app-btn-main">Google Play</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="footer-placeholder"></div>
+    <script src="components.js"></script>
+</body>
+</html>

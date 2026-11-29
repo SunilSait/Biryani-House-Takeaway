@@ -1,0 +1,2368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home 2 — Biryani House &amp; Takeaway</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ======================================================================
+           HOME 2 (PREMIUM EDITORIAL EDITION) — PAGE-SPECIFIC STYLES
+           ====================================================================== */
+
+        /* Shared Editorial Header Alignment */
+        .section-header-center {
+            text-align: center;
+            max-width: 720px;
+            margin: 0 auto 52px;
+        }
+
+        .section-cta-center {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 44px;
+        }
+
+        /* ─── 1. CINEMATIC SPLIT-SCREEN HERO (.hero2-section) ─────────────────── */
+        .hero2-section {
+            position: relative;
+            overflow: hidden;
+            padding: 72px 0 92px;
+            background: linear-gradient(155deg, var(--bg-section-alt) 0%, var(--bg-main) 62%, var(--bg-section-alt) 100%);
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .hero2-section .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero2-grid {
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 56px;
+            align-items: center;
+        }
+
+        .hero2-content {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .hero2-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 6px 16px;
+            border-radius: var(--radius-full);
+            border: 1px solid var(--border-card);
+            background: var(--bg-card);
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--primary);
+            margin-bottom: 22px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .hero2-title {
+            font-size: clamp(2.45rem, 4.8vw, 3.85rem);
+            font-weight: 600;
+            line-height: 1.12;
+            letter-spacing: -0.015em;
+            margin-bottom: 22px;
+        }
+
+        .hero2-title em {
+            font-style: italic;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .hero2-lead {
+            font-size: 1.05rem;
+            line-height: 1.75;
+            color: var(--text-secondary);
+            max-width: 520px;
+            margin-bottom: 32px;
+        }
+
+        .hero2-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 36px;
+        }
+
+        .hero2-meta-row {
+            display: grid;
+            grid-template-columns: repeat(3, auto);
+            gap: 28px;
+            padding-top: 26px;
+            border-top: 1px solid var(--border-card);
+            width: 100%;
+            max-width: 520px;
+        }
+
+        .hero2-meta-item {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .hero2-meta-value {
+            font-family: var(--font-heading);
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .hero2-meta-value i {
+            font-size: 0.9rem;
+            color: var(--primary);
+        }
+
+        .hero2-meta-label {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Overlapping Stacked Biryani Card Arrangement */
+        .hero2-collage {
+            position: relative;
+            height: 540px;
+            width: 100%;
+            max-width: 520px;
+            margin: 0 auto;
+        }
+
+        .hero2-stack-card {
+            position: absolute;
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            border: 4px solid var(--bg-card);
+            box-shadow: var(--shadow-xl);
+            background: var(--bg-card);
+            transition: transform var(--transition-slow), box-shadow var(--transition-slow);
+        }
+
+        .hero2-stack-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero2-stack-main {
+            width: 72%;
+            height: 410px;
+            top: 64px;
+            left: 14%;
+            z-index: 3;
+        }
+
+        .hero2-stack-top {
+            width: 48%;
+            height: 225px;
+            top: 0;
+            right: 0;
+            z-index: 2;
+            transform: rotate(3deg);
+        }
+
+        .hero2-stack-bottom {
+            width: 48%;
+            height: 215px;
+            bottom: 0;
+            left: 0;
+            z-index: 4;
+            transform: rotate(-3deg);
+        }
+
+        .hero2-collage:hover .hero2-stack-main {
+            transform: translateY(-6px);
+        }
+
+        .hero2-collage:hover .hero2-stack-top {
+            transform: rotate(5deg) translate(6px, -6px);
+        }
+
+        .hero2-collage:hover .hero2-stack-bottom {
+            transform: rotate(-5deg) translate(-6px, 4px);
+        }
+
+        .hero2-card-tag {
+            position: absolute;
+            left: 14px;
+            right: 14px;
+            bottom: 14px;
+            padding: 10px 14px;
+            border-radius: var(--radius-md);
+            background: var(--bg-glass);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--border-light);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .hero2-card-tag strong {
+            font-family: var(--font-heading);
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            display: block;
+        }
+
+        .hero2-card-tag span {
+            font-size: 0.74rem;
+            color: var(--text-secondary);
+        }
+
+        .hero2-card-price {
+            font-family: var(--font-heading);
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--primary);
+            white-space: nowrap;
+        }
+
+        [dir="rtl"] .hero2-stack-top {
+            right: auto;
+            left: 0;
+            transform: rotate(-3deg);
+        }
+
+        [dir="rtl"] .hero2-stack-bottom {
+            left: auto;
+            right: 0;
+            transform: rotate(3deg);
+        }
+
+        /* ─── 2. FEATURED COLLECTION (60/40 EDITORIAL TABS) ──────────────────── */
+        .featured-tabs-nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 40px;
+        }
+
+        .featured-tab-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 24px;
+            border-radius: var(--radius-full);
+            border: 1px solid var(--border-card);
+            background: var(--bg-card);
+            color: var(--text-secondary);
+            font-size: 0.88rem;
+            font-weight: 600;
+            transition: all var(--transition-base);
+        }
+
+        .featured-tab-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .featured-tab-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #FFFFFF;
+            box-shadow: var(--shadow-primary);
+        }
+
+        .featured-editorial-panel {
+            display: none;
+            grid-template-columns: 60fr 40fr;
+            gap: 0;
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            animation: featuredFade 0.4s var(--ease);
+        }
+
+        .featured-editorial-panel.active {
+            display: grid;
+        }
+
+        @keyframes featuredFade {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .featured-media {
+            position: relative;
+            min-height: 470px;
+            overflow: hidden;
+        }
+
+        .featured-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform var(--transition-slow);
+        }
+
+        .featured-editorial-panel:hover .featured-media img {
+            transform: scale(1.03);
+        }
+
+        .featured-media-caption {
+            position: absolute;
+            left: 24px;
+            bottom: 24px;
+            padding: 10px 18px;
+            border-radius: var(--radius-full);
+            background: var(--bg-glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border-light);
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        [dir="rtl"] .featured-media-caption {
+            left: auto;
+            right: 24px;
+        }
+
+        .featured-media-caption i {
+            color: var(--primary);
+        }
+
+        .featured-details {
+            padding: 44px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .featured-origin {
+            font-size: 0.76rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+
+        .featured-title {
+            font-size: clamp(1.65rem, 2.5vw, 2.2rem);
+            font-weight: 600;
+            margin-bottom: 14px;
+        }
+
+        .featured-price {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 18px;
+        }
+
+        .featured-copy {
+            font-size: 0.94rem;
+            line-height: 1.75;
+            margin-bottom: 26px;
+        }
+
+        .featured-specs {
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            padding: 18px 0;
+            border-top: 1px solid var(--border-light);
+            border-bottom: 1px solid var(--border-light);
+            margin-bottom: 28px;
+        }
+
+        .featured-spec-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .featured-spec-label {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+        }
+
+        .featured-spec-val {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .featured-spec-val i {
+            color: var(--primary);
+            font-size: 0.82rem;
+        }
+
+        /* ─── 3. STORY SECTION (PARALLAX + TRANSLUCENT CARD) ───────────────────── */
+        .story-parallax-section {
+            position: relative;
+            padding: 112px 0;
+            background-image: url('assets/images/hero-spices.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            overflow: hidden;
+        }
+
+        .story-parallax-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(12, 10, 9, 0.56);
+        }
+
+        .story-parallax-section .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .story-glass-card {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 52px 48px;
+            border-radius: var(--radius-xl);
+            background: var(--bg-glass);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--border-card);
+            box-shadow: var(--shadow-xl);
+            text-align: center;
+        }
+
+        .story-pillars {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 30px 0 34px;
+            padding-top: 26px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .story-pillar {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .story-pillar i {
+            font-size: 1.15rem;
+            color: var(--primary);
+        }
+
+        .story-pillar strong {
+            font-family: var(--font-heading);
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .story-pillar span {
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+        }
+
+        /* ─── 4. CHEF'S SPECIALS (STAGGERED / OFFSET GRID + SPICE METER) ───────── */
+        .specials-stagger-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            align-items: start;
+        }
+
+        .special-card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .special-card.offset-mid {
+            margin-top: 36px;
+        }
+
+        .special-card.offset-end {
+            margin-top: 72px;
+        }
+
+        .special-img-wrap {
+            position: relative;
+            height: 290px;
+            overflow: hidden;
+        }
+
+        .special-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform var(--transition-slow);
+        }
+
+        .special-card:hover .special-img-wrap img {
+            transform: scale(1.06);
+        }
+
+        .special-num-badge {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-full);
+            background: var(--secondary);
+            color: #FAFAF9;
+            font-family: var(--font-heading);
+            font-size: 0.95rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        [dir="rtl"] .special-num-badge {
+            left: auto;
+            right: 16px;
+        }
+
+        .special-body {
+            padding: 28px 24px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+        }
+
+        .special-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+
+        .special-price-tag {
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .spice-meter {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 6px 14px;
+            border-radius: var(--radius-full);
+            background: var(--bg-section-alt);
+            border: 1px solid var(--border-light);
+            margin-top: 16px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .spice-meter-icons {
+            display: inline-flex;
+            gap: 4px;
+            color: var(--primary);
+        }
+
+        .spice-meter-icons .muted {
+            color: var(--border-color);
+        }
+
+        /* ─── 5. EXPERIENCE SECTION (SPLIT DIAGONAL CLIP-PATH) ─────────────────── */
+        .experience-split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .experience-media-diagonal {
+            position: relative;
+            height: 490px;
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-xl);
+        }
+
+        .experience-media-diagonal img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            clip-path: polygon(0 0, 100% 0, 86% 100%, 0% 100%);
+            transition: transform var(--transition-slow);
+        }
+
+        [dir="rtl"] .experience-media-diagonal img {
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 14% 100%);
+        }
+
+        .experience-media-diagonal:hover img {
+            transform: scale(1.04);
+        }
+
+        .experience-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 16px 0;
+        }
+
+        .experience-list {
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin: 28px 0 32px;
+        }
+
+        .experience-point {
+            padding: 20px 18px;
+            border-radius: var(--radius-lg);
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 8px;
+            transition: border-color var(--transition-fast), transform var(--transition-fast);
+        }
+
+        .experience-point:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .experience-point i {
+            font-size: 1.1rem;
+            color: var(--primary);
+        }
+
+        .experience-point h4 {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .experience-point p {
+            font-size: 0.84rem;
+            line-height: 1.55;
+        }
+
+        /* ─── 6. STATS RIBBON (PATTERNED HORIZONTAL BAR) ───────────────────────── */
+        .stats-ribbon {
+            position: relative;
+            padding: 64px 0;
+            background-color: var(--secondary);
+            background-image:
+                radial-gradient(circle at 18% 50%, rgba(185, 28, 28, 0.24) 0%, transparent 45%),
+                radial-gradient(circle at 82% 50%, rgba(217, 119, 6, 0.16) 0%, transparent 45%),
+                repeating-linear-gradient(
+                    45deg,
+                    rgba(255, 255, 255, 0.025) 0px,
+                    rgba(255, 255, 255, 0.025) 1px,
+                    transparent 1px,
+                    transparent 18px
+                );
+            color: #FAFAF9;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        html.dark .stats-ribbon {
+            background-color: #141110;
+        }
+
+        .stats-ribbon-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            align-items: center;
+        }
+
+        .stat-ribbon-item {
+            text-align: center;
+            padding: 12px 16px;
+            position: relative;
+        }
+
+        .stat-ribbon-item:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 20%;
+            height: 60%;
+            width: 1px;
+            background: rgba(255, 255, 255, 0.14);
+        }
+
+        [dir="rtl"] .stat-ribbon-item:not(:last-child)::after {
+            right: auto;
+            left: 0;
+        }
+
+        .stat-ribbon-icon {
+            font-size: 1.15rem;
+            color: #F59E0B;
+            margin-bottom: 10px;
+        }
+
+        .stat-ribbon-num {
+            font-family: var(--font-heading);
+            font-size: clamp(2rem, 3.5vw, 2.75rem);
+            font-weight: 600;
+            color: #FAFAF9;
+            line-height: 1.1;
+            margin-bottom: 6px;
+        }
+
+        .stat-ribbon-label {
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #D6D3D1;
+            font-weight: 500;
+        }
+
+        /* ─── 7. CURATED MENU (2-COLUMN TYPOGRAPHIC LIST + THUMBNAILS) ─────────── */
+        .curated-menu-sheet {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-xl);
+            padding: 48px 44px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .curated-menu-columns {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 48px;
+        }
+
+        .curated-col-heading {
+            font-family: var(--font-heading);
+            font-size: 1.35rem;
+            font-weight: 600;
+            padding-bottom: 14px;
+            margin-bottom: 24px;
+            border-bottom: 2px solid var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .curated-col-heading span {
+            font-family: var(--font-body);
+            font-size: 0.74rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .curated-list {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        .curated-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            padding-bottom: 20px;
+            border-bottom: 1px dashed var(--border-color);
+        }
+
+        .curated-item:last-child {
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .curated-thumb {
+            width: 64px;
+            height: 64px;
+            border-radius: var(--radius-full);
+            object-fit: cover;
+            flex-shrink: 0;
+            border: 2px solid var(--border-card);
+        }
+
+        .curated-item-body {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .curated-item-top {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 4px;
+        }
+
+        .curated-item-name {
+            font-family: var(--font-heading);
+            font-size: 1.08rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .curated-item-dots {
+            flex: 1;
+            border-bottom: 1px dotted var(--border-color);
+            margin: 0 6px;
+            min-width: 16px;
+        }
+
+        .curated-item-price {
+            font-family: var(--font-heading);
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--primary);
+            white-space: nowrap;
+        }
+
+        .curated-item-desc {
+            font-size: 0.86rem;
+            color: var(--text-secondary);
+            line-height: 1.55;
+        }
+
+        /* ─── 8. CATERING PREVIEW (LARGE IMAGE + FLOATING INFO CARDS) ──────────── */
+        .catering-showcase {
+            position: relative;
+            padding-bottom: 52px;
+        }
+
+        .catering-hero-frame {
+            position: relative;
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            height: 480px;
+            box-shadow: var(--shadow-xl);
+        }
+
+        .catering-hero-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .catering-hero-scrim {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(12, 10, 9, 0.12) 0%, rgba(12, 10, 9, 0.78) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            text-align: center;
+            padding: 40px 32px 92px;
+        }
+
+        .catering-hero-scrim h3 {
+            color: #FAFAF9;
+            font-size: clamp(1.6rem, 3vw, 2.3rem);
+            margin-bottom: 10px;
+        }
+
+        .catering-hero-scrim p {
+            color: #E7E5E4;
+            max-width: 580px;
+            font-size: 0.95rem;
+        }
+
+        .catering-floating-grid {
+            position: relative;
+            z-index: 3;
+            max-width: 1060px;
+            margin: -64px auto 0;
+            padding: 0 24px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .catering-float-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-lg);
+            padding: 26px 22px;
+            box-shadow: var(--shadow-lg);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            transition: transform var(--transition-base), box-shadow var(--transition-base);
+        }
+
+        .catering-float-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-card-hover);
+        }
+
+        .catering-float-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: var(--radius-full);
+            background: rgba(185, 28, 28, 0.1);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+
+        .catering-float-card h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .catering-float-card p {
+            font-size: 0.86rem;
+            line-height: 1.6;
+        }
+
+        /* ─── 9. REVIEWS MOSAIC (MIXED TEXT & PHOTO GRID) ───────────────────────── */
+        .reviews-mosaic-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            grid-auto-rows: minmax(190px, auto);
+            gap: 22px;
+        }
+
+        .mosaic-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: var(--shadow-card);
+            transition: transform var(--transition-base), box-shadow var(--transition-base);
+        }
+
+        .mosaic-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-card-hover);
+        }
+
+        .mosaic-span-tall {
+            grid-column: span 4;
+            grid-row: span 2;
+        }
+
+        .mosaic-span-text {
+            grid-column: span 4;
+            grid-row: span 1;
+        }
+
+        .mosaic-span-wide {
+            grid-column: span 8;
+            grid-row: span 1;
+            flex-direction: row;
+        }
+
+        .mosaic-photo-box {
+            position: relative;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .mosaic-span-tall .mosaic-photo-box {
+            height: 250px;
+        }
+
+        .mosaic-span-text .mosaic-photo-box {
+            height: 170px;
+        }
+
+        .mosaic-span-wide .mosaic-photo-box {
+            width: 44%;
+            min-height: 220px;
+        }
+
+        .mosaic-photo-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .mosaic-body {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            flex: 1;
+            gap: 14px;
+        }
+
+        .mosaic-text-only {
+            background: var(--bg-section-alt);
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 28px 24px;
+        }
+
+        .mosaic-quote-icon {
+            font-size: 1.3rem;
+            color: var(--primary);
+            opacity: 0.75;
+        }
+
+        .mosaic-quote {
+            font-family: var(--font-heading);
+            font-style: italic;
+            font-size: 1.02rem;
+            line-height: 1.65;
+            color: var(--text-primary);
+        }
+
+        .mosaic-reviewer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border-light);
+            width: 100%;
+        }
+
+        .mosaic-reviewer-meta {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-align: left;
+        }
+
+        [dir="rtl"] .mosaic-reviewer-meta {
+            text-align: right;
+        }
+
+        .mosaic-avatar-sm {
+            width: 38px;
+            height: 38px;
+            border-radius: var(--radius-full);
+            object-fit: cover;
+            border: 1.5px solid var(--primary);
+        }
+
+        .mosaic-reviewer strong {
+            display: block;
+            font-size: 0.88rem;
+            color: var(--text-primary);
+        }
+
+        .mosaic-reviewer span {
+            font-size: 0.76rem;
+            color: var(--text-muted);
+        }
+
+        .mosaic-stars {
+            display: inline-flex;
+            gap: 3px;
+            color: var(--accent);
+            font-size: 0.78rem;
+            flex-shrink: 0;
+        }
+
+        /* ─── 10. RESERVATION CTA SECTION ──────────────────────────────────────── */
+        .reserve-editorial-box {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            border: 1px solid var(--border-card);
+            background: var(--bg-card);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .reserve-visual {
+            position: relative;
+            min-height: 430px;
+        }
+
+        .reserve-visual img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .reserve-visual-badge {
+            position: absolute;
+            left: 24px;
+            right: 24px;
+            bottom: 24px;
+            padding: 18px 20px;
+            border-radius: var(--radius-lg);
+            background: var(--bg-glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border-light);
+            text-align: center;
+        }
+
+        .reserve-visual-badge strong {
+            display: block;
+            font-family: var(--font-heading);
+            font-size: 1.05rem;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        .reserve-visual-badge span {
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+        }
+
+        .reserve-form-pane {
+            padding: 48px 44px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .reserve-form-grid {
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin: 26px 0 24px;
+            text-align: left;
+        }
+
+        [dir="rtl"] .reserve-form-grid {
+            text-align: right;
+        }
+
+        .reserve-status {
+            display: none;
+            width: 100%;
+            margin-top: 18px;
+            padding: 14px 18px;
+            border-radius: var(--radius-md);
+            background: rgba(185, 28, 28, 0.08);
+            border: 1px solid rgba(185, 28, 28, 0.25);
+            color: var(--text-primary);
+            font-size: 0.88rem;
+            font-weight: 500;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .reserve-status.show {
+            display: flex;
+        }
+
+        .reserve-status i {
+            color: var(--primary);
+        }
+
+        /* ─── RESPONSIVE RULES (1024px, 768px, 360px) ─────────────────────────── */
+        @media (max-width: 1024px) {
+            .hero2-section {
+                padding: 56px 0 72px;
+            }
+
+            .hero2-grid {
+                grid-template-columns: 1fr;
+                gap: 44px;
+            }
+
+            .hero2-content {
+                align-items: center;
+                text-align: center;
+            }
+
+            .hero2-actions {
+                justify-content: center;
+            }
+
+            .hero2-meta-row {
+                justify-content: center;
+                text-align: center;
+            }
+
+            .featured-editorial-panel {
+                grid-template-columns: 1fr;
+            }
+
+            .featured-media {
+                min-height: 360px;
+            }
+
+            .story-parallax-section {
+                background-attachment: scroll;
+                padding: 80px 0;
+            }
+
+            .specials-stagger-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .special-card.offset-mid,
+            .special-card.offset-end {
+                margin-top: 0;
+            }
+
+            .experience-split {
+                grid-template-columns: 1fr;
+                gap: 36px;
+            }
+
+            .experience-media-diagonal {
+                height: 380px;
+            }
+
+            .experience-media-diagonal img,
+            [dir="rtl"] .experience-media-diagonal img {
+                clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+            }
+
+            .stats-ribbon-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 28px;
+            }
+
+            .stat-ribbon-item:nth-child(2)::after {
+                display: none;
+            }
+
+            .curated-menu-columns {
+                grid-template-columns: 1fr;
+                gap: 36px;
+            }
+
+            .catering-floating-grid {
+                grid-template-columns: 1fr;
+                margin-top: -40px;
+            }
+
+            .reviews-mosaic-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .mosaic-span-tall,
+            .mosaic-span-text,
+            .mosaic-span-wide {
+                grid-column: span 1;
+                grid-row: span 1;
+                flex-direction: column;
+            }
+
+            .mosaic-span-wide .mosaic-photo-box {
+                width: 100%;
+                height: 200px;
+            }
+
+            .reserve-editorial-box {
+                grid-template-columns: 1fr;
+            }
+
+            .reserve-visual {
+                min-height: 280px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero2-collage {
+                height: 410px;
+                max-width: 380px;
+            }
+
+            .hero2-stack-main {
+                height: 310px;
+                top: 48px;
+            }
+
+            .hero2-stack-top {
+                height: 170px;
+            }
+
+            .hero2-stack-bottom {
+                height: 160px;
+            }
+
+            .hero2-meta-row {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+
+            .featured-details {
+                padding: 30px 22px;
+            }
+
+            .story-glass-card {
+                padding: 36px 24px;
+            }
+
+            .story-pillars {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            .specials-stagger-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .experience-list {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-ribbon-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stat-ribbon-item:not(:last-child)::after {
+                display: none;
+            }
+
+            .curated-menu-sheet {
+                padding: 30px 20px;
+            }
+
+            .catering-hero-frame {
+                height: 380px;
+            }
+
+            .catering-hero-scrim {
+                padding: 28px 20px 64px;
+            }
+
+            .reviews-mosaic-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .reserve-form-pane {
+                padding: 32px 22px;
+            }
+
+            .reserve-form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .hero2-collage {
+                height: 340px;
+            }
+
+            .hero2-stack-main {
+                width: 80%;
+                left: 10%;
+                height: 260px;
+            }
+
+            .hero2-stack-top,
+            .hero2-stack-bottom {
+                width: 52%;
+                height: 135px;
+            }
+
+            .hero2-card-tag {
+                padding: 6px 8px;
+                left: 8px;
+                right: 8px;
+                bottom: 8px;
+            }
+
+            .hero2-card-tag strong {
+                font-size: 0.78rem;
+            }
+
+            .hero2-card-tag span:not(.hero2-card-price) {
+                display: none;
+            }
+
+            .hero2-card-price {
+                font-size: 0.8rem;
+            }
+
+            .featured-tab-btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .featured-specs {
+                grid-template-columns: 1fr;
+            }
+
+            .curated-item {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            .curated-item-top {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .curated-item-dots {
+                display: none;
+            }
+
+            .catering-floating-grid {
+                padding: 0 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="navbar-placeholder"></div>
+
+    <main>
+        <!-- 1. HERO: Cinematic Split-Screen Hero with Stacked Overlapping Biryani Cards -->
+        <section class="hero2-section">
+            <div class="container">
+                <div class="hero2-grid">
+                    <div class="hero2-content fade-up">
+                        <span class="hero2-kicker">
+                            <i class="fa-solid fa-crown"></i>
+                            Royal Dum Heritage &bull; Est. 2015
+                        </span>
+                        <h1 class="hero2-title">
+                            Saffron, Smoke &amp; <em>Slow-Sealed</em> Perfection.
+                        </h1>
+                        <p class="hero2-lead">
+                            An intimate tribute to India&rsquo;s regal kitchens. Aged basmati steamed under a hand-crimped wheat seal with whole single-estate spices, served tableside or packed piping hot for takeaway.
+                        </p>
+                        <div class="hero2-actions">
+                            <a href="menu.html" class="btn btn-primary btn-lg">
+                                <i class="fa-solid fa-utensils"></i>
+                                Explore Signature Menu
+                            </a>
+                            <a href="#reserve" class="btn btn-secondary btn-lg">
+                                <i class="fa-solid fa-calendar-check"></i>
+                                Reserve a Table
+                            </a>
+                        </div>
+                        <div class="hero2-meta-row">
+                            <div class="hero2-meta-item">
+                                <span class="hero2-meta-value"><i class="fa-solid fa-fire-burner"></i> 4 Hrs</span>
+                                <span class="hero2-meta-label">Charcoal Dum</span>
+                            </div>
+                            <div class="hero2-meta-item">
+                                <span class="hero2-meta-value"><i class="fa-solid fa-award"></i> 28 Spices</span>
+                                <span class="hero2-meta-label">Stone-Ground Daily</span>
+                            </div>
+                            <div class="hero2-meta-item">
+                                <span class="hero2-meta-value"><i class="fa-solid fa-star"></i> 4.9 / 5</span>
+                                <span class="hero2-meta-label">Diner Rating</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="hero2-collage scale-in" aria-label="Signature biryani showcase">
+                        <div class="hero2-stack-card hero2-stack-top">
+                            <img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=600&h=750&fit=crop" alt="Awadhi Zafrani Chicken Biryani garnished with saffron strands">
+                            <div class="hero2-card-tag">
+                                <div>
+                                    <strong>Awadhi Zafrani</strong>
+                                    <span>Kewra &amp; Saffron</span>
+                                </div>
+                                <span class="hero2-card-price">$17.50</span>
+                            </div>
+                        </div>
+
+                        <div class="hero2-stack-card hero2-stack-main">
+                            <img src="https://images.unsplash.com/photo-1728910156510-77488f19b152?w=800&h=1000&fit=crop" alt="Royal Hyderabadi Mutton Dum Biryani served in traditional brass handi">
+                            <div class="hero2-card-tag">
+                                <div>
+                                    <strong>Hyderabadi Kachchi Dum</strong>
+                                    <span>24-Month Aged Basmati &amp; Goat</span>
+                                </div>
+                                <span class="hero2-card-price">$19.95</span>
+                            </div>
+                        </div>
+
+                        <div class="hero2-stack-card hero2-stack-bottom">
+                            <img src="https://images.unsplash.com/photo-1645177628172-a94c1f96e6db?w=600&h=750&fit=crop" alt="Smoked Subz Tarkari Dum Biryani with crispy caramelized onions">
+                            <div class="hero2-card-tag">
+                                <div>
+                                    <strong>Subz Shahi Handi</strong>
+                                    <span>Charred Paneer &amp; Mint</span>
+                                </div>
+                                <span class="hero2-card-price">$15.50</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. FEATURED COLLECTION: 60% Editorial Image + Rotating 3-Item Tabs -->
+        <section class="section" id="featured-collection">
+            <div class="container">
+                <div class="section-header-center fade-up">
+                    <span class="section-label">
+                        <i class="fa-solid fa-gem"></i>
+                        FEATURED COLLECTION
+                    </span>
+                    <h2 class="section-title">Three Regional Masterpieces, Sealed to Order</h2>
+                    <p class="section-desc">
+                        Select a house flagship below to inspect its regional lineage, spice bouquet, and pairing notes crafted by our Master Khansamas.
+                    </p>
+                </div>
+
+                <div class="featured-tabs-nav fade-up" role="tablist" aria-label="Featured biryani collection">
+                    <button class="featured-tab-btn active" type="button" role="tab" aria-selected="true" data-featured-tab="hyderabadi">
+                        <i class="fa-solid fa-fire"></i> Hyderabadi Kachchi
+                    </button>
+                    <button class="featured-tab-btn" type="button" role="tab" aria-selected="false" data-featured-tab="awadhi">
+                        <i class="fa-solid fa-bowl-rice"></i> Lucknowi Awadhi
+                    </button>
+                    <button class="featured-tab-btn" type="button" role="tab" aria-selected="false" data-featured-tab="malabar">
+                        <i class="fa-solid fa-shrimp"></i> Malabar Coastal
+                    </button>
+                </div>
+
+                <!-- Panel 1 -->
+                <article class="featured-editorial-panel active" data-featured-panel="hyderabadi" role="tabpanel">
+                    <div class="featured-media">
+                        <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=1000&h=720&fit=crop" alt="Hyderabadi Kachchi Gosht Dum Biryani served with mirchi ka salan">
+                        <span class="featured-media-caption">
+                            <i class="fa-solid fa-location-dot"></i> Deccan Royal Lineage
+                        </span>
+                    </div>
+                    <div class="featured-details">
+                        <span class="featured-origin">Signature Edition &bull; No. 01</span>
+                        <h3 class="featured-title">Nizami Kachchi Gosht Biryani</h3>
+                        <div class="featured-price">$19.95</div>
+                        <p class="featured-copy">
+                            Tender pasture-raised goat marinated overnight in hung curd, green papaya, and black cardamom, layered raw beneath half-cooked long-grain basmati and sealed over glowing tamarind embers.
+                        </p>
+                        <div class="featured-specs">
+                            <div class="featured-spec-item">
+                                <span class="featured-spec-label">Spice Level</span>
+                                <span class="featured-spec-val"><i class="fa-solid fa-pepper-hot"></i> Medium-Bold</span>
+                            </div>
+                            <div class="featured-spec-item">
+                                <span class="featured-spec-label">Ideal Pairing</span>
+                                <span class="featured-spec-val"><i class="fa-solid fa-utensils"></i> Mirchi Ka Salan</span>
+                            </div>
+                        </div>
+                        <a href="menu.html" class="btn btn-primary">
+                            <i class="fa-solid fa-bag-shopping"></i> Order This Handi
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Panel 2 -->
+                <article class="featured-editorial-panel" data-featured-panel="awadhi" role="tabpanel">
+                    <div class="featured-media">
+                        <img src="https://images.unsplash.com/photo-1596797038530-2c107229654b?w=1000&h=720&fit=crop" alt="Lucknowi Awadhi Murgh Biryani infused with rosewater and saffron">
+                        <span class="featured-media-caption">
+                            <i class="fa-solid fa-location-dot"></i> Lucknow Nawabi Tradition
+                        </span>
+                    </div>
+                    <div class="featured-details">
+                        <span class="featured-origin">Signature Edition &bull; No. 02</span>
+                        <h3 class="featured-title">Awadhi Zafrani Murgh Biryani</h3>
+                        <div class="featured-price">$17.50</div>
+                        <p class="featured-copy">
+                            Delicate free-range chicken simmered in spiced yakhni broth, folded with saffron milk, kewra essence, and golden birista shallots for a floral, velvety finish.
+                        </p>
+                        <div class="featured-specs">
+                            <div class="featured-spec-item">
+                                <span class="featured-spec-label">Spice Level</span>
+                                <span class="featured-spec-val"><i class="fa-solid fa-pepper-hot"></i> Gentle Aromatic</span>
+                            </div>
+                            <div class="featured-spec-item">
+                                <span class="featured-spec-label">Ideal Pairing</span>
+                                <span class="featured-spec-val"><i class="fa-solid fa-utensils"></i> Burhani Raita</span>
+                            </div>
+                        </div>
+                        <a href="menu.html" class="btn btn-primary">
+                            <i class="fa-solid fa-bag-shopping"></i> Order This Handi
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Panel 3 -->
+                <article class="featured-editorial-panel" data-featured-panel="malabar" role="tabpanel">
+                    <div class="featured-media">
+                        <img src="https://images.unsplash.com/photo-1788604619692-120407b7207c?w=1000&h=720&fit=crop" alt="Malabar Coastal Tiger Prawn Biryani with curry leaves and cashews">
+                        <span class="featured-media-caption">
+                            <i class="fa-solid fa-location-dot"></i> Malabar Coast Heritage
+                        </span>
+                    </div>
+                    <div class="featured-details">
+                        <span class="featured-origin">Signature Edition &bull; No. 03</span>
+                        <h3 class="featured-title">Malabar Jhinga Kaima Biryani</h3>
+                        <div class="featured-price">$21.50</div>
+                        <p class="featured-copy">
+                            Wild-caught tiger prawns seared in pure ghee with crushed Tellicherry black pepper, fresh curry leaves, and roasted cashews, layered with fragrant short-grain Jeerakasala rice.
+                        </p>
+                        <div class="featured-specs">
+                            <div class="featured-spec-item">
+                                <span class="featured-spec-label">Spice Level</span>
+                                <span class="featured-spec-val"><i class="fa-solid fa-pepper-hot"></i> Coastal Fiery</span>
+                            </div>
+                            <div class="featured-spec-item">
+                                <span class="featured-spec-label">Ideal Pairing</span>
+                                <span class="featured-spec-val"><i class="fa-solid fa-utensils"></i> Date Pickle &amp; Pappad</span>
+                            </div>
+                        </div>
+                        <a href="menu.html" class="btn btn-primary">
+                            <i class="fa-solid fa-bag-shopping"></i> Order This Handi
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 3. STORY SECTION: Full-Width Parallax Background + Translucent Card -->
+        <section class="story-parallax-section" aria-label="Our culinary story">
+            <div class="story-parallax-overlay"></div>
+            <div class="container">
+                <div class="story-glass-card scale-in">
+                    <span class="section-label">
+                        <i class="fa-solid fa-mortar-pestle"></i>
+                        THE ART OF DUM PUKHT
+                    </span>
+                    <h2 class="section-title">Patience Is Our Most Precious Spice</h2>
+                    <p>
+                        Since 2015, Biryani House &amp; Takeaway has rejected shortcuts, batch-steaming, and commercial spice powders. Every morning at dawn, our kitchen roasts whole Pampore saffron, Malabar peppercorns, and smoked black cardamom before sealing each clay and copper handi with hand-rolled wheat dough so every grain breathes in its own steam.
+                    </p>
+                    <div class="story-pillars">
+                        <div class="story-pillar">
+                            <i class="fa-solid fa-wheat-awn"></i>
+                            <strong>24-Month Aged Rice</strong>
+                            <span>Extra-long non-sticky grains</span>
+                        </div>
+                        <div class="story-pillar">
+                            <i class="fa-solid fa-seedling"></i>
+                            <strong>Whole Estate Spices</strong>
+                            <span>Stone-milled fresh daily</span>
+                        </div>
+                        <div class="story-pillar">
+                            <i class="fa-solid fa-fire"></i>
+                            <strong>Zero Microwave Policy</strong>
+                            <span>Sealed fresh per order</span>
+                        </div>
+                    </div>
+                    <a href="about.html" class="btn btn-primary">
+                        <i class="fa-solid fa-book-open"></i> Read Our Full Story
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. CHEF'S SPECIALS: 3 Premium Cards in Staggered/Offset Grid + Spice Meter -->
+        <section class="section section-alt" id="chefs-specials">
+            <div class="container">
+                <div class="section-header-center fade-up">
+                    <span class="section-label">
+                        <i class="fa-solid fa-kitchen-set"></i>
+                        CHEF&rsquo;S SPECIALS
+                    </span>
+                    <h2 class="section-title">Limited-Batch Khansama Creations</h2>
+                    <p class="section-desc">
+                        Prepared in small numbered handis each evening using seasonal cuts, bone-marrow infusions, and charcoal smoking techniques.
+                    </p>
+                </div>
+
+                <div class="specials-stagger-grid stagger">
+                    <!-- Special 1 -->
+                    <article class="card special-card fade-up">
+                        <div class="special-img-wrap">
+                            <img src="assets/images/placeholders/home2-01-smoked-nalli-nihari-gosht-biryani-topped.svg" alt="Smoked Nalli Nihari Gosht Biryani topped with roasted bone marrow">
+                            <span class="special-num-badge">01</span>
+                        </div>
+                        <div class="special-body">
+                            <div class="special-header">
+                                <span class="badge">Chef&rsquo;s Flagship</span>
+                                <h3 class="card-title">Smoked Nalli Nihari Biryani</h3>
+                                <span class="special-price-tag">$23.50</span>
+                            </div>
+                            <p class="card-text">
+                                Slow-braised lamb shank and bone marrow nestled inside saffron-kissed basmati, finished tableside with a clove-wood dhungar smoke.
+                            </p>
+                            <div class="spice-meter" aria-label="Spice level 4 out of 5">
+                                <span>Spice Meter</span>
+                                <span class="spice-meter-icons">
+                                    <i class="fa-solid fa-pepper-hot"></i>
+                                    <i class="fa-solid fa-pepper-hot"></i>
+                                    <i class="fa-solid fa-pepper-hot"></i>
+                                    <i class="fa-solid fa-pepper-hot"></i>
+                                    <i class="fa-solid fa-pepper-hot muted"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Special 2 -->
+                    <article class="card special-card offset-mid fade-up">
+                        <div class="special-img-wrap">
+                            <img src="assets/images/placeholders/home2-02-charred-malai-paneer-and-saffron-subz-ha.svg" alt="Charred Malai Paneer and Saffron Subz Handi Biryani">
+                            <span class="special-num-badge">02</span>
+                        </div>
+                        <div class="special-body">
+                            <div class="special-header">
+                                <span class="badge badge-gold">Vegetarian Reserve</span>
+                                <h3 class="card-title">Charred Paneer &amp; Truffle Subz</h3>
+                                <span class="special-price-tag">$16.95</span>
+                            </div>
+                            <p class="card-text">
+                                Tandoor-blistered artisanal paneer, baby jackfruit, and heirloom carrots layered with mint, toasted pistachios, and golden ghee.
+                            </p>
+                            <div class="spice-meter" aria-label="Spice level 2 out of 5">
+                                <span>Spice Meter</span>
+                                <span class="spice-meter-icons">
+                                    <i class="fa-solid fa-pepper-hot"></i>
+                                    <i class="fa-solid fa-pepper-hot"></i>
+                                    <i class="fa-solid fa-pepper-hot muted"></i>
+                                    <i class="fa-solid fa-pepper-hot muted"></i>
+                                    <i class="fa-solid fa-pepper-hot muted"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Special 3 -->
+                    <article class="card special-card offset-end fade-up">
+                        <div class="special-img-wrap">
+                            <img src="assets/images/placeholders/home2-03-old-delhi-purani-raan-biryani-with-crisp.svg" alt="Old Delhi Purani Raan Biryani with crispy fried onions and cashews">
+                            <span class="special-num-badge">03</span>
+                        </div>
+                        <div class="special-body">
+                            <div class="special-header">
+                                <span class="badge">Weekend Only</span>
+                                <h3 class="card-title">Purani Dilli Shahi Raan</h3>
+                                <span class="special-price-tag">$24.95</span>
+                            </div>
+                            <p class="card-text">
+                                Pulled charcoal-roasted lamb leg marinated in star anise and Kashmiri chilies, steamed with aged basmati and crisp birista.
+                            </p>
+                            <div class="spice-meter" aria-label="Spice level 5 out of 5">
+                                <span>Spice Meter</span>
+                                <span class="spice-meter-icons">
+                                    <i class="fa-solid fa-pepper-hot"></i>
+                                    <i class="fa-solid fa-pepper-hot"></i>
+                                    <i class="fa-solid fa-pepper-hot"></i>
+                                    <i class="fa-solid fa-pepper-hot"></i>
+                                    <i class="fa-solid fa-pepper-hot"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="section-cta-center fade-up">
+                    <a href="menu.html" class="btn btn-secondary">
+                        <i class="fa-solid fa-arrow-right"></i> View All Chef&rsquo;s Specials
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. EXPERIENCE SECTION: Split Diagonal Clip-Path Layout -->
+        <section class="section" id="dining-experience">
+            <div class="container">
+                <div class="experience-split">
+                    <div class="experience-media-diagonal slide-left">
+                        <img src="https://images.unsplash.com/photo-1551632436-cbf8dd35adfa?w=1000&h=800&fit=crop" alt="Warm candlelit dining room at Biryani House featuring brass accents and intimate seating">
+                    </div>
+
+                    <div class="experience-content slide-right">
+                        <span class="section-label">
+                            <i class="fa-solid fa-champagne-glasses"></i>
+                            THE DINING EXPERIENCE
+                        </span>
+                        <h2 class="section-title">From Unsealed Brass Handis to Express Thermal Takeaway</h2>
+                        <p>
+                            Whether you settle beneath our warm brass lanterns for tableside dum-crust breaking or collect an insulated family pot on your drive home, every sensory detail is orchestrated to arrive fragrant and steaming.
+                        </p>
+
+                        <div class="experience-list">
+                            <div class="experience-point">
+                                <i class="fa-solid fa-bell-concierge"></i>
+                                <h4>Tableside Unsealing</h4>
+                                <p>Watch the aromatic saffron cloud rise as we crack the baked dough seal at your table.</p>
+                            </div>
+                            <div class="experience-point">
+                                <i class="fa-solid fa-box-open"></i>
+                                <h4>Clay-Pot Takeaway</h4>
+                                <p>Eco-insulated terracotta pots keep biryani piping hot for up to 55 minutes in transit.</p>
+                            </div>
+                            <div class="experience-point">
+                                <i class="fa-solid fa-mug-hot"></i>
+                                <h4>Artisanal Pairings</h4>
+                                <p>House-churned rose lassi, smoky masala chai, and pickled heirloom chilies on tap.</p>
+                            </div>
+                            <div class="experience-point">
+                                <i class="fa-solid fa-clock"></i>
+                                <h4>12-Minute Pickup</h4>
+                                <p>Dedicated express takeaway counter ensures zero wait time for pre-booked orders.</p>
+                            </div>
+                        </div>
+
+                        <a href="about.html" class="btn btn-primary">
+                            <i class="fa-solid fa-compass"></i> Discover Our Kitchen
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. STATS RIBBON: Full-Width Patterned Bar with 4 Animated Counters -->
+        <section class="stats-ribbon" aria-label="Biryani House milestones">
+            <div class="container">
+                <div class="stats-ribbon-grid">
+                    <div class="stat-ribbon-item fade-up">
+                        <div class="stat-ribbon-icon"><i class="fa-solid fa-bowl-food"></i></div>
+                        <div class="stat-ribbon-num" data-count="18500" data-suffix="+">0</div>
+                        <div class="stat-ribbon-label">Handis Sealed Monthly</div>
+                    </div>
+                    <div class="stat-ribbon-item fade-up">
+                        <div class="stat-ribbon-icon"><i class="fa-solid fa-pepper-hot"></i></div>
+                        <div class="stat-ribbon-num" data-count="28">0</div>
+                        <div class="stat-ribbon-label">Single-Origin Spices</div>
+                    </div>
+                    <div class="stat-ribbon-item fade-up">
+                        <div class="stat-ribbon-icon"><i class="fa-solid fa-award"></i></div>
+                        <div class="stat-ribbon-num" data-count="11" data-suffix="+">0</div>
+                        <div class="stat-ribbon-label">Years of Dum Mastery</div>
+                    </div>
+                    <div class="stat-ribbon-item fade-up">
+                        <div class="stat-ribbon-icon"><i class="fa-solid fa-truck-fast"></i></div>
+                        <div class="stat-ribbon-num" data-count="99" data-suffix="%">0</div>
+                        <div class="stat-ribbon-label">Hot-Seal Takeaway Score</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. CURATED MENU: Elegant 2-Column Typographic Menu List with Circular Thumbnails -->
+        <section class="section section-alt" id="curated-menu">
+            <div class="container">
+                <div class="section-header-center fade-up">
+                    <span class="section-label">
+                        <i class="fa-solid fa-scroll"></i>
+                        CURATED MENU
+                    </span>
+                    <h2 class="section-title">From the Royal Dastarkhwan</h2>
+                    <p class="section-desc">
+                        An editorial glimpse at our most requested dum biryanis, charcoal kebabs, and finishing sweets — available daily for dine-in and takeaway.
+                    </p>
+                </div>
+
+                <div class="curated-menu-sheet fade-up">
+                    <div class="curated-menu-columns">
+                        <!-- Left Column -->
+                        <div>
+                            <h3 class="curated-col-heading">
+                                Signature Dum Biryanis
+                                <span>Served with Raita &amp; Salan</span>
+                            </h3>
+                            <ul class="curated-list">
+                                <li class="curated-item">
+                                    <img class="curated-thumb" src="assets/images/placeholders/home2-04-kachchi-gosht-dum-biryani.svg" alt="Kachchi Gosht Dum Biryani">
+                                    <div class="curated-item-body">
+                                        <div class="curated-item-top">
+                                            <span class="curated-item-name">Kachchi Gosht Biryani</span>
+                                            <span class="curated-item-dots" aria-hidden="true"></span>
+                                            <span class="curated-item-price">$19.95</span>
+                                        </div>
+                                        <p class="curated-item-desc">Overnight spiced goat, caramelized shallots, mint, and aged saffron basmati sealed in clay.</p>
+                                    </div>
+                                </li>
+                                <li class="curated-item">
+                                    <img class="curated-thumb" src="assets/images/placeholders/home2-05-awadhi-murgh-dum-biryani.svg" alt="Awadhi Murgh Dum Biryani">
+                                    <div class="curated-item-body">
+                                        <div class="curated-item-top">
+                                            <span class="curated-item-name">Awadhi Murgh Biryani</span>
+                                            <span class="curated-item-dots" aria-hidden="true"></span>
+                                            <span class="curated-item-price">$17.50</span>
+                                        </div>
+                                        <p class="curated-item-desc">Yakhni-poached free-range chicken, kewra floral mist, mace, and toasted almonds.</p>
+                                    </div>
+                                </li>
+                                <li class="curated-item">
+                                    <img class="curated-thumb" src="assets/images/placeholders/home2-06-chettinad-pepper-chicken-biryani.svg" alt="Chettinad Pepper Chicken Biryani">
+                                    <div class="curated-item-body">
+                                        <div class="curated-item-top">
+                                            <span class="curated-item-name">Chettinad Pepper Chicken</span>
+                                            <span class="curated-item-dots" aria-hidden="true"></span>
+                                            <span class="curated-item-price">$18.25</span>
+                                        </div>
+                                        <p class="curated-item-desc">Crushed Tellicherry black pepper, stone flower, curry leaves, and short-grain seeraga samba.</p>
+                                    </div>
+                                </li>
+                                <li class="curated-item">
+                                    <img class="curated-thumb" src="assets/images/placeholders/home2-07-kathal-and-smoked-cashew-biryani.svg" alt="Kathal and Smoked Cashew Biryani">
+                                    <div class="curated-item-body">
+                                        <div class="curated-item-top">
+                                            <span class="curated-item-name">Kathal &amp; Cashew Handi</span>
+                                            <span class="curated-item-dots" aria-hidden="true"></span>
+                                            <span class="curated-item-price">$15.95</span>
+                                        </div>
+                                        <p class="curated-item-desc">Tender braised green jackfruit, roasted cashews, rose petals, and smoked ghee.</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Right Column -->
+                        <div>
+                            <h3 class="curated-col-heading">
+                                Tandoor, Sides &amp; Sweets
+                                <span>Crafted to Complement</span>
+                            </h3>
+                            <ul class="curated-list">
+                                <li class="curated-item">
+                                    <img class="curated-thumb" src="assets/images/placeholders/home2-08-mirchi-ka-salan-and-burhani-raita.svg" alt="Mirchi Ka Salan and Burhani Raita">
+                                    <div class="curated-item-body">
+                                        <div class="curated-item-top">
+                                            <span class="curated-item-name">Mirchi Salan &amp; Burhani Trio</span>
+                                            <span class="curated-item-dots" aria-hidden="true"></span>
+                                            <span class="curated-item-price">$6.50</span>
+                                        </div>
+                                        <p class="curated-item-desc">Roasted peanut-sesame chili gravy paired with garlic-roasted cumin yogurt raita.</p>
+                                    </div>
+                                </li>
+                                <li class="curated-item">
+                                    <img class="curated-thumb" src="assets/images/placeholders/home2-09-galouti-kebab-and-ulte-tawe-paratha.svg" alt="Galouti Kebab and Ulte Tawe Paratha">
+                                    <div class="curated-item-body">
+                                        <div class="curated-item-top">
+                                            <span class="curated-item-name">Lucknowi Galouti Kebab</span>
+                                            <span class="curated-item-dots" aria-hidden="true"></span>
+                                            <span class="curated-item-price">$13.50</span>
+                                        </div>
+                                        <p class="curated-item-desc">Melt-in-mouth smoked lamb patties spiced with 16 aromatics on saffron flatbread.</p>
+                                    </div>
+                                </li>
+                                <li class="curated-item">
+                                    <img class="curated-thumb" src="assets/images/placeholders/home2-10-charcoal-tandoori-seekh-platter.svg" alt="Charcoal Tandoori Seekh Platter">
+                                    <div class="curated-item-body">
+                                        <div class="curated-item-top">
+                                            <span class="curated-item-name">Charcoal Seekh Platter</span>
+                                            <span class="curated-item-dots" aria-hidden="true"></span>
+                                            <span class="curated-item-price">$14.95</span>
+                                        </div>
+                                        <p class="curated-item-desc">Hand-minced herb skewers blistered over white-hot babul embers with mint chutney.</p>
+                                    </div>
+                                </li>
+                                <li class="curated-item">
+                                    <img class="curated-thumb" src="assets/images/placeholders/home2-11-shahi-tukda-and-saffron-phirni.svg" alt="Shahi Tukda and Saffron Phirni">
+                                    <div class="curated-item-body">
+                                        <div class="curated-item-top">
+                                            <span class="curated-item-name">Shahi Tukda &amp; Phirni</span>
+                                            <span class="curated-item-dots" aria-hidden="true"></span>
+                                            <span class="curated-item-price">$8.50</span>
+                                        </div>
+                                        <p class="curated-item-desc">Ghee-crisped brioche steeped in cardamom rabri alongside chilled saffron rice custard.</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-cta-center fade-up">
+                    <a href="menu.html" class="btn btn-primary btn-lg">
+                        <i class="fa-solid fa-utensils"></i> Explore Full Interactive Menu
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. CATERING PREVIEW: Large Image with Floating Info Cards -->
+        <section class="section" id="catering-preview">
+            <div class="container">
+                <div class="section-header-center fade-up">
+                    <span class="section-label">
+                        <i class="fa-solid fa-people-group"></i>
+                        BESPOKE CATERING
+                    </span>
+                    <h2 class="section-title">Grand Feasts &amp; Royal Degs for Every Celebration</h2>
+                    <p class="section-desc">
+                        From intimate 20-guest family milestones to 600-guest wedding banquets, our catering team brings live copper degs and white-glove service to your venue.
+                    </p>
+                </div>
+
+                <div class="catering-showcase fade-up">
+                    <div class="catering-hero-frame">
+                        <img src="assets/images/party-celebration.jpg" alt="Festive Indian banquet spread prepared for a private celebration">
+                        <div class="catering-hero-scrim">
+                            <h3>The Travelling Dastarkhwan</h3>
+                            <p>Custom spice calibration, live chaat &amp; kebab tandoor stations, and sealed brass degs delivered right on schedule.</p>
+                        </div>
+                    </div>
+
+                    <div class="catering-floating-grid stagger">
+                        <div class="catering-float-card fade-up">
+                            <div class="catering-float-icon"><i class="fa-solid fa-briefcase"></i></div>
+                            <h4>Corporate Luncheons</h4>
+                            <p>Individually labeled thermal bowls or executive buffet trays for 15 to 250 colleagues.</p>
+                        </div>
+                        <div class="catering-float-card fade-up">
+                            <div class="catering-float-icon"><i class="fa-solid fa-champagne-glasses"></i></div>
+                            <h4>Weddings &amp; Mehndi</h4>
+                            <p>Live khansama unsealing ceremonies with copper handis, kebabs, and plated desserts.</p>
+                        </div>
+                        <div class="catering-float-card fade-up">
+                            <div class="catering-float-icon"><i class="fa-solid fa-house-chimney"></i></div>
+                            <h4>Home Party Degs</h4>
+                            <p>Full sealed handis for 10, 20, or 40 guests complete with salan, raita, and servingware.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-cta-center fade-up">
+                    <a href="party-orders.html" class="btn btn-primary btn-lg">
+                        <i class="fa-solid fa-clipboard-list"></i> Plan Your Party Order
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. REVIEWS MOSAIC: Grid/Mosaic of Text-Only & Photo Reviews -->
+        <section class="section section-alt" id="reviews-mosaic">
+            <div class="container">
+                <div class="section-header-center fade-up">
+                    <span class="section-label">
+                        <i class="fa-solid fa-comments"></i>
+                        GUEST CHRONICLES
+                    </span>
+                    <h2 class="section-title">Loved by Connoisseurs &amp; Families Alike</h2>
+                    <p class="section-desc">
+                        Unfiltered stories from our dining tables, Friday takeaway regulars, and wedding banquet hosts.
+                    </p>
+                </div>
+
+                <div class="reviews-mosaic-grid stagger">
+                    <!-- Card 1: Tall Photo Review -->
+                    <article class="mosaic-card mosaic-span-tall fade-up">
+                        <div class="mosaic-photo-box">
+                            <img src="assets/images/placeholders/home2-12-evening-dining-atmosphere-at-biryani-hou.svg" alt="Evening dining atmosphere at Biryani House">
+                        </div>
+                        <div class="mosaic-body">
+                            <p class="mosaic-quote">
+                                &ldquo;Cracking the baked pastry lid at the table releases an aroma of saffron and roasted cardamom you remember for days. Hands down the closest experience to Old Hyderabad outside India.&rdquo;
+                            </p>
+                            <div class="mosaic-reviewer">
+                                <div class="mosaic-reviewer-meta">
+                                    <div>
+                                        <strong>Aarav Deshmukh</strong>
+                                        <span>Food Critic &amp; Regular</span>
+                                    </div>
+                                </div>
+                                <div class="mosaic-stars" aria-label="5 stars">
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Card 2: Text-Only Review -->
+                    <article class="mosaic-card mosaic-span-text mosaic-text-only fade-up">
+                        <i class="fa-solid fa-quote-left mosaic-quote-icon"></i>
+                        <p class="mosaic-quote">
+                            &ldquo;Every single grain of basmati stays separate, glossy, and deeply perfumed. Their mirchi ka salan alone is worth the drive across town.&rdquo;
+                        </p>
+                        <div class="mosaic-reviewer">
+                            <div class="mosaic-reviewer-meta">
+                                <div>
+                                    <strong>Meera Krishnan</strong>
+                                    <span>Dined at Chef&rsquo;s Counter</span>
+                                </div>
+                            </div>
+                            <div class="mosaic-stars" aria-label="5 stars">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Card 3: Photo Review (Takeaway) -->
+                    <article class="mosaic-card mosaic-span-text fade-up">
+                        <div class="mosaic-photo-box">
+                            <img src="https://images.unsplash.com/photo-1526367790999-0150786686a2?w=700&h=500&fit=crop" alt="Fresh thermal takeaway delivery package">
+                        </div>
+                        <div class="mosaic-body">
+                            <p class="mosaic-quote">
+                                &ldquo;Ordered the family clay pot for Sunday lunch &mdash; arrived steaming hot 40 minutes later.&rdquo;
+                            </p>
+                            <div class="mosaic-reviewer">
+                                <div class="mosaic-reviewer-meta">
+                                    <div>
+                                        <strong>Tariq Al-Mansoor</strong>
+                                        <span>Verified Takeaway</span>
+                                    </div>
+                                </div>
+                                <div class="mosaic-stars" aria-label="5 stars">
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Card 4: Wide Photo Review -->
+                    <article class="mosaic-card mosaic-span-wide fade-up">
+                        <div class="mosaic-photo-box">
+                            <img src="assets/images/placeholders/home2-13-group-of-guests-enjoying-biryani-feast-t.svg" alt="Group of guests enjoying biryani feast together">
+                        </div>
+                        <div class="mosaic-body">
+                            <p class="mosaic-quote">
+                                &ldquo;Biryani House catered our anniversary dinner for 90 guests with live Galouti kebab stations and sealed Lucknowi handis. Every guest asked for the chef&rsquo;s name before dessert was even served.&rdquo;
+                            </p>
+                            <div class="mosaic-reviewer">
+                                <div class="mosaic-reviewer-meta">
+                                    <img class="mosaic-avatar-sm" src="assets/images/placeholders/home2-14-priya-and-rohan-nair.svg" alt="Priya and Rohan Nair">
+                                    <div>
+                                        <strong>Priya &amp; Rohan Nair</strong>
+                                        <span>Private Banquet Hosts</span>
+                                    </div>
+                                </div>
+                                <div class="mosaic-stars" aria-label="5 stars">
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Card 5: Text-Only Review -->
+                    <article class="mosaic-card mosaic-span-text mosaic-text-only fade-up">
+                        <i class="fa-solid fa-quote-left mosaic-quote-icon"></i>
+                        <p class="mosaic-quote">
+                            &ldquo;Rarely do vegetarian biryanis get royal treatment, yet their Charred Paneer &amp; Jackfruit Handi rivals any meat dish on the menu.&rdquo;
+                        </p>
+                        <div class="mosaic-reviewer">
+                            <div class="mosaic-reviewer-meta">
+                                <div>
+                                    <strong>Elena Vance</strong>
+                                    <span>Hospitality Columnist</span>
+                                </div>
+                            </div>
+                            <div class="mosaic-stars" aria-label="5 stars">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star-half-stroke"></i>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Card 6: Text-Only Review -->
+                    <article class="mosaic-card mosaic-span-wide mosaic-text-only fade-up" style="flex-direction: column;">
+                        <i class="fa-solid fa-quote-left mosaic-quote-icon"></i>
+                        <p class="mosaic-quote">
+                            &ldquo;We book the corner alcove every Friday night. Consistent heat, tender Nalli Nihari marrow, and warm, unhurried hospitality.&rdquo;
+                        </p>
+                        <div class="mosaic-reviewer">
+                            <div class="mosaic-reviewer-meta">
+                                <div>
+                                    <strong>Kabir &amp; Sana Siddiqui</strong>
+                                    <span>Loyalty Members since 2018</span>
+                                </div>
+                            </div>
+                            <div class="mosaic-stars" aria-label="5 stars">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 10. RESERVATION CTA: Form-like CTA for Date, Time & Guests -->
+        <section class="section" id="reserve">
+            <div class="container">
+                <div class="reserve-editorial-box fade-up">
+                    <div class="reserve-visual">
+                        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=900&h=700&fit=crop" alt="Intimate candlelit table setting awaiting evening dinner guests">
+                        <div class="reserve-visual-badge">
+                            <strong>Open Daily &bull; 11:30 AM &ndash; 11:00 PM</strong>
+                            <span>Walk-ins welcome &bull; Sealed handis prepared fresh each hour</span>
+                        </div>
+                    </div>
+
+                    <div class="reserve-form-pane">
+                        <span class="section-label">
+                            <i class="fa-solid fa-calendar-days"></i>
+                            RESERVE YOUR TABLE
+                        </span>
+                        <h2 class="section-title">Claim Your Handi Before the Evening Batch Seals</h2>
+                        <p>
+                            Choose your preferred date, seating hour, and party size. Our host desk holds your table and ensures fresh dum batches are ready on arrival.
+                        </p>
+
+                        <form id="home2-reserve-form" style="width: 100%;">
+                            <div class="reserve-form-grid">
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label class="form-label" for="res-date">
+                                        <i class="fa-regular fa-calendar"></i> Date
+                                    </label>
+                                    <input type="date" id="res-date" class="form-input" required>
+                                </div>
+
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label class="form-label" for="res-time">
+                                        <i class="fa-regular fa-clock"></i> Time
+                                    </label>
+                                    <select id="res-time" class="form-input" required>
+                                        <option value="12:30 PM">12:30 PM (Lunch)</option>
+                                        <option value="1:30 PM">1:30 PM (Lunch)</option>
+                                        <option value="6:30 PM">6:30 PM (Early Dinner)</option>
+                                        <option value="7:30 PM" selected>7:30 PM (Prime Seating)</option>
+                                        <option value="8:30 PM">8:30 PM (Evening Dum)</option>
+                                        <option value="9:30 PM">9:30 PM (Late Supper)</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label class="form-label" for="res-guests">
+                                        <i class="fa-solid fa-users"></i> Guests
+                                    </label>
+                                    <select id="res-guests" class="form-input" required>
+                                        <option value="2 Guests">2 Guests</option>
+                                        <option value="4 Guests" selected>4 Guests</option>
+                                        <option value="6 Guests">6 Guests</option>
+                                        <option value="8 Guests">8 Guests</option>
+                                        <option value="10+ Guests (Private Alcove)">10+ Guests</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="section-cta-center" style="margin-top: 8px;">
+                                <button type="submit" class="btn btn-primary btn-lg">
+                                    <i class="fa-solid fa-check"></i> Reserve Table
+                                </button>
+                                <a href="contact.html" class="btn btn-secondary btn-lg">
+                                    <i class="fa-solid fa-phone"></i> Call Host Desk
+                                </a>
+                            </div>
+                        </form>
+
+                        <div class="reserve-status" id="reserve-status" role="status" aria-live="polite">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <span id="reserve-status-text"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="footer-placeholder"></div>
+    <script src="components.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Featured Collection Tab Switcher
+            const tabButtons = document.querySelectorAll('[data-featured-tab]');
+            const tabPanels = document.querySelectorAll('[data-featured-panel]');
+
+            tabButtons.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const target = btn.getAttribute('data-featured-tab');
+                    tabButtons.forEach((b) => {
+                        const isMatch = b === btn;
+                        b.classList.toggle('active', isMatch);
+                        b.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+                    });
+                    tabPanels.forEach((panel) => {
+                        panel.classList.toggle('active', panel.getAttribute('data-featured-panel') === target);
+                    });
+                });
+            });
+
+            // 2. Reservation Form Default Date & Interactive Confirmation
+            const dateInput = document.getElementById('res-date');
+            if (dateInput) {
+                const today = new Date();
+                const yyyy = today.getFullYear();
+                const mm = String(today.getMonth() + 1).padStart(2, '0');
+                const dd = String(today.getDate()).padStart(2, '0');
+                const isoToday = `${yyyy}-${mm}-${dd}`;
+                dateInput.min = isoToday;
+                dateInput.value = isoToday;
+            }
+
+            const reserveForm = document.getElementById('home2-reserve-form');
+            const reserveStatus = document.getElementById('reserve-status');
+            const reserveStatusText = document.getElementById('reserve-status-text');
+
+            if (reserveForm && reserveStatus && reserveStatusText) {
+                reserveForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const d = document.getElementById('res-date').value;
+                    const t = document.getElementById('res-time').value;
+                    const g = document.getElementById('res-guests').value;
+                    const refCode = 'BH-' + Math.floor(1000 + Math.random() * 9000);
+                    reserveStatusText.textContent = `Table request received (${refCode}) for ${g} on ${d} at ${t}. Fresh handi reserved!`;
+                    reserveStatus.classList.add('show');
+                });
+            }
+        });
+    </script>
+</body>
+</html>

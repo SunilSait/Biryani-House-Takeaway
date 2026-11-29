@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In — Biryani House &amp; Takeaway</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .auth-page {
+            position: relative;
+        }
+
+        .auth-header-center {
+            text-align: center;
+        }
+
+        .auth-header-center .section-label {
+            justify-content: center;
+            margin-bottom: 8px;
+        }
+
+        .auth-logo {
+            margin-top: 12px;
+            margin-bottom: 22px;
+        }
+
+        .auth-logo-svg {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 0;
+        }
+
+        .auth-form .form-label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .auth-form .form-label i {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .auth-submit-btn {
+            border-radius: var(--radius-md);
+            padding: 13px 24px;
+            font-size: 0.95rem;
+        }
+
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            line-height: 0;
+        }
+
+        .auth-status {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 11px 14px;
+            margin-bottom: 18px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-card);
+            background: var(--bg-section-alt);
+            color: var(--text-primary);
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-align: center;
+            line-height: 1.5;
+        }
+
+        .auth-status.visible {
+            display: flex;
+        }
+
+        .auth-status.is-success {
+            border-color: var(--accent);
+        }
+
+        .auth-status.is-error {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        @media (max-width: 360px) {
+            .auth-card {
+                padding: 28px 16px 24px;
+            }
+
+            .auth-row {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body class="auth-page">
+    <main class="auth-card scale-in" aria-labelledby="login-heading">
+        <div class="auth-top-actions">
+            <button type="button" onclick="toggleDir(event)" class="nav-icon-btn" title="Switch to RTL" aria-label="Toggle text direction">
+                <span class="dir-icon-wrap"><i class="fa-solid fa-right-left"></i></span>
+            </button>
+            <button type="button" onclick="toggleTheme(event)" class="nav-icon-btn" title="Toggle Theme" aria-label="Toggle dark mode">
+                <span class="theme-icon-wrap"><i class="fa-solid fa-moon"></i></span>
+            </button>
+        </div>
+
+        <a href="index.html" class="auth-logo" aria-label="Biryani House &amp; Takeaway Home">
+            <span class="auth-logo-svg" id="auth-logo-svg" aria-hidden="true"></span>
+            <div class="nav-logo-text">
+                <span class="brand-top">BIRYANI</span>
+                <span class="brand-bottom">House</span>
+            </div>
+        </a>
+
+        <div class="auth-header-center">
+            <span class="section-label"><i class="fa-solid fa-utensils"></i> MEMBER SIGN IN</span>
+            <h1 class="auth-title" id="login-heading">Welcome Back</h1>
+            <p class="auth-subtitle">Sign in to reorder your favorite dum biryanis, track takeaways, and earn loyalty rewards.</p>
+        </div>
+
+        <div class="auth-status" id="auth-status" role="status" aria-live="polite"></div>
+
+        <form class="auth-form" id="login-form" novalidate>
+            <div class="form-group">
+                <label for="login-email" class="form-label">
+                    <i class="fa-solid fa-envelope"></i>
+                    <span>Email Address</span>
+                </label>
+                <input
+                    type="email"
+                    id="login-email"
+                    name="email"
+                    class="form-input"
+                    placeholder="guest@biryanihouse.com"
+                    autocomplete="email"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="login-password" class="form-label">
+                    <i class="fa-solid fa-lock"></i>
+                    <span>Password</span>
+                </label>
+                <div class="password-wrap">
+                    <input
+                        type="password"
+                        id="login-password"
+                        name="password"
+                        class="form-input"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+                    <button
+                        type="button"
+                        class="pw-toggle"
+                        onclick="togglePasswordVisibility('login-password', this)"
+                        aria-label="Toggle password visibility"
+                    >
+                        <span class="pw-icon"><i class="fa-solid fa-eye"></i></span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="auth-row">
+                <label class="auth-remember" for="remember-me">
+                    <input type="checkbox" id="remember-me" name="remember">
+                    <span>Remember me</span>
+                </label>
+                <a href="#forgot-password" class="auth-forgot" id="forgot-password-link">Forgot Password?</a>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-full auth-submit-btn">
+                <i class="fa-solid fa-right-to-bracket"></i>
+                <span>Sign In</span>
+            </button>
+        </form>
+
+        <div class="auth-divider">Or continue with</div>
+
+        <div class="social-logins">
+            <button type="button" class="social-btn" data-social="Google">
+                <span class="social-icon" id="google-login-icon" aria-hidden="true"></span>
+                <span>Continue with Google</span>
+            </button>
+            <button type="button" class="social-btn" data-social="Apple">
+                <span class="social-icon" id="apple-login-icon" aria-hidden="true"></span>
+                <span>Continue with Apple</span>
+            </button>
+            <button type="button" class="social-btn" data-social="Facebook">
+                <span class="social-icon" id="facebook-login-icon" aria-hidden="true"></span>
+                <span>Continue with Facebook</span>
+            </button>
+        </div>
+
+        <p class="auth-footer">
+            Don't have an account? <a href="signup.html">Sign Up</a>
+        </p>
+    </main>
+
+    <script src="components.js"></script>
+    <script>
+        initAuthPage();
+
+        (function initLoginUI() {
+            const logoEl = document.getElementById('auth-logo-svg');
+            const googleEl = document.getElementById('google-login-icon');
+            const appleEl = document.getElementById('apple-login-icon');
+            const facebookEl = document.getElementById('facebook-login-icon');
+
+            if (logoEl && typeof LOGO_SVG !== 'undefined') logoEl.innerHTML = LOGO_SVG;
+            if (googleEl && typeof GOOGLE_SVG !== 'undefined') googleEl.innerHTML = GOOGLE_SVG;
+            if (appleEl && typeof APPLE_SVG !== 'undefined') appleEl.innerHTML = APPLE_SVG;
+            if (facebookEl && typeof FACEBOOK_LOGIN_SVG !== 'undefined') facebookEl.innerHTML = FACEBOOK_LOGIN_SVG;
+
+            const statusEl = document.getElementById('auth-status');
+            const form = document.getElementById('login-form');
+            const emailInput = document.getElementById('login-email');
+            const passwordInput = document.getElementById('login-password');
+            const forgotLink = document.getElementById('forgot-password-link');
+
+            function showStatus(message, type) {
+                if (!statusEl) return;
+                const iconClass = type === 'is-error' ? 'fa-circle-exclamation' : 'fa-circle-check';
+                statusEl.className = 'auth-status visible ' + (type || '');
+                statusEl.innerHTML = '<i class="fa-solid ' + iconClass + '"></i><span>' + message + '</span>';
+            }
+
+            if (form) {
+                form.addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    const email = emailInput ? emailInput.value.trim() : '';
+                    const password = passwordInput ? passwordInput.value : '';
+
+                    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                        showStatus('Please enter a valid email address.', 'is-error');
+                        if (emailInput) emailInput.focus();
+                        return;
+                    }
+
+                    if (!password || password.length < 6) {
+                        showStatus('Please enter your password (minimum 6 characters).', 'is-error');
+                        if (passwordInput) passwordInput.focus();
+                        return;
+                    }
+
+                    showStatus('Welcome back! Signing you in to Biryani House...', 'is-success');
+                    setTimeout(function () {
+                        window.location.href = 'index.html';
+                    }, 1000);
+                });
+            }
+
+            if (forgotLink) {
+                forgotLink.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const email = emailInput ? emailInput.value.trim() : '';
+                    if (email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                        showStatus('Password reset instructions sent to ' + email + '.', 'is-success');
+                    } else {
+                        showStatus('Enter your email address above, then select Forgot Password.', 'is-error');
+                        if (emailInput) emailInput.focus();
+                    }
+                });
+            }
+
+            document.querySelectorAll('.social-btn[data-social]').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    const provider = btn.getAttribute('data-social');
+                    showStatus('Connecting with ' + provider + ' for Biryani House sign in...', 'is-success');
+                });
+            });
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coming Soon — Biryani House &amp; Takeaway</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ─── COMING SOON PAGE SPECIFIC STYLES ───────────────── */
+        body.fullscreen-page {
+            position: relative;
+            padding: 84px 20px 48px;
+            overflow-x: hidden;
+            background: var(--bg-section-alt);
+        }
+
+        /* Decorative spice pattern & ambient gradient backdrop */
+        .cs-bg-decor {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .cs-bg-pattern {
+            position: absolute;
+            inset: 0;
+            opacity: 0.045;
+            background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23B91C1C' stroke-width='1.2'%3E%3Cpath d='M40 8 L48 24 L64 16 L56 32 L72 40 L56 48 L64 64 L48 56 L40 72 L32 56 L16 64 L24 48 L8 40 L24 32 L16 16 L32 24 Z'/%3E%3Ccircle cx='40' cy='40' r='7'/%3E%3C/g%3E%3C/svg%3E");
+            background-size: 80px 80px;
+        }
+
+        html.dark .cs-bg-pattern {
+            opacity: 0.06;
+            background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23F59E0B' stroke-width='1.2'%3E%3Cpath d='M40 8 L48 24 L64 16 L56 32 L72 40 L56 48 L64 64 L48 56 L40 72 L32 56 L16 64 L24 48 L8 40 L24 32 L16 16 L32 24 Z'/%3E%3Ccircle cx='40' cy='40' r='7'/%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .cs-bg-glow {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(90px);
+            opacity: 0.16;
+        }
+
+        .cs-glow-red {
+            width: 460px;
+            height: 460px;
+            background: var(--primary);
+            top: -140px;
+            left: -100px;
+        }
+
+        .cs-glow-gold {
+            width: 400px;
+            height: 400px;
+            background: var(--accent);
+            bottom: -140px;
+            right: -80px;
+        }
+
+        html.dark .cs-glow-red {
+            opacity: 0.14;
+        }
+
+        html.dark .cs-glow-gold {
+            opacity: 0.1;
+        }
+
+        /* Main container card */
+        .fullscreen-card {
+            position: relative;
+            z-index: 1;
+            max-width: 680px;
+            width: 100%;
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-xl);
+            padding: 44px 40px 38px;
+            box-shadow: var(--shadow-xl);
+            margin: 0 auto;
+        }
+
+        .fullscreen-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 32px;
+            right: 32px;
+            height: 3px;
+            border-radius: 0 0 var(--radius-full) var(--radius-full);
+            background: linear-gradient(90deg, var(--primary), var(--accent), var(--primary));
+        }
+
+        .fullscreen-card .auth-top-actions {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 50;
+            background: var(--bg-glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 6px;
+            border-radius: var(--radius-full);
+            border: 1px solid var(--border-card);
+            box-shadow: var(--shadow-sm);
+        }
+
+        [dir="rtl"] .fullscreen-card .auth-top-actions {
+            right: auto;
+            left: 20px;
+        }
+
+        .fullscreen-card .auth-logo {
+            margin-bottom: 22px;
+            transition: transform var(--transition-fast);
+        }
+
+        .fullscreen-card .auth-logo:hover {
+            transform: translateY(-2px);
+        }
+
+        .fullscreen-card .nav-logo-text {
+            text-align: left;
+        }
+
+        [dir="rtl"] .fullscreen-card .nav-logo-text {
+            text-align: right;
+        }
+
+        .cs-title {
+            font-family: var(--font-heading);
+            font-weight: 600;
+            font-size: clamp(1.85rem, 4.2vw, 2.75rem);
+            line-height: 1.18;
+            color: var(--text-primary);
+            margin-bottom: 14px;
+        }
+
+        .cs-desc {
+            font-weight: 400;
+            font-size: 1.02rem;
+            color: var(--text-secondary);
+            max-width: 520px;
+            margin: 0 auto 28px;
+            line-height: 1.7;
+        }
+
+        /* Countdown refinements */
+        .cs-countdown-wrap {
+            margin: 28px 0 32px;
+        }
+
+        .cs-countdown-wrap .countdown-grid {
+            margin: 0;
+        }
+
+        .cs-countdown-wrap .countdown-value {
+            background: var(--bg-section-alt);
+            border: 1px solid var(--border-card);
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        html.dark .cs-countdown-wrap .countdown-value {
+            color: var(--primary-light);
+        }
+
+        /* Culinary sneak-peek strip */
+        .cs-preview-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin: 0 0 32px;
+        }
+
+        .cs-preview-item {
+            background: var(--bg-section-alt);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            text-align: center;
+            transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+        }
+
+        .cs-preview-item:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--primary);
+        }
+
+        .cs-preview-thumb {
+            width: 100%;
+            height: 92px;
+            object-fit: cover;
+        }
+
+        .cs-preview-caption {
+            padding: 10px 10px 12px;
+        }
+
+        .cs-preview-title {
+            font-family: var(--font-heading);
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 2px;
+        }
+
+        .cs-preview-sub {
+            font-size: 0.76rem;
+            font-weight: 400;
+            color: var(--text-muted);
+            line-height: 1.35;
+        }
+
+        /* Newsletter box */
+        .cs-newsletter {
+            background: var(--bg-section-alt);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            margin-bottom: 28px;
+        }
+
+        .cs-newsletter-heading {
+            font-family: var(--font-heading);
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 6px;
+        }
+
+        .cs-newsletter-sub {
+            font-size: 0.88rem;
+            font-weight: 400;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+        }
+
+        .cs-newsletter-form {
+            display: flex;
+            align-items: stretch;
+            gap: 10px;
+            max-width: 480px;
+            margin: 0 auto;
+        }
+
+        .cs-newsletter-form .form-input {
+            flex: 1;
+            border-radius: var(--radius-full);
+            padding: 12px 20px;
+            min-width: 0;
+        }
+
+        .cs-newsletter-status {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 12px;
+            font-size: 0.86rem;
+            font-weight: 500;
+            color: var(--primary);
+        }
+
+        html.dark .cs-newsletter-status {
+            color: var(--accent-light);
+        }
+
+        .cs-newsletter-status.visible {
+            display: flex;
+        }
+
+        /* Socials & Footer Actions */
+        .cs-actions-footer {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .cs-social-group {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .cs-social-link {
+            width: 40px;
+            height: 40px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--radius-full);
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            color: var(--text-secondary);
+            font-size: 0.92rem;
+            transition: all var(--transition-fast);
+        }
+
+        .cs-social-link:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #FFFFFF;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .cs-divider-meta {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .cs-divider-meta span {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        [dir="rtl"] .rtl-flip {
+            transform: scaleX(-1);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            body.fullscreen-page {
+                padding: 76px 16px 36px;
+            }
+
+            .fullscreen-card {
+                padding: 36px 24px 32px;
+            }
+
+            .cs-preview-grid {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .cs-preview-item {
+                display: grid;
+                grid-template-columns: 96px 1fr;
+                align-items: center;
+                text-align: left;
+            }
+
+            [dir="rtl"] .cs-preview-item {
+                text-align: right;
+            }
+
+            .cs-preview-thumb {
+                height: 76px;
+            }
+
+            .cs-newsletter-form {
+                flex-direction: column;
+            }
+
+            .cs-newsletter-form .btn {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 360px) {
+            body.fullscreen-page {
+                padding: 72px 12px 28px;
+            }
+
+            .fullscreen-card {
+                padding: 28px 16px 24px;
+                border-radius: var(--radius-lg);
+            }
+
+            .fullscreen-card::before {
+                left: 20px;
+                right: 20px;
+            }
+
+            .fullscreen-card .auth-top-actions {
+                top: 12px;
+                right: 12px;
+            }
+
+            [dir="rtl"] .fullscreen-card .auth-top-actions {
+                right: auto;
+                left: 12px;
+            }
+
+            .cs-newsletter {
+                padding: 18px 14px;
+            }
+
+            .cs-preview-item {
+                grid-template-columns: 78px 1fr;
+            }
+        }
+    </style>
+</head>
+<body class="fullscreen-page">
+    <!-- Subtle Decorative Background Pattern & Ambient Glow -->
+    <div class="cs-bg-decor" aria-hidden="true">
+        <div class="cs-bg-pattern"></div>
+        <div class="cs-bg-glow cs-glow-red"></div>
+        <div class="cs-bg-glow cs-glow-gold"></div>
+    </div>
+
+    <main class="fullscreen-card fade-up">
+        <!-- Fixed Top-Right RTL & Dark Mode Toggles -->
+        <div class="auth-top-actions">
+            <button type="button" onclick="toggleDir(event)" class="nav-icon-btn" title="Switch to RTL" aria-label="Toggle text direction">
+                <span class="dir-icon-wrap"><i class="fa-solid fa-right-left"></i></span>
+            </button>
+            <button type="button" onclick="toggleTheme(event)" class="nav-icon-btn" title="Toggle Theme" aria-label="Toggle dark mode">
+                <span class="theme-icon-wrap"><i class="fa-solid fa-moon"></i></span>
+            </button>
+        </div>
+
+        <!-- Brand Logo (Redirects to index.html) -->
+        <a href="index.html" class="auth-logo" aria-label="Biryani House &amp; Takeaway Home">
+            <svg width="44" height="44" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <defs>
+                    <linearGradient id="bh-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#C2410C"/>
+                        <stop offset="50%" stop-color="#B91C1C"/>
+                        <stop offset="100%" stop-color="#7C2D12"/>
+                    </linearGradient>
+                    <linearGradient id="bh-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#FDE68A"/>
+                        <stop offset="50%" stop-color="#F59E0B"/>
+                        <stop offset="100%" stop-color="#D97706"/>
+                    </linearGradient>
+                    <filter id="bh-shadow" x="-10%" y="-10%" width="120%" height="120%">
+                        <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000" flood-opacity="0.3"/>
+                    </filter>
+                </defs>
+                <path d="M50 6 C72 6 88 18 90 36 C92 56 78 78 50 94 C22 78 8 56 10 36 C12 18 28 6 50 6Z" fill="url(#bh-bg)" filter="url(#bh-shadow)"/>
+                <path d="M50 12 C68 12 82 22 84 37 C86 54 74 72 50 86 C26 72 14 54 16 37 C18 22 32 12 50 12Z" stroke="url(#bh-gold)" stroke-width="1.5" fill="none" opacity="0.7"/>
+                <ellipse cx="50" cy="58" rx="22" ry="8" fill="url(#bh-gold)" opacity="0.9"/>
+                <path d="M28 55 Q28 38 50 34 Q72 38 72 55" fill="url(#bh-gold)" opacity="0.85"/>
+                <ellipse cx="50" cy="55" rx="22" ry="6" fill="#7C2D12" opacity="0.3"/>
+                <ellipse cx="50" cy="32" rx="6" ry="3" fill="url(#bh-gold)"/>
+                <path d="M38 28 Q36 20 40 14" stroke="#FFF" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.7"/>
+                <path d="M50 26 Q48 16 52 10" stroke="#FFF" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.8"/>
+                <path d="M62 28 Q64 20 60 14" stroke="#FFF" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.7"/>
+            </svg>
+            <div class="nav-logo-text">
+                <span class="brand-top">BIRYANI</span>
+                <span class="brand-bottom">House</span>
+            </div>
+        </a>
+
+        <!-- Section Label -->
+        <span class="section-label">
+            <i class="fa-solid fa-fire-flame-curved"></i> ROYAL DUM KITCHEN
+        </span>
+
+        <!-- Title & Description -->
+        <h1 class="cs-title">Something Delicious is Cooking</h1>
+        <p class="cs-desc">We're preparing something special. Stay tuned for our latest offerings.</p>
+
+        <!-- Countdown Timer -->
+        <div class="cs-countdown-wrap scale-in">
+            <div class="countdown-grid" role="timer" aria-label="Launch countdown timer">
+                <div class="countdown-item">
+                    <div class="countdown-value" id="cd-days">30</div>
+                    <span class="countdown-label">Days</span>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-value" id="cd-hours">00</div>
+                    <span class="countdown-label">Hours</span>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-value" id="cd-mins">00</div>
+                    <span class="countdown-label">Mins</span>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-value" id="cd-secs">00</div>
+                    <span class="countdown-label">Secs</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Culinary Sneak Peek -->
+        <section aria-label="Upcoming highlights">
+            <div class="cs-preview-grid stagger">
+                <div class="cs-preview-item fade-up">
+                    <img src="assets/images/placeholders/coming-soon-01-authentic-hyderabadi-dum-biryani-garnish.svg" alt="Authentic Hyderabadi Dum Biryani garnished with saffron and crispy onions" class="cs-preview-thumb" loading="lazy">
+                    <div class="cs-preview-caption">
+                        <div class="cs-preview-title">Dum-Sealed Handis</div>
+                        <div class="cs-preview-sub">Slow-cooked over charcoal</div>
+                    </div>
+                </div>
+                <div class="cs-preview-item fade-up">
+                    <img src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=400&h=260&fit=crop" alt="Whole aromatic Indian spices including cardamom, cloves, and star anise" class="cs-preview-thumb" loading="lazy">
+                    <div class="cs-preview-caption">
+                        <div class="cs-preview-title">24 Heritage Spices</div>
+                        <div class="cs-preview-sub">Freshly roasted in-house</div>
+                    </div>
+                </div>
+                <div class="cs-preview-item fade-up">
+                    <img src="assets/images/placeholders/coming-soon-02-royal-saffron-basmati-biryani-served-war.svg" alt="Royal saffron basmati biryani served warm for takeaway" class="cs-preview-thumb" loading="lazy">
+                    <div class="cs-preview-caption">
+                        <div class="cs-preview-title">New Seasonal Menu</div>
+                        <div class="cs-preview-sub">Crafted for dine-in &amp; takeaway</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter Signup -->
+        <section class="cs-newsletter fade-in" aria-label="Email notification signup">
+            <h2 class="cs-newsletter-heading">Get First Taste &amp; Launch Offers</h2>
+            <p class="cs-newsletter-sub">Join our table list for early access, secret menu drops, and opening-week treats.</p>
+            <form class="cs-newsletter-form" id="cs-newsletter-form">
+                <input type="email" id="cs-email" class="form-input" placeholder="Enter your email address" aria-label="Email address" required>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fa-solid fa-bell"></i>
+                    <span>Notify Me</span>
+                </button>
+            </form>
+            <div class="cs-newsletter-status" id="cs-newsletter-status" role="status" aria-live="polite">
+                <i class="fa-solid fa-circle-check"></i>
+                <span>You're on the list! We'll send you an invitation as soon as the handis unseal.</span>
+            </div>
+        </section>
+
+        <!-- Social Media Links & Return Home -->
+        <div class="cs-actions-footer">
+            <div class="cs-social-group" aria-label="Follow Biryani House &amp; Takeaway">
+                <a href="#" class="cs-social-link" aria-label="Facebook">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+                <a href="#" class="cs-social-link" aria-label="Instagram">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a href="#" class="cs-social-link" aria-label="YouTube">
+                    <i class="fa-brands fa-youtube"></i>
+                </a>
+                <a href="#" class="cs-social-link" aria-label="X Twitter">
+                    <i class="fa-brands fa-x-twitter"></i>
+                </a>
+            </div>
+
+            <div class="cs-divider-meta">
+                <span><i class="fa-solid fa-bowl-food"></i> Authentic Dum Tradition</span>
+                <span><i class="fa-regular fa-clock"></i> Launching Soon</span>
+            </div>
+
+            <a href="index.html" class="btn btn-secondary btn-sm">
+                <i class="fa-solid fa-arrow-left rtl-flip"></i>
+                <span>Back to Home</span>
+            </a>
+        </div>
+    </main>
+
+    <script src="components.js"></script>
+    <script>
+        initAuthPage();
+
+        (function () {
+            const form = document.getElementById('cs-newsletter-form');
+            const status = document.getElementById('cs-newsletter-status');
+            if (!form || !status) return;
+
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                status.classList.add('visible');
+                form.reset();
+            });
+        })();
+    </script>
+</body>
+</html>

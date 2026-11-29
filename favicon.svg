@@ -1,0 +1,27 @@
+<svg width="48" height="48" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#C2410C"/>
+            <stop offset="50%" stop-color="#B91C1C"/>
+            <stop offset="100%" stop-color="#7C2D12"/>
+        </linearGradient>
+        <linearGradient id="goldAccent" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FDE68A"/>
+            <stop offset="50%" stop-color="#F59E0B"/>
+            <stop offset="100%" stop-color="#D97706"/>
+        </linearGradient>
+    </defs>
+    <!-- Shield/Plate shape -->
+    <path d="M50 6 C72 6 88 18 90 36 C92 56 78 78 50 94 C22 78 8 56 10 36 C12 18 28 6 50 6Z" fill="url(#bgGrad)"/>
+    <path d="M50 12 C68 12 82 22 84 37 C86 54 74 72 50 86 C26 72 14 54 16 37 C18 22 32 12 50 12Z" stroke="url(#goldAccent)" stroke-width="1.5" fill="none" opacity="0.7"/>
+    <!-- Biryani pot/handi -->
+    <ellipse cx="50" cy="58" rx="22" ry="8" fill="url(#goldAccent)" opacity="0.9"/>
+    <path d="M28 55 Q28 38 50 34 Q72 38 72 55" fill="url(#goldAccent)" opacity="0.85"/>
+    <ellipse cx="50" cy="55" rx="22" ry="6" fill="#7C2D12" opacity="0.3"/>
+    <!-- Lid handle -->
+    <ellipse cx="50" cy="32" rx="6" ry="3" fill="url(#goldAccent)"/>
+    <!-- Steam wisps -->
+    <path d="M38 28 Q36 20 40 14" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.7"/>
+    <path d="M50 26 Q48 16 52 10" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.8"/>
+    <path d="M62 28 Q64 20 60 14" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.7"/>
+</svg>
