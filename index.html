@@ -23,78 +23,91 @@
             transform: scaleX(-1);
         }
 
-        /* ─── 1. HERO SECTION ───────────────────────────────── */
+        /* ─── 1. HERO SECTION (LEFT COPY + INTERACTIVE 3D PARTICLE STAGE) ─ */
         .hero-section {
             position: relative;
-            min-height: calc(100vh - var(--header-height));
-            min-height: 640px;
+            min-height: clamp(480px, calc(100vh - var(--header-height)), 640px);
             display: flex;
             align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 88px 0 72px;
+            text-align: left;
+            padding: 56px 0 52px;
             overflow: hidden;
-            background-color: var(--secondary-dark);
-            background-image:
-                linear-gradient(160deg, rgba(15, 11, 7, 0.84) 0%, rgba(28, 21, 14, 0.72) 55%, rgba(154, 91, 10, 0.44) 100%),
-                url('assets/images/hero-biryani.jpg');
-            background-size: cover;
-            background-position: center;
+            background: radial-gradient(circle at 72% 48%, #211307 0%, #130B05 52%, #0A0603 100%);
+            color: #FAFAF9;
+        }
+
+        .hero-section .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+            gap: clamp(24px, 3.5vw, 44px);
+            align-items: center;
         }
 
         .hero-content {
-            position: relative;
-            z-index: 2;
-            max-width: 820px;
-            margin: 0 auto;
+            max-width: 580px;
+            margin: 0;
         }
 
-        .hero-section .section-label { animation: heroFadeUp 0.55s var(--ease) both; }
-        .hero-title { animation: heroFadeUp 0.65s var(--ease) 0.08s both; }
-        .hero-subtitle { animation: heroFadeUp 0.65s var(--ease) 0.16s both; }
-        .hero-ctas { animation: heroFadeUp 0.65s var(--ease) 0.24s both; }
-        .hero-highlights { animation: heroFadeUp 0.65s var(--ease) 0.32s both; }
-
-        .hero-section .section-label {
-            background: rgba(217, 119, 6, 0.2);
-            border: 1px solid rgba(245, 158, 11, 0.42);
-            color: #FDE68A;
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
             padding: 8px 18px;
             border-radius: var(--radius-full);
-            margin-bottom: 22px;
+            background: rgba(154, 91, 10, 0.22);
+            border: 1px solid rgba(251, 191, 36, 0.35);
+            color: #FDE68A;
+            font-size: 0.76rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.6px;
+            margin-bottom: 18px;
+        }
+
+        .hero-eyebrow i {
+            color: #FBBF24;
         }
 
         .hero-title {
             color: #FAFAF9;
+            font-size: clamp(2.2rem, 4.1vw, 3.55rem);
             font-weight: 600;
-            margin-bottom: 20px;
-            letter-spacing: -0.01em;
-            text-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
+            line-height: 1.09;
+            letter-spacing: -0.02em;
+            margin-bottom: 16px;
+        }
+
+        .hero-title-accent {
+            color: #FBBF24;
         }
 
         .hero-subtitle {
             color: #E7E5E4;
-            font-size: clamp(1rem, 2vw, 1.18rem);
+            font-size: clamp(0.96rem, 1.5vw, 1.08rem);
             font-weight: 400;
-            max-width: 650px;
-            margin: 0 auto 34px;
-            line-height: 1.75;
+            max-width: 540px;
+            margin: 0 0 26px;
+            line-height: 1.68;
         }
 
         .hero-ctas {
             display: flex;
             align-items: center;
-            justify-content: center;
+            justify-content: flex-start;
             gap: 16px;
             flex-wrap: wrap;
-            margin-bottom: 48px;
+            margin-bottom: 28px;
         }
 
         .hero-btn-outline {
             color: #FAFAF9;
             border-color: rgba(250, 250, 249, 0.45);
-            background: rgba(28, 25, 23, 0.45);
-            backdrop-filter: blur(8px);
+            background: rgba(28, 25, 23, 0.52);
         }
 
         .hero-btn-outline:hover {
@@ -103,28 +116,124 @@
             border-color: #FAFAF9;
         }
 
-        .hero-highlights {
-            display: flex;
+        .hero-specs {
+            display: inline-flex;
             align-items: center;
-            justify-content: center;
-            gap: 28px;
+            justify-content: flex-start;
+            gap: 12px 22px;
             flex-wrap: wrap;
-            padding-top: 28px;
-            border-top: 1px solid rgba(255, 255, 255, 0.16);
+            padding-top: 20px;
+            border-top: 1px solid rgba(253, 230, 138, 0.16);
         }
 
         .hero-highlight-item {
             display: inline-flex;
             align-items: center;
-            gap: 10px;
-            color: #E7E5E4;
-            font-size: 0.9rem;
+            gap: 8px;
+            color: #F3EFEA;
+            font-size: 0.85rem;
             font-weight: 500;
         }
 
         .hero-highlight-item i {
-            color: var(--accent-light);
-            font-size: 0.95rem;
+            color: #FBBF24;
+            font-size: 0.9rem;
+        }
+
+        /* Right Stage: Interactive 3D Sculptural Particle Effect (No Images) */
+        .hero-art-stage {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            min-height: 410px;
+        }
+
+        .hero-art-halo {
+            position: absolute;
+            width: 72%;
+            height: 72%;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(217, 119, 6, 0.18) 0%, rgba(154, 91, 10, 0.06) 52%, transparent 74%);
+            filter: blur(28px);
+            pointer-events: none;
+        }
+
+        .hero-art-canvas {
+            position: relative;
+            z-index: 1;
+            display: block;
+            width: 100%;
+            height: 390px;
+            cursor: grab;
+            touch-action: pan-y;
+        }
+
+        .hero-art-canvas.is-dragging {
+            cursor: grabbing;
+        }
+
+        .hero-art-footer {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            margin-top: 4px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-art-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 16px;
+            border-radius: var(--radius-full);
+            background: rgba(245, 158, 11, 0.16);
+            border: 1px solid rgba(251, 191, 36, 0.34);
+            color: #FDE68A;
+            font-family: var(--font-body);
+            font-size: 0.74rem;
+            font-weight: 600;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            backdrop-filter: blur(8px);
+            cursor: pointer;
+            transition: transform var(--transition-fast), border-color var(--transition-fast), background var(--transition-fast);
+        }
+
+        .hero-art-badge:hover {
+            transform: translateY(-1px);
+            border-color: rgba(251, 191, 36, 0.65);
+            background: rgba(245, 158, 11, 0.24);
+        }
+
+        .hero-art-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #FBBF24;
+            box-shadow: 0 0 8px rgba(251, 191, 36, 0.85);
+            animation: copperDotGlow 2.4s ease-in-out infinite;
+        }
+
+        @keyframes copperDotGlow {
+            0%, 100% { transform: scale(1); opacity: 0.85; }
+            50% { transform: scale(1.35); opacity: 1; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .hero-art-dot {
+                animation: none !important;
+            }
+        }
+
+        .hero-art-hint {
+            font-size: 0.72rem;
+            color: rgba(253, 230, 138, 0.56);
+            letter-spacing: 0.5px;
         }
 
         /* ─── 2. SIGNATURE DISHES (ASYMMETRIC BENTO GRID) ───── */
@@ -948,6 +1057,23 @@
 
         /* ─── RESPONSIVE BREAKPOINTS (1024px, 768px, 360px) ─── */
         @media (max-width: 1024px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .hero-content {
+                max-width: 680px;
+            }
+
+            .hero-art-stage {
+                min-height: 340px;
+            }
+
+            .hero-art-canvas {
+                height: 320px;
+            }
+
             .bento-card-featured,
             .bento-card-wide,
             .bento-card-compact {
@@ -993,8 +1119,16 @@
 
         @media (max-width: 768px) {
             .hero-section {
-                min-height: 540px;
-                padding: 64px 0 56px;
+                min-height: auto;
+                padding: 40px 0 36px;
+            }
+
+            .hero-art-stage {
+                min-height: 300px;
+            }
+
+            .hero-art-canvas {
+                height: 280px;
             }
 
             .bento-card-featured,
@@ -1063,6 +1197,20 @@
         }
 
         @media (max-width: 360px) {
+            .hero-specs {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+
+            .hero-art-stage {
+                min-height: 250px;
+            }
+
+            .hero-art-canvas {
+                height: 240px;
+            }
+
             .about-media .img-overlay-wrap {
                 height: 280px;
             }
@@ -1086,33 +1234,58 @@
 
     <main>
         <!-- 1. HERO SECTION -->
-        <section class="hero-section">
-            <div class="container hero-content">
-                <span class="section-label"><i class="fa-solid fa-fire"></i> Handcrafted Dum Tradition</span>
-                <h1 class="hero-title">Authentic Dum-Cooked Biryanis</h1>
-                <p class="hero-subtitle">
-                    Slow-sealed in traditional clay and copper handis with aged Himalayan basmati, hand-roasted whole spices, and saffron threads steeped in warm milk — honouring centuries of royal Indian culinary craft.
-                </p>
-                <div class="hero-ctas">
-                    <a href="party-orders.html" class="btn btn-primary btn-lg">
-                        <i class="fa-solid fa-bag-shopping"></i>
-                        <span>Order Now</span>
-                    </a>
-                    <a href="menu.html" class="btn btn-secondary btn-lg hero-btn-outline">
-                        <i class="fa-solid fa-book-open"></i>
-                        <span>View Menu</span>
-                    </a>
-                </div>
-                <div class="hero-highlights">
-                    <span class="hero-highlight-item"><i class="fa-solid fa-circle-check"></i> 100% Freshly Sealed Dum</span>
-                    <span class="hero-highlight-item"><i class="fa-solid fa-wheat-awn"></i> 2-Year Aged Basmati</span>
-                    <span class="hero-highlight-item"><i class="fa-solid fa-truck"></i> Hot Takeaway &amp; Delivery</span>
+        <section class="hero-section" id="hero1">
+            <div class="hero-theme-bg" aria-hidden="true"></div>
+            <div class="container">
+                <div class="hero-grid">
+                    <div class="hero-content">
+                        <span class="hero-eyebrow">
+                            <i class="fa-solid fa-fire-flame-curved"></i>
+                            Handcrafted Dum Tradition &bull; Est. 2015
+                        </span>
+
+                        <h1 class="hero-title">
+                            Authentic <br><span class="hero-title-accent">Dum-Cooked</span> Biryanis
+                        </h1>
+
+                        <p class="hero-subtitle">
+                            Slow-sealed in traditional clay and copper handis with aged Himalayan basmati, hand-roasted whole spices, and saffron steeped in warm milk &mdash; cooked fresh to order.
+                        </p>
+
+                        <div class="hero-ctas">
+                            <a href="party-orders.html" class="btn btn-primary btn-lg">
+                                <i class="fa-solid fa-bag-shopping"></i>
+                                <span>Order Now</span>
+                            </a>
+                            <a href="menu.html" class="btn btn-secondary btn-lg hero-btn-outline">
+                                <i class="fa-solid fa-book-open"></i>
+                                <span>View Menu</span>
+                            </a>
+                        </div>
+
+                        <div class="hero-specs">
+                            <span class="hero-highlight-item"><i class="fa-solid fa-fire-flame-curved"></i> 4-Hr Coal Dum</span>
+                            <span class="hero-highlight-item"><i class="fa-solid fa-wheat-awn"></i> 2-Yr Aged Basmati</span>
+                            <span class="hero-highlight-item"><i class="fa-solid fa-truck-fast"></i> Hot Sealed Delivery</span>
+                        </div>
+                    </div>
+
+                    <div class="hero-art-stage" id="hero-art-stage">
+                        <div class="hero-art-halo" aria-hidden="true"></div>
+                        <canvas class="hero-art-canvas" id="hero1-art-canvas" aria-label="Interactive 3D Spice and Copper Handi Particle Sculpture"></canvas>
+                        <div class="hero-art-footer">
+                            <button type="button" class="hero-art-badge" id="hero-handi-unseal" title="Click to unseal aromatic dum steam">
+                                <span class="hero-art-dot" aria-hidden="true"></span> Copper Handi
+                            </button>
+                            <span class="hero-art-hint">Drag to spin &bull; Hover to stir spices &bull; Click to unseal steam</span>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
 
         <!-- 2. SIGNATURE DISHES (ASYMMETRIC BENTO GRID) -->
-        <section class="section">
+        <section class="section" id="signatures">
             <div class="container">
                 <div class="section-header fade-up">
                     <span class="section-label"><i class="fa-solid fa-crown"></i> Chef's Signatures</span>
@@ -1958,5 +2131,670 @@
 
     <div id="footer-placeholder"></div>
     <script src="components.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const hero = document.getElementById('hero1');
+            const canvas = document.getElementById('hero1-art-canvas');
+            const unsealBtn = document.getElementById('hero-handi-unseal');
+            if (!hero || !canvas) return;
+
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return;
+
+            const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const COUNT = 1360;
+
+            function makeGlowSprite(coreHex, midRgba, outerRgba, softMist = false) {
+                const c = document.createElement('canvas');
+                c.width = 64;
+                c.height = 64;
+                const g = c.getContext('2d');
+                const grad = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+                if (softMist) {
+                    grad.addColorStop(0, coreHex);
+                    grad.addColorStop(0.32, midRgba);
+                    grad.addColorStop(0.75, outerRgba);
+                    grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+                } else {
+                    grad.addColorStop(0, coreHex);
+                    grad.addColorStop(0.14, midRgba);
+                    grad.addColorStop(0.42, outerRgba);
+                    grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+                }
+                g.fillStyle = grad;
+                g.fillRect(0, 0, 64, 64);
+                return c;
+            }
+
+            const sprites = [
+                makeGlowSprite('#FFFFFF', 'rgba(253, 230, 138, 0.94)', 'rgba(245, 158, 11, 0.25)'),        // 0: Saffron Crown
+                makeGlowSprite('#FEF3C7', 'rgba(251, 191, 36, 0.86)', 'rgba(217, 119, 6, 0.22)'),         // 1: Burnished Brass
+                makeGlowSprite('#FDBA74', 'rgba(234, 88, 12, 0.78)', 'rgba(154, 91, 10, 0.18)'),          // 2: Molten Copper
+                makeGlowSprite('rgba(255, 251, 235, 0.48)', 'rgba(253, 230, 138, 0.22)', 'rgba(251, 191, 36, 0.03)', true), // 3: Silky Mist
+                makeGlowSprite('#FEF08A', 'rgba(249, 115, 22, 0.88)', 'rgba(194, 65, 12, 0.24)')          // 4: Charcoal Hearth Ember
+            ];
+
+            const profile = [
+                [0.26, 0.55], [0.48, 0.51], [0.64, 0.36], [0.69, 0.16],
+                [0.63, -0.02], [0.43, -0.14], [0.38, -0.22], [0.49, -0.27]
+            ];
+
+            function lerpRadius(y) {
+                if (y >= profile[0][1]) return profile[0][0];
+                for (let i = 0; i < profile.length - 1; i++) {
+                    const [r0, y0] = profile[i];
+                    const [r1, y1] = profile[i + 1];
+                    if (y <= y0 && y >= y1) {
+                        const f = (y0 - y) / (y0 - y1);
+                        return r0 + (r1 - r0) * f;
+                    }
+                }
+                return profile[profile.length - 1][0];
+            }
+
+            function sampleHandlePoint(side, s) {
+                const yTop = -0.02;
+                const yBot = 0.25;
+                const rTop = lerpRadius(yTop);
+                const rBot = lerpRadius(yBot);
+
+                const p0x = side * rTop, p0y = yTop;
+                const p1x = side * (rTop + 0.21), p1y = yTop - 0.015;
+                const p2x = side * (rBot + 0.21), p2y = yBot + 0.015;
+                const p3x = side * rBot, p3y = yBot;
+
+                const u = 1 - s;
+                const b0 = u * u * u;
+                const b1 = 3 * u * u * s;
+                const b2 = 3 * u * s * s;
+                const b3 = s * s * s;
+
+                return {
+                    x: b0 * p0x + b1 * p1x + b2 * p2x + b3 * p3x,
+                    y: b0 * p0y + b1 * p1y + b2 * p2y + b3 * p3y
+                };
+            }
+
+            // Deterministic Golden-Angle Fibonacci Lathe Handi Geometry (Zero random clumps)
+            function buildHandiPoints() {
+                const pts = [];
+                const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+
+                // 1. Equidistant contour rings (256 pts)
+                const ringDefs = [
+                    { y: -0.27, n: 64, sp: 0, sz: 1.85, part: 'body' },
+                    { y: -0.22, n: 36, sp: 1, sz: 1.42, part: 'body' },
+                    { y: -0.08, n: 38, sp: 1, sz: 1.32, part: 'body' },
+                    { y: 0.16,  n: 52, sp: 0, sz: 1.52, part: 'body' },
+                    { y: 0.38,  n: 36, sp: 2, sz: 1.30, part: 'body' },
+                    { y: 0.54,  n: 30, sp: 1, sz: 1.38, part: 'body' }
+                ];
+                for (const ring of ringDefs) {
+                    const rBase = lerpRadius(ring.y);
+                    for (let i = 0; i < ring.n; i++) {
+                        const ang = (i / ring.n) * Math.PI * 2;
+                        pts.push({
+                            x: Math.cos(ang) * rBase,
+                            y: ring.y,
+                            z: Math.sin(ang) * rBase,
+                            sprite: ring.sp,
+                            size: ring.sz,
+                            kind: ring.part
+                        });
+                    }
+                }
+
+                // 2. Fibonacci spiral body lattice & meridian ribs (384 pts)
+                for (let i = 0; i < 384; i++) {
+                    const v = i / 383;
+                    const y = -0.25 + v * 0.78;
+                    const r = lerpRadius(y);
+                    const ang = i * goldenAngle;
+                    pts.push({
+                        x: Math.cos(ang) * r,
+                        y,
+                        z: Math.sin(ang) * r,
+                        sprite: (y > 0.04 && y < 0.24 && i % 2 === 0) ? 1 : 2,
+                        size: i % 3 === 0 ? 1.32 : 1.15,
+                        kind: 'body'
+                    });
+                }
+
+                // 3. Fluted domed lid & turned brass finial knob (part: 'lid', lifts during unseal!) (200 pts)
+                for (let i = 0; i < 200; i++) {
+                    if (i < 136) {
+                        const frac = (i + 0.5) / 136;
+                        const ang = i * goldenAngle;
+                        const y = -0.28 - (1 - frac) * 0.19;
+                        const r = 0.46 * Math.sqrt(frac);
+                        pts.push({
+                            x: Math.cos(ang) * r,
+                            y,
+                            z: Math.sin(ang) * r,
+                            sprite: frac > 0.88 ? 0 : 1,
+                            size: frac > 0.88 ? 1.52 : 1.34,
+                            kind: 'lid'
+                        });
+                    } else if (i < 174) {
+                        const ang = ((i - 136) / 38) * Math.PI * 2;
+                        pts.push({
+                            x: Math.cos(ang) * 0.088,
+                            y: -0.49,
+                            z: Math.sin(ang) * 0.088,
+                            sprite: 0,
+                            size: 1.55,
+                            kind: 'lid'
+                        });
+                    } else {
+                        const ang = ((i - 174) / 26) * Math.PI * 2;
+                        pts.push({
+                            x: Math.cos(ang) * 0.046,
+                            y: -0.535,
+                            z: Math.sin(ang) * 0.046,
+                            sprite: 0,
+                            size: 1.72,
+                            kind: 'lid'
+                        });
+                    }
+                }
+
+                // 4. Welded dual side D-handles & flush circular rivet lugs (110 pts)
+                for (let i = 0; i < 110; i++) {
+                    const side = i < 55 ? 1 : -1;
+                    const idxSide = i % 55;
+                    if (idxSide < 41) {
+                        const s = idxSide / 40;
+                        const pt = sampleHandlePoint(side, s);
+                        pts.push({
+                            x: pt.x,
+                            y: pt.y,
+                            z: 0,
+                            sprite: 0,
+                            size: 1.55,
+                            kind: 'body'
+                        });
+                    } else {
+                        // Rivet lug clusters flush at upper shoulder & lower belly anchors
+                        const isTopLug = idxSide < 48;
+                        const lugAng = ((idxSide - (isTopLug ? 41 : 48)) / 7) * Math.PI * 2;
+                        const anchorY = isTopLug ? -0.02 : 0.25;
+                        const anchorR = lerpRadius(anchorY);
+                        pts.push({
+                            x: side * anchorR,
+                            y: anchorY + Math.sin(lugAng) * 0.018,
+                            z: Math.cos(lugAng) * 0.018,
+                            sprite: 0,
+                            size: 1.65,
+                            kind: 'body'
+                        });
+                    }
+                }
+
+                // 5. Hearth ember bed + engraved astrolabe perimeter dust (140 pts)
+                for (let i = 0; i < 140; i++) {
+                    if (i < 76) {
+                        const ang = i * goldenAngle;
+                        const r = 0.10 + Math.sqrt((i + 1) / 76) * 0.36;
+                        pts.push({
+                            x: Math.cos(ang) * r,
+                            y: 0.60,
+                            z: Math.sin(ang) * r,
+                            sprite: 4,
+                            size: 1.35 + (i % 3) * 0.25,
+                            kind: 'ember'
+                        });
+                    } else {
+                        const ang = ((i - 76) / 64) * Math.PI * 2;
+                        const r = 0.78;
+                        pts.push({
+                            x: Math.cos(ang) * r,
+                            y: 0.55,
+                            z: Math.sin(ang) * r,
+                            sprite: 1,
+                            size: 1.05,
+                            kind: 'orbit'
+                        });
+                    }
+                }
+
+                // 6. Rising silky mist specs & collar saffron sparkles (remaining to COUNT)
+                let idx = 0;
+                while (pts.length < COUNT) {
+                    const isSpark = idx % 4 === 0;
+                    const strand = idx++ % 3;
+                    if (isSpark) {
+                        const ang = idx * goldenAngle;
+                        const r = 0.42 + (idx % 12) * 0.042;
+                        const y = -0.68 + ((idx * 17) % 100) * 0.0115;
+                        pts.push({
+                            x: Math.cos(ang) * r,
+                            y,
+                            z: Math.sin(ang) * r,
+                            sprite: 0,
+                            size: 0.95 + (idx % 3) * 0.2,
+                            kind: 'spark',
+                            alt: 0.2
+                        });
+                    } else {
+                        const s = (idx % 45) / 45;
+                        const y = -0.56 - s * 0.46;
+                        const spiral = s * Math.PI * 2.6 + (strand * Math.PI * 2) / 3;
+                        const radius = 0.03 + Math.pow(s, 0.85) * 0.21;
+                        pts.push({
+                            x: Math.cos(spiral) * radius,
+                            y,
+                            z: Math.sin(spiral) * radius,
+                            sprite: 3,
+                            size: 1.7 + s * 1.35,
+                            kind: 'steam',
+                            alt: s
+                        });
+                    }
+                }
+
+                return pts;
+            }
+
+            const handiPoints = buildHandiPoints();
+
+            const particles = [];
+            for (let i = 0; i < COUNT; i++) {
+                const target = handiPoints[i];
+                particles.push({
+                    x: target.x + (Math.random() - 0.5) * 0.2,
+                    y: target.y + (Math.random() - 0.5) * 0.2,
+                    z: target.z + (Math.random() - 0.5) * 0.2,
+                    vx: 0,
+                    vy: 0,
+                    vz: 0,
+                    flare: 0,
+                    sprite: target.sprite,
+                    size: target.size,
+                    seed: (i * 1.618) % (Math.PI * 2)
+                });
+            }
+
+            let w = 0, h = 0, dpr = 1, scaleUnit = 210;
+            let animId = null, isVisible = true, t = 0;
+            let camRotY = 0.08, camRotX = 0.22, targetRotY = 0.08, targetRotX = 0.22;
+            let spinOffset = 0, spinVel = 0, lidLift = 0;
+            let isDragging = false, dragMoved = 0, lastDragX = 0, lastDragY = 0;
+            const ripples = [];
+            const pointer = { x: -9999, y: -9999, vx: 0, vy: 0, inside: false };
+
+            function unsealDumBurst(cx, cy) {
+                lidLift = 1.0;
+                spinVel += 0.035;
+                ripples.push({ x: cx, y: cy, r: 8, maxR: Math.max(w, h) * 0.54, alpha: 0.9, lw: 2.1 });
+                ripples.push({ x: cx, y: cy, r: 2, maxR: Math.max(w, h) * 0.40, alpha: 0.65, lw: 1.2 });
+                for (let i = 0; i < COUNT; i++) {
+                    const p = particles[i];
+                    const kind = handiPoints[i].kind;
+                    const ang = Math.atan2(p.z, p.x) + Math.PI * 0.45;
+                    const radial = kind === 'steam' || kind === 'spark' ? 0.065 : (kind === 'lid' ? 0.045 : 0.035);
+                    p.vx += Math.cos(ang) * radial;
+                    p.vz += Math.sin(ang) * radial;
+                    p.vy += kind === 'steam' || kind === 'spark' ? -(0.04 + Math.random() * 0.04) : (Math.random() - 0.5) * 0.04;
+                    p.flare = 1;
+                }
+            }
+
+            if (unsealBtn) {
+                unsealBtn.addEventListener('click', () => {
+                    unsealDumBurst(w * 0.5, h * 0.46);
+                });
+            }
+
+            canvas.addEventListener('pointerdown', (e) => {
+                if (e.pointerType && e.pointerType !== 'mouse') return;
+                isDragging = true;
+                dragMoved = 0;
+                lastDragX = e.clientX;
+                lastDragY = e.clientY;
+                canvas.classList.add('is-dragging');
+            });
+
+            window.addEventListener('pointerup', () => {
+                if (!isDragging) return;
+                isDragging = false;
+                canvas.classList.remove('is-dragging');
+            });
+
+            canvas.addEventListener('pointermove', (e) => {
+                const r = canvas.getBoundingClientRect();
+                const nx = e.clientX - r.left;
+                const ny = e.clientY - r.top;
+
+                if (isDragging) {
+                    const dx = e.clientX - lastDragX;
+                    const dy = e.clientY - lastDragY;
+                    dragMoved += Math.hypot(dx, dy);
+                    spinVel = dx * 0.0085;
+                    spinOffset += spinVel;
+                    targetRotX = Math.max(-0.22, Math.min(0.55, targetRotX - dy * 0.004));
+                    lastDragX = e.clientX;
+                    lastDragY = e.clientY;
+                } else {
+                    targetRotY = ((nx / r.width) - 0.5) * 0.58;
+                    targetRotX = ((ny / r.height) - 0.5) * -0.45 + 0.22;
+                }
+
+                if (pointer.inside) {
+                    pointer.vx = Math.max(-30, Math.min(30, nx - pointer.x));
+                    pointer.vy = Math.max(-30, Math.min(30, ny - pointer.y));
+                }
+                pointer.x = nx;
+                pointer.y = ny;
+                pointer.inside = true;
+            });
+
+            canvas.addEventListener('pointerleave', () => {
+                pointer.inside = false;
+                pointer.x = -9999;
+                pointer.y = -9999;
+                if (!isDragging) {
+                    targetRotY = 0.08;
+                    targetRotX = 0.22;
+                }
+            });
+
+            canvas.addEventListener('click', (e) => {
+                if (dragMoved > 6) return;
+                const r = canvas.getBoundingClientRect();
+                unsealDumBurst(e.clientX - r.left, e.clientY - r.top);
+            });
+
+            function resize() {
+                const r = canvas.getBoundingClientRect();
+                w = Math.max(r.width, 260);
+                h = Math.max(r.height, 240);
+                dpr = Math.min(window.devicePixelRatio || 1, 2);
+                canvas.width = Math.floor(w * dpr);
+                canvas.height = Math.floor(h * dpr);
+                scaleUnit = Math.min(w, h) * 0.62;
+            }
+
+            function renderFrame() {
+                t += 0.016;
+                if (!isDragging) {
+                    spinOffset += spinVel;
+                    spinVel *= 0.94;
+                }
+                lidLift *= 0.945;
+
+                const autoSpin = pointer.inside || isDragging ? 0 : Math.sin(t * 0.55) * 0.14;
+                camRotY += (targetRotY + autoSpin + spinOffset - camRotY) * 0.085;
+                camRotX += (targetRotX - camRotX) * 0.085;
+
+                const cosY = Math.cos(camRotY);
+                const sinY = Math.sin(camRotY);
+                const cosX = Math.cos(camRotX);
+                const sinX = Math.sin(camRotX);
+                const centerX = w * 0.5;
+                const centerY = h * 0.55;
+                const fov = 3.2;
+
+                function project(px, py, pz) {
+                    const x1 = px * cosY - pz * sinY;
+                    const z1 = px * sinY + pz * cosY;
+                    const y2 = py * cosX - z1 * sinX;
+                    const z2 = py * sinX + z1 * cosX;
+                    const persp = fov / (fov + z2 + 1.2);
+                    return {
+                        sx: centerX + x1 * scaleUnit * persp,
+                        sy: centerY + y2 * scaleUnit * persp,
+                        z2,
+                        persp
+                    };
+                }
+
+                ctx.save();
+                ctx.scale(dpr, dpr);
+                ctx.clearRect(0, 0, w, h);
+
+                // 1. Radiant Hearth Pedestal + Engraved 3D Astrolabe Compass Ring
+                const baseProj = project(0, 0.56, 0);
+                ctx.save();
+                const hearthGrad = ctx.createRadialGradient(baseProj.sx, baseProj.sy, 4, baseProj.sx, baseProj.sy, scaleUnit * 0.72);
+                hearthGrad.addColorStop(0, 'rgba(245, 158, 11, 0.26)');
+                hearthGrad.addColorStop(0.55, 'rgba(180, 83, 9, 0.08)');
+                hearthGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+                ctx.fillStyle = hearthGrad;
+                ctx.beginPath();
+                ctx.ellipse(baseProj.sx, baseProj.sy, scaleUnit * 0.72, scaleUnit * 0.17, 0, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.strokeStyle = 'rgba(253, 230, 138, 0.16)';
+                ctx.lineWidth = 0.9;
+                ctx.beginPath();
+                for (let s = 0; s <= 48; s++) {
+                    const a = (s / 48) * Math.PI * 2 + t * 0.18;
+                    const pt = project(Math.cos(a) * 0.80, 0.56, Math.sin(a) * 0.80);
+                    if (s === 0) ctx.moveTo(pt.sx, pt.sy);
+                    else ctx.lineTo(pt.sx, pt.sy);
+                }
+                ctx.stroke();
+
+                // 24 Delicate Brass Calibration Ticks on Astrolabe Halo
+                ctx.strokeStyle = 'rgba(251, 191, 36, 0.28)';
+                ctx.beginPath();
+                for (let k = 0; k < 24; k++) {
+                    const a = (k / 24) * Math.PI * 2 + t * 0.18;
+                    const p1 = project(Math.cos(a) * 0.75, 0.56, Math.sin(a) * 0.75);
+                    const p2 = project(Math.cos(a) * 0.81, 0.56, Math.sin(a) * 0.81);
+                    ctx.moveTo(p1.sx, p1.sy);
+                    ctx.lineTo(p2.sx, p2.sy);
+                }
+                ctx.stroke();
+
+                // Breathing Molten Core Radiance inside the Handi
+                const coreProj = project(0, 0.12, 0);
+                const pulse = 0.20 + lidLift * 0.22 + Math.sin(t * 2.6) * 0.05;
+                const coreGrad = ctx.createRadialGradient(coreProj.sx, coreProj.sy, 2, coreProj.sx, coreProj.sy, scaleUnit * 0.44);
+                coreGrad.addColorStop(0, `rgba(253, 230, 138, ${(pulse * 0.75).toFixed(2)})`);
+                coreGrad.addColorStop(0.45, `rgba(245, 158, 11, ${(pulse * 0.45).toFixed(2)})`);
+                coreGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+                ctx.fillStyle = coreGrad;
+                ctx.beginPath();
+                ctx.arc(coreProj.sx, coreProj.sy, scaleUnit * 0.44, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Delicate Wireframe Brass Contours (Collar, Equator, Outer Silhouette & Side Handles)
+                [
+                    { y: -0.27, r: 0.49, alpha: 0.28 },
+                    { y: -0.22, r: 0.38, alpha: 0.15 },
+                    { y: -0.02, r: lerpRadius(-0.02), alpha: 0.16 },
+                    { y: 0.16,  r: 0.69, alpha: 0.16 },
+                    { y: 0.25,  r: lerpRadius(0.25), alpha: 0.14 }
+                ].forEach((ring) => {
+                    ctx.strokeStyle = `rgba(253, 230, 138, ${ring.alpha})`;
+                    ctx.lineWidth = 0.85;
+                    ctx.beginPath();
+                    for (let s = 0; s <= 40; s++) {
+                        const a = (s / 40) * Math.PI * 2;
+                        const pt = project(Math.cos(a) * ring.r, ring.y, Math.sin(a) * ring.r);
+                        if (s === 0) ctx.moveTo(pt.sx, pt.sy);
+                        else ctx.lineTo(pt.sx, pt.sy);
+                    }
+                    ctx.stroke();
+                });
+
+                // Left & Right View-Space Silhouette Edge Curves of the Copper Vessel
+                [-camRotY, Math.PI - camRotY].forEach((rimAng) => {
+                    ctx.strokeStyle = 'rgba(253, 230, 138, 0.22)';
+                    ctx.lineWidth = 1.05;
+                    ctx.beginPath();
+                    for (let i = 0; i < profile.length; i++) {
+                        const [r, y] = profile[i];
+                        const pt = project(Math.cos(rimAng) * r, y, Math.sin(rimAng) * r);
+                        if (i === 0) ctx.moveTo(pt.sx, pt.sy);
+                        else ctx.lineTo(pt.sx, pt.sy);
+                    }
+                    ctx.stroke();
+                });
+
+                // Welded Brass Side Handles Vector Contour (Continuous with Flush Anchors)
+                [-1, 1].forEach((side) => {
+                    ctx.strokeStyle = 'rgba(253, 230, 138, 0.32)';
+                    ctx.lineWidth = 1.15;
+                    ctx.beginPath();
+                    for (let s = 0; s <= 24; s++) {
+                        const hPt = sampleHandlePoint(side, s / 24);
+                        const pt = project(hPt.x, hPt.y, 0);
+                        if (s === 0) ctx.moveTo(pt.sx, pt.sy);
+                        else ctx.lineTo(pt.sx, pt.sy);
+                    }
+                    ctx.stroke();
+                });
+
+                // 2. Continuous Flowing Silky Dum Steam Ribbons above the lid
+                const topCenter = project(0, -0.54 - lidLift * 0.18, 0);
+                for (let rib = 0; rib < 3; rib++) {
+                    const ribGrad = ctx.createLinearGradient(0, topCenter.sy, 0, topCenter.sy - scaleUnit * 0.56);
+                    ribGrad.addColorStop(0, `rgba(253, 230, 138, ${(0.18 + lidLift * 0.14).toFixed(2)})`);
+                    ribGrad.addColorStop(0.55, `rgba(255, 251, 235, ${(0.10 + lidLift * 0.08).toFixed(2)})`);
+                    ribGrad.addColorStop(1, 'rgba(255, 251, 235, 0)');
+                    ctx.strokeStyle = ribGrad;
+                    ctx.lineWidth = (10 + rib * 4) * topCenter.persp;
+                    ctx.lineCap = 'round';
+                    ctx.beginPath();
+                    for (let seg = 0; seg <= 14; seg++) {
+                        const s = seg / 14;
+                        let syPos = topCenter.sy - s * scaleUnit * 0.54;
+                        let sxPos = topCenter.sx + Math.sin(s * 4.5 - t * 2.1 + rib * 2.1) * (14 + s * 14);
+                        if (pointer.inside) {
+                            const d = Math.hypot(sxPos - pointer.x, syPos - pointer.y);
+                            if (d < 85 && d > 1) {
+                                sxPos += ((sxPos - pointer.x) / d) * (1 - d / 85) * 26;
+                            }
+                        }
+                        if (seg === 0) ctx.moveTo(sxPos, syPos);
+                        else ctx.lineTo(sxPos, syPos);
+                    }
+                    ctx.stroke();
+                }
+                ctx.restore();
+
+                // 3. Expanding click shockwave ripples
+                for (let i = ripples.length - 1; i >= 0; i--) {
+                    const rp = ripples[i];
+                    rp.r += 5.8;
+                    rp.alpha *= 0.93;
+                    if (rp.alpha < 0.02 || rp.r > rp.maxR) {
+                        ripples.splice(i, 1);
+                        continue;
+                    }
+                    ctx.save();
+                    ctx.strokeStyle = '#FBBF24';
+                    ctx.globalAlpha = rp.alpha;
+                    ctx.lineWidth = rp.lw || 1.6;
+                    ctx.beginPath();
+                    ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+                    ctx.stroke();
+                    ctx.restore();
+                }
+
+                // 4. 1,360 Additive Holographic Particles
+                ctx.globalCompositeOperation = 'lighter';
+
+                for (let i = 0; i < COUNT; i++) {
+                    const p = particles[i];
+                    const dst = handiPoints[i];
+
+                    let tx = dst.x;
+                    let ty = dst.y;
+                    let tz = dst.z;
+
+                    if (dst.kind === 'lid') {
+                        ty -= lidLift * 0.18;
+                    } else if (dst.kind === 'steam') {
+                        const drift = (t * 0.72 + p.seed) % 1;
+                        ty -= Math.sin(drift * Math.PI) * 0.09 + lidLift * 0.16;
+                        tx += Math.sin(t * 2.2 + p.seed) * 0.04;
+                    } else if (dst.kind === 'orbit' || dst.kind === 'spark') {
+                        const ang = t * (dst.kind === 'orbit' ? 0.35 : -0.18);
+                        const rx = tx * Math.cos(ang) - tz * Math.sin(ang);
+                        const rz = tx * Math.sin(ang) + tz * Math.cos(ang);
+                        tx = rx;
+                        tz = rz;
+                        if (dst.kind === 'spark') ty += Math.sin(t * 1.4 + p.seed) * 0.04;
+                    }
+
+                    p.vx += (tx - p.x) * 0.085;
+                    p.vy += (ty - p.y) * 0.085;
+                    p.vz += (tz - p.z) * 0.085;
+                    p.vx *= 0.81;
+                    p.vy *= 0.81;
+                    p.vz *= 0.81;
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.z += p.vz;
+                    p.flare *= 0.92;
+
+                    const proj = project(p.x, p.y, p.z);
+
+                    if (pointer.inside && !isDragging) {
+                        const dx = proj.sx - pointer.x;
+                        const dy = proj.sy - pointer.y;
+                        const dist = Math.hypot(dx, dy);
+                        if (dist < 100 && dist > 1) {
+                            const force = (1 - dist / 100) * 0.05;
+                            const tangX = -dy / dist;
+                            const tangY = dx / dist;
+                            p.vx += ((dx / dist) * 0.78 + tangX * 0.68) * force + pointer.vx * 0.0012;
+                            p.vy += ((dy / dist) * 0.78 + tangY * 0.68) * force + pointer.vy * 0.0012;
+                            p.vz += (Math.random() - 0.5) * force * 0.85;
+                            p.flare = Math.max(p.flare, 1 - dist / 100);
+                        }
+                    }
+
+                    const frontShade = Math.max(0.24, Math.min(1, 0.65 - proj.z2 * 0.58));
+                    let alpha = frontShade * (0.86 + Math.sin(t * 3.2 + p.seed) * 0.14);
+                    if (dst.kind === 'steam') {
+                        alpha = (1 - dst.alt * 0.8) * (0.52 + lidLift * 0.35) * frontShade;
+                    } else if (dst.kind === 'ember') {
+                        alpha = 0.65 + Math.sin(t * 5.2 + p.seed) * 0.32;
+                    }
+                    alpha = Math.min(1, alpha + p.flare * 0.45);
+
+                    const drawSize = p.size * proj.persp * (1 + p.flare * 0.35) * 6.2;
+                    ctx.globalAlpha = alpha;
+                    ctx.drawImage(sprites[p.sprite], proj.sx - drawSize * 0.5, proj.sy - drawSize * 0.5, drawSize, drawSize);
+                }
+
+                pointer.vx *= 0.85;
+                pointer.vy *= 0.85;
+                ctx.restore();
+
+                if (!reducedMotion && isVisible) {
+                    animId = requestAnimationFrame(renderFrame);
+                }
+            }
+
+            if ('IntersectionObserver' in window) {
+                new IntersectionObserver((entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            if (!isVisible) {
+                                isVisible = true;
+                                if (!reducedMotion) animId = requestAnimationFrame(renderFrame);
+                            }
+                        } else {
+                            isVisible = false;
+                            if (animId) { cancelAnimationFrame(animId); animId = null; }
+                        }
+                    });
+                }, { threshold: 0.05 }).observe(hero);
+            }
+
+            resize();
+            window.addEventListener('resize', resize);
+            if (reducedMotion) {
+                renderFrame();
+            } else {
+                animId = requestAnimationFrame(renderFrame);
+            }
+        });
+    </script>
 </body>
 </html>
