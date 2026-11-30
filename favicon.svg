@@ -1,27 +1,31 @@
 <svg width="48" height="48" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
     <defs>
         <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#C2410C"/>
-            <stop offset="50%" stop-color="#B91C1C"/>
-            <stop offset="100%" stop-color="#7C2D12"/>
+            <stop offset="0%" stop-color="#CA8A04"/>
+            <stop offset="55%" stop-color="#9A5B0A"/>
+            <stop offset="100%" stop-color="#5C3404"/>
         </linearGradient>
         <linearGradient id="goldAccent" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#FDE68A"/>
-            <stop offset="50%" stop-color="#F59E0B"/>
-            <stop offset="100%" stop-color="#D97706"/>
+            <stop offset="0%" stop-color="#FFFBEB"/>
+            <stop offset="50%" stop-color="#FDE68A"/>
+            <stop offset="100%" stop-color="#F59E0B"/>
         </linearGradient>
     </defs>
-    <!-- Shield/Plate shape -->
-    <path d="M50 6 C72 6 88 18 90 36 C92 56 78 78 50 94 C22 78 8 56 10 36 C12 18 28 6 50 6Z" fill="url(#bgGrad)"/>
-    <path d="M50 12 C68 12 82 22 84 37 C86 54 74 72 50 86 C26 72 14 54 16 37 C18 22 32 12 50 12Z" stroke="url(#goldAccent)" stroke-width="1.5" fill="none" opacity="0.7"/>
-    <!-- Biryani pot/handi -->
-    <ellipse cx="50" cy="58" rx="22" ry="8" fill="url(#goldAccent)" opacity="0.9"/>
-    <path d="M28 55 Q28 38 50 34 Q72 38 72 55" fill="url(#goldAccent)" opacity="0.85"/>
-    <ellipse cx="50" cy="55" rx="22" ry="6" fill="#7C2D12" opacity="0.3"/>
-    <!-- Lid handle -->
-    <ellipse cx="50" cy="32" rx="6" ry="3" fill="url(#goldAccent)"/>
-    <!-- Steam wisps -->
-    <path d="M38 28 Q36 20 40 14" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.7"/>
-    <path d="M50 26 Q48 16 52 10" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.8"/>
-    <path d="M62 28 Q64 20 60 14" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.7"/>
+    <!-- Circular Heritage Medallion -->
+    <circle cx="50" cy="50" r="46" fill="url(#bgGrad)"/>
+    <circle cx="50" cy="50" r="40.5" stroke="url(#goldAccent)" stroke-width="1.8" opacity="0.82"/>
+    <!-- Rising Saffron Aroma Wisps -->
+    <path d="M50 27 C47 22.5 53 19.5 50 15" stroke="#FFFBEB" stroke-width="2.6" stroke-linecap="round" opacity="0.92"/>
+    <path d="M39 30 C37 26.5 41 23.5 39 20" stroke="#FFFBEB" stroke-width="2.1" stroke-linecap="round" opacity="0.78"/>
+    <path d="M61 30 C63 26.5 59 23.5 61 20" stroke="#FFFBEB" stroke-width="2.1" stroke-linecap="round" opacity="0.78"/>
+    <!-- Royal Dum Handi Lid & Finial -->
+    <circle cx="50" cy="32.5" r="3.2" fill="#FFFBEB"/>
+    <path d="M32 45.5 C33 37 41 34.5 50 34.5 C59 34.5 67 37 68 45.5 Z" fill="url(#goldAccent)"/>
+    <!-- Atta Dum Seal Band -->
+    <rect x="27" y="47" width="46" height="4.2" rx="2.1" fill="#FFFBEB"/>
+    <!-- Rounded Clay Handi Belly + Carved Spice Diamond -->
+    <path d="M31 52.8 C25.5 60.5 27.5 72 39 76.5 L61 76.5 C72.5 72 74.5 60.5 69 52.8 Z" fill="url(#goldAccent)"/>
+    <path d="M50 59 L55 64.5 L50 70 L45 64.5 Z" fill="#784404" opacity="0.88"/>
+    <!-- Platter Base Arc -->
+    <path d="M34 80 Q50 83 66 80" stroke="url(#goldAccent)" stroke-width="2.4" stroke-linecap="round" opacity="0.88"/>
 </svg>

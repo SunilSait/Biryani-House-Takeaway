@@ -19,99 +19,24 @@
             justify-content: center;
         }
 
-        /* ── 1. PAGE HERO BANNER ───────────────────────────────── */
-        .about-hero {
-            position: relative;
-            min-height: 460px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 72px var(--section-pad-x);
-            overflow: hidden;
-            background-color: var(--secondary-dark);
-            background-image:
-                linear-gradient(
-                    135deg,
-                    rgba(12, 10, 9, 0.88) 0%,
-                    rgba(28, 25, 23, 0.78) 50%,
-                    rgba(153, 27, 27, 0.72) 100%
-                ),
-                url('assets/images/banner/about-hero-banner.jpg');
-            background-size: cover;
-            background-position: center;
-        }
-
-        .about-hero-inner {
-            position: relative;
-            z-index: 2;
-            max-width: 760px;
-            margin: 0 auto;
-        }
-
-        .about-breadcrumb {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            padding: 6px 16px;
-            border-radius: var(--radius-full);
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            color: #E7E5E4;
-            font-size: 0.8rem;
-            font-weight: 500;
-            margin-bottom: 22px;
-        }
-
-        .about-breadcrumb a:hover {
-            color: #FDE68A;
-        }
-
-        .about-breadcrumb i {
-            font-size: 0.65rem;
-            opacity: 0.75;
-        }
-
-        [dir="rtl"] .about-breadcrumb i {
-            transform: scaleX(-1);
-        }
-
-        .about-hero .section-label {
-            color: #FDE68A;
-            justify-content: center;
-        }
-
-        .about-hero-title {
-            color: #FFFFFF;
-            font-weight: 600;
-            margin-bottom: 18px;
-            letter-spacing: -0.01em;
-        }
-
-        .about-hero-desc {
-            color: #E7E5E4;
-            font-size: 1.06rem;
-            font-weight: 400;
-            max-width: 600px;
-            margin: 0 auto 36px;
-            line-height: 1.75;
+        /* ── 1. HERITAGE STATS BAND ───────────────────────────── */
+        .about-stats-band {
+            padding: 36px 0;
+            background: var(--bg-section-alt);
+            border-bottom: 1px solid var(--border-light);
         }
 
         .about-hero-stats {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 16px;
-            max-width: 640px;
+            max-width: 780px;
             margin: 0 auto;
             padding: 20px 24px;
             border-radius: var(--radius-lg);
-            background: rgba(28, 25, 23, 0.72);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
+            background: linear-gradient(135deg, rgba(28, 21, 14, 0.96), rgba(46, 34, 22, 0.94));
+            border: 1px solid rgba(253, 230, 138, 0.22);
+            box-shadow: var(--shadow-lg);
         }
 
         .about-hero-stat {
@@ -294,6 +219,7 @@
             position: relative;
             background: var(--bg-card);
             border: 1.5px solid var(--border-card);
+            border-radius: 96px 24px 96px 24px;
             padding: 44px 28px 36px;
             text-align: center;
             display: flex;
@@ -304,7 +230,11 @@
             box-shadow: var(--shadow-card);
         }
 
-        /* Subtle decorative double border inside each unique shape */
+        [dir="rtl"] .value-shaped-card {
+            border-radius: 24px 96px 24px 96px;
+        }
+
+        /* Subtle decorative double border inside the card silhouette */
         .value-shaped-card::after {
             content: '';
             position: absolute;
@@ -322,32 +252,15 @@
         }
 
         .value-shaped-card:hover::after {
-            border-color: rgba(185, 28, 28, 0.45);
-        }
-
-        /* Three distinct non-rectangular architectural silhouettes */
-        .value-shape-arch {
-            border-radius: 150px 150px 24px 24px;
-        }
-
-        .value-shape-petal {
-            border-radius: 96px 24px 96px 24px;
-        }
-
-        .value-shape-crest {
-            border-radius: 24px 24px 150px 150px;
-        }
-
-        [dir="rtl"] .value-shape-petal {
-            border-radius: 24px 96px 24px 96px;
+            border-color: rgba(154, 91, 10, 0.45);
         }
 
         .value-icon-medallion {
             width: 68px;
             height: 68px;
             border-radius: var(--radius-full);
-            background: rgba(185, 28, 28, 0.08);
-            border: 1.5px solid rgba(185, 28, 28, 0.25);
+            background: rgba(154, 91, 10, 0.08);
+            border: 1.5px solid rgba(154, 91, 10, 0.25);
             color: var(--primary);
             display: flex;
             align-items: center;
@@ -358,8 +271,8 @@
         }
 
         html.dark .value-icon-medallion {
-            background: rgba(239, 68, 68, 0.14);
-            border-color: rgba(239, 68, 68, 0.35);
+            background: rgba(251, 191, 36, 0.14);
+            border-color: rgba(251, 191, 36, 0.35);
             color: var(--primary-light);
         }
 
@@ -803,14 +716,14 @@
             letter-spacing: 1.2px;
             text-transform: uppercase;
             color: var(--primary);
-            background: rgba(185, 28, 28, 0.08);
+            background: rgba(154, 91, 10, 0.08);
             padding: 4px 12px;
             border-radius: var(--radius-full);
             margin-bottom: 12px;
         }
 
         html.dark .award-year-pill {
-            background: rgba(239, 68, 68, 0.16);
+            background: rgba(251, 191, 36, 0.16);
             color: var(--primary-light);
         }
 
@@ -879,26 +792,26 @@
         }
 
         @media (max-width: 768px) {
-            .about-hero {
-                min-height: 400px;
-                padding: 56px var(--section-pad-x);
+            .about-stats-band {
+                padding: 28px 0;
             }
 
             .about-hero-stats {
-                grid-template-columns: 1fr;
-                gap: 12px;
-                padding: 16px;
+                gap: 8px;
+                padding: 14px 10px;
             }
 
             .about-hero-stat {
-                border-inline-end: none;
-                border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-                padding-bottom: 10px;
+                padding: 2px 6px;
             }
 
-            .about-hero-stat:last-child {
-                border-bottom: none;
-                padding-bottom: 4px;
+            .about-hero-stat-val {
+                font-size: clamp(1.1rem, 4.5vw, 1.5rem);
+            }
+
+            .about-hero-stat-lbl {
+                font-size: 0.68rem;
+                letter-spacing: 0.4px;
             }
 
             .story-grid {
@@ -990,10 +903,6 @@
         }
 
         @media (max-width: 360px) {
-            .about-hero {
-                padding: 44px var(--section-pad-x);
-            }
-
             .story-visual {
                 padding: 10px;
             }
@@ -1047,21 +956,28 @@
 
     <main>
         <!-- 1. PAGE HERO BANNER -->
-        <section class="about-hero hero-section">
-            <div class="about-hero-inner fade-up">
-                <div class="about-breadcrumb">
-                    <a href="index.html">Home</a>
-                    <i class="fa-solid fa-chevron-right"></i>
-                    <span>Our Story</span>
+        <section class="hero-section page-hero">
+            <div class="page-hero-media">
+                <img src="assets/images/banner/about-hero-banner.jpg" alt="Copper dum handi kitchen at Biryani House" class="page-hero-bg">
+            </div>
+            <div class="page-hero-overlay" aria-hidden="true"></div>
+            <div class="container fade-up">
+                <div class="page-hero-inner">
+                    <span class="section-label">
+                        <i class="fa-solid fa-fire-flame-curved"></i> EST. 2015 &bull; HERITAGE &amp; CRAFT
+                    </span>
+                    <h1>Our Story</h1>
+                    <p class="page-hero-subtitle">
+                        Nine years of charcoal-fired copper handis, freshly stone-ground spices, and timeless dum recipes shared from our family kitchen to your table.
+                    </p>
+                    <span class="page-hero-rule" aria-hidden="true"></span>
                 </div>
-                <span class="section-label">
-                    <i class="fa-solid fa-fire-flame-curved"></i> EST. 2015 • HERITAGE &amp; CRAFT
-                </span>
-                <h1 class="about-hero-title">Our Story</h1>
-                <p class="about-hero-desc">
-                    Nine years of charcoal-fired copper handis, freshly stone-ground spices, and timeless dum recipes shared from our family kitchen to your table.
-                </p>
+            </div>
+        </section>
 
+        <!-- HERITAGE STATS STRIP -->
+        <section class="about-stats-band" aria-label="Heritage highlights">
+            <div class="container">
                 <div class="about-hero-stats scale-in">
                     <div class="about-hero-stat">
                         <div class="about-hero-stat-val" data-count="9" data-suffix="+">9+</div>
@@ -1080,7 +996,7 @@
         </section>
 
         <!-- 2. BRAND STORY -->
-        <section class="section">
+        <section class="section" id="our-story">
             <div class="container">
                 <div class="story-grid">
                     <div class="story-visual slide-left">
@@ -1089,7 +1005,7 @@
                             <img src="assets/images/chef-cooking.jpg" alt="Founders preparing authentic dum biryani in the kitchen">
                         </div>
                         <div class="story-seal-card">
-                            <img class="story-seal-thumb" src="assets/images/placeholders/about-01-signature-saffron-dum-biryani.svg" alt="Signature saffron dum biryani">
+                            <img class="story-seal-thumb" src="assets/images/generated/about-story-seal-handi.jpg" alt="Signature saffron dum biryani">
                             <div>
                                 <div class="story-seal-year">Since 2015</div>
                                 <div class="story-seal-text">Slow Dough-Sealed Dum</div>
@@ -1104,9 +1020,6 @@
                         <h2 class="section-title">Born From One Copper Handi &amp; Unhurried Patience</h2>
                         <p>
                             Biryani House &amp; Takeaway opened its doors in the spring of 2015 as an 18-seat kitchen built around a single promise: never rush the dum. Founders Tariq and Meera Qureshi began with one heavy tinned copper deg, hand-me-down spice ledgers from Hyderabad and Lucknow, and glowing hardwood embers.
-                        </p>
-                        <p>
-                            While modern takeaways turned to shortcuts and pre-cooked rice, we insisted on parboiling aged basmati in cardamom-scented water, marinating cuts overnight in hung curd, and sealing every pot with wheat dough so steam and saffron aroma lock inside every grain.
                         </p>
 
                         <blockquote class="story-quote-block">
@@ -1146,7 +1059,7 @@
                 </div>
 
                 <div class="values-grid stagger">
-                    <article class="value-shaped-card value-shape-arch fade-up">
+                    <article class="value-shaped-card fade-up">
                         <div class="value-icon-medallion">
                             <i class="fa-solid fa-fire"></i>
                         </div>
@@ -1157,7 +1070,7 @@
                         <span class="value-pillar">Traditional Technique</span>
                     </article>
 
-                    <article class="value-shaped-card value-shape-petal fade-up">
+                    <article class="value-shaped-card fade-up">
                         <div class="value-icon-medallion">
                             <i class="fa-solid fa-award"></i>
                         </div>
@@ -1168,7 +1081,7 @@
                         <span class="value-pillar">Uncompromised Purity</span>
                     </article>
 
-                    <article class="value-shaped-card value-shape-crest fade-up">
+                    <article class="value-shaped-card fade-up">
                         <div class="value-icon-medallion">
                             <i class="fa-solid fa-handshake"></i>
                         </div>
@@ -1278,7 +1191,7 @@
         </section>
 
         <!-- 5. MEET THE TEAM -->
-        <section class="section section-alt">
+        <section class="section section-alt" id="meet-the-team">
             <div class="container">
                 <div class="section-header-center fade-up">
                     <span class="section-label">
@@ -1293,7 +1206,7 @@
                 <div class="team-grid stagger">
                     <article class="team-pedestal fade-up">
                         <div class="team-portrait-wrap">
-                            <img src="https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?w=600&h=720&fit=crop" alt="Chef Tariq Qureshi">
+                            <img src="assets/images/generated/about-chef-tariq.jpg" alt="Chef Tariq Qureshi">
                         </div>
                         <div class="team-nameplate">
                             <span class="team-crest-icon" aria-hidden="true">
@@ -1310,7 +1223,7 @@
 
                     <article class="team-pedestal fade-up">
                         <div class="team-portrait-wrap">
-                            <img src="https://images.unsplash.com/photo-1581299894007-aaa50297cf16?w=600&h=720&fit=crop" alt="Meera Qureshi">
+                            <img src="assets/images/generated/about-meera-qureshi.jpg" alt="Meera Qureshi">
                         </div>
                         <div class="team-nameplate">
                             <span class="team-crest-icon" aria-hidden="true">
@@ -1327,7 +1240,7 @@
 
                     <article class="team-pedestal fade-up">
                         <div class="team-portrait-wrap">
-                            <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=600&h=720&fit=crop" alt="Chef Vikram Nair">
+                            <img src="assets/images/generated/about-chef-vikram.jpg" alt="Chef Vikram Nair">
                         </div>
                         <div class="team-nameplate">
                             <span class="team-crest-icon" aria-hidden="true">
@@ -1344,7 +1257,7 @@
 
                     <article class="team-pedestal fade-up">
                         <div class="team-portrait-wrap">
-                            <img src="assets/images/placeholders/about-02-ananya-deshmukh.svg" alt="Ananya Deshmukh">
+                            <img src="assets/images/generated/about-ananya-deshmukh.jpg" alt="Ananya Deshmukh">
                         </div>
                         <div class="team-nameplate">
                             <span class="team-crest-icon" aria-hidden="true">
@@ -1379,7 +1292,7 @@
                     <!-- 1. Punjab Basmati -->
                     <div class="sourcing-pair fade-up">
                         <div class="sourcing-media img-overlay-wrap">
-                            <img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?w=800&h=600&fit=crop" alt="Aged long-grain basmati rice harvested from Punjab">
+                            <img src="assets/images/generated/about-sourcing-basmati.jpg" alt="Aged long-grain basmati rice harvested from Punjab">
                         </div>
                         <div class="sourcing-body">
                             <span class="sourcing-origin-tag">
@@ -1399,7 +1312,7 @@
                     <!-- 2. Kashmir Saffron -->
                     <div class="sourcing-pair is-reversed fade-up">
                         <div class="sourcing-media img-overlay-wrap">
-                            <img src="https://images.unsplash.com/photo-1660030140251-f48a668e5b0a?w=800&h=600&fit=crop" alt="Hand-picked Kashmiri saffron threads and golden spices">
+                            <img src="assets/images/generated/about-sourcing-saffron.jpg" alt="Hand-picked Kashmiri saffron threads and golden spices">
                         </div>
                         <div class="sourcing-body">
                             <span class="sourcing-origin-tag">
@@ -1419,7 +1332,7 @@
                     <!-- 3. Kerala Spices -->
                     <div class="sourcing-pair fade-up">
                         <div class="sourcing-media img-overlay-wrap">
-                            <img src="https://images.unsplash.com/photo-1633881614907-8587c9b93c2f?w=800&h=600&fit=crop" alt="Whole aromatic spices sourced from Kerala">
+                            <img src="assets/images/generated/about-sourcing-spices.jpg" alt="Whole aromatic spices sourced from Kerala">
                         </div>
                         <div class="sourcing-body">
                             <span class="sourcing-origin-tag">

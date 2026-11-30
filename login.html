@@ -22,15 +22,7 @@
         }
 
         .auth-logo {
-            margin-top: 12px;
             margin-bottom: 22px;
-        }
-
-        .auth-logo-svg {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            line-height: 0;
         }
 
         .auth-form .form-label {
@@ -101,18 +93,19 @@
     </style>
 </head>
 <body class="auth-page">
-    <main class="auth-card scale-in" aria-labelledby="login-heading">
-        <div class="auth-top-actions">
-            <button type="button" onclick="toggleDir(event)" class="nav-icon-btn" title="Switch to RTL" aria-label="Toggle text direction">
-                <span class="dir-icon-wrap"><i class="fa-solid fa-right-left"></i></span>
-            </button>
-            <button type="button" onclick="toggleTheme(event)" class="nav-icon-btn" title="Toggle Theme" aria-label="Toggle dark mode">
-                <span class="theme-icon-wrap"><i class="fa-solid fa-moon"></i></span>
-            </button>
-        </div>
+    <!-- Fixed Top-Right RTL & Dark Mode Toggles -->
+    <div class="auth-top-actions">
+        <button type="button" onclick="toggleDir(event)" class="nav-icon-btn" title="Switch to RTL" aria-label="Toggle text direction">
+            <span class="dir-icon-wrap"><i class="fa-solid fa-right-left"></i></span>
+        </button>
+        <button type="button" onclick="toggleTheme(event)" class="nav-icon-btn" title="Toggle Theme" aria-label="Toggle dark mode">
+            <span class="theme-icon-wrap"><i class="fa-solid fa-moon"></i></span>
+        </button>
+    </div>
 
-        <a href="index.html" class="auth-logo" aria-label="Biryani House &amp; Takeaway Home">
-            <span class="auth-logo-svg" id="auth-logo-svg" aria-hidden="true"></span>
+    <main class="auth-card scale-in" aria-labelledby="login-heading">
+        <a href="index.html" class="nav-logo auth-logo" aria-label="Biryani House &amp; Takeaway Home">
+            <span class="brand-logo-slot" data-logo-slot aria-hidden="true"></span>
             <div class="nav-logo-text">
                 <span class="brand-top">BIRYANI</span>
                 <span class="brand-bottom">House</span>
@@ -211,12 +204,10 @@
         initAuthPage();
 
         (function initLoginUI() {
-            const logoEl = document.getElementById('auth-logo-svg');
             const googleEl = document.getElementById('google-login-icon');
             const appleEl = document.getElementById('apple-login-icon');
             const facebookEl = document.getElementById('facebook-login-icon');
 
-            if (logoEl && typeof LOGO_SVG !== 'undefined') logoEl.innerHTML = LOGO_SVG;
             if (googleEl && typeof GOOGLE_SVG !== 'undefined') googleEl.innerHTML = GOOGLE_SVG;
             if (appleEl && typeof APPLE_SVG !== 'undefined') appleEl.innerHTML = APPLE_SVG;
             if (facebookEl && typeof FACEBOOK_LOGIN_SVG !== 'undefined') facebookEl.innerHTML = FACEBOOK_LOGIN_SVG;

@@ -46,32 +46,45 @@ const ICONS = {
 };
 
 /* ─── Brand Logo SVG ──────────────────────────────────── */
-const LOGO_SVG = `<svg width="44" height="44" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+function createLogoSVG(suffix = 'main') {
+    const bgId = `bh-bg-${suffix}`;
+    const goldId = `bh-gold-${suffix}`;
+    return `<svg width="44" height="44" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <defs>
-        <linearGradient id="bh-bg" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#C2410C"/>
-            <stop offset="50%" stop-color="#B91C1C"/>
-            <stop offset="100%" stop-color="#7C2D12"/>
+        <linearGradient id="${bgId}" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#CA8A04"/>
+            <stop offset="55%" stop-color="#9A5B0A"/>
+            <stop offset="100%" stop-color="#5C3404"/>
         </linearGradient>
-        <linearGradient id="bh-gold" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#FDE68A"/>
-            <stop offset="50%" stop-color="#F59E0B"/>
-            <stop offset="100%" stop-color="#D97706"/>
+        <linearGradient id="${goldId}" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FFFBEB"/>
+            <stop offset="50%" stop-color="#FDE68A"/>
+            <stop offset="100%" stop-color="#F59E0B"/>
         </linearGradient>
-        <filter id="bh-shadow" x="-10%" y="-10%" width="120%" height="120%">
-            <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000" flood-opacity="0.3"/>
-        </filter>
     </defs>
-    <path d="M50 6 C72 6 88 18 90 36 C92 56 78 78 50 94 C22 78 8 56 10 36 C12 18 28 6 50 6Z" fill="url(#bh-bg)" filter="url(#bh-shadow)"/>
-    <path d="M50 12 C68 12 82 22 84 37 C86 54 74 72 50 86 C26 72 14 54 16 37 C18 22 32 12 50 12Z" stroke="url(#bh-gold)" stroke-width="1.5" fill="none" opacity="0.7"/>
-    <ellipse cx="50" cy="58" rx="22" ry="8" fill="url(#bh-gold)" opacity="0.9"/>
-    <path d="M28 55 Q28 38 50 34 Q72 38 72 55" fill="url(#bh-gold)" opacity="0.85"/>
-    <ellipse cx="50" cy="55" rx="22" ry="6" fill="#7C2D12" opacity="0.3"/>
-    <ellipse cx="50" cy="32" rx="6" ry="3" fill="url(#bh-gold)"/>
-    <path d="M38 28 Q36 20 40 14" stroke="#FFF" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.7"/>
-    <path d="M50 26 Q48 16 52 10" stroke="#FFF" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.8"/>
-    <path d="M62 28 Q64 20 60 14" stroke="#FFF" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.7"/>
+    <circle cx="50" cy="50" r="46" fill="url(#${bgId})"/>
+    <circle cx="50" cy="50" r="40.5" stroke="url(#${goldId})" stroke-width="1.8" opacity="0.82"/>
+    <path d="M50 27 C47 22.5 53 19.5 50 15" stroke="#FFFBEB" stroke-width="2.6" stroke-linecap="round" opacity="0.92"/>
+    <path d="M39 30 C37 26.5 41 23.5 39 20" stroke="#FFFBEB" stroke-width="2.1" stroke-linecap="round" opacity="0.78"/>
+    <path d="M61 30 C63 26.5 59 23.5 61 20" stroke="#FFFBEB" stroke-width="2.1" stroke-linecap="round" opacity="0.78"/>
+    <circle cx="50" cy="32.5" r="3.2" fill="#FFFBEB"/>
+    <path d="M32 45.5 C33 37 41 34.5 50 34.5 C59 34.5 67 37 68 45.5 Z" fill="url(#${goldId})"/>
+    <rect x="27" y="47" width="46" height="4.2" rx="2.1" fill="#FFFBEB"/>
+    <path d="M31 52.8 C25.5 60.5 27.5 72 39 76.5 L61 76.5 C72.5 72 74.5 60.5 69 52.8 Z" fill="url(#${goldId})"/>
+    <path d="M50 59 L55 64.5 L50 70 L45 64.5 Z" fill="#784404" opacity="0.88"/>
+    <path d="M34 80 Q50 83 66 80" stroke="url(#${goldId})" stroke-width="2.4" stroke-linecap="round" opacity="0.88"/>
 </svg>`;
+}
+
+const LOGO_SVG = createLogoSVG('main');
+
+function createBrandLogoHTML(suffix = 'main') {
+    return `${createLogoSVG(suffix)}
+                <div class="nav-logo-text">
+                    <span class="brand-top">BIRYANI</span>
+                    <span class="brand-bottom">House</span>
+                </div>`;
+}
 
 /* ─── Social Login SVGs ───────────────────────────────── */
 const GOOGLE_SVG = `<svg width="20" height="20" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>`;
@@ -147,6 +160,9 @@ function initAuthPage() {
     document.querySelectorAll('.dir-label').forEach(el => {
         el.textContent = html.getAttribute('dir') === 'rtl' ? 'RTL' : 'LTR';
     });
+    document.querySelectorAll('[data-logo-slot]').forEach((slot, idx) => {
+        slot.outerHTML = createLogoSVG(`page-${idx + 1}`);
+    });
 }
 
 /* ─── NAVBAR ─────────────────────────────────────────── */
@@ -181,12 +197,8 @@ function buildNavbar() {
     nav.innerHTML = `
     <header class="navbar" id="navbar">
         <div class="nav-inner">
-            <a href="index.html" class="nav-logo" aria-label="Biryani House Home">
-                ${LOGO_SVG}
-                <div class="nav-logo-text">
-                    <span class="brand-top">BIRYANI</span>
-                    <span class="brand-bottom">House</span>
-                </div>
+            <a href="index.html" class="nav-logo" aria-label="Biryani House &amp; Takeaway Home">
+                ${createBrandLogoHTML('nav')}
             </a>
 
             <nav class="nav-links" aria-label="Main navigation">
@@ -205,13 +217,11 @@ function buildNavbar() {
                     ${ICONS.utensils}
                     <span>Order Now</span>
                 </a>
-                <button class="mobile-menu-btn" onclick="toggleMobileMenu(event)" aria-label="Toggle navigation menu">
+                <button class="mobile-menu-btn" onclick="toggleMobileMenu(event)" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu">
                     <span class="mobile-menu-icon">${ICONS.menu}</span>
                 </button>
             </div>
         </div>
-
-        <div class="mobile-backdrop" id="mobile-backdrop" onclick="toggleMobileMenu(event)"></div>
 
         <div class="mobile-menu" id="mobile-menu">
             ${mobileLinksHTML}
@@ -231,37 +241,41 @@ function buildNavbar() {
             </div>
         </div>
     </header>
+    <div class="mobile-backdrop" id="mobile-backdrop" onclick="toggleMobileMenu(event)"></div>
     <div class="navbar-spacer"></div>`;
 
     nav.querySelectorAll('.mob-link, .mob-actions a').forEach(link => {
-        link.addEventListener('click', () => {
-            const menu = document.getElementById('mobile-menu');
-            const backdrop = document.getElementById('mobile-backdrop');
-            if (menu) menu.classList.remove('open');
-            if (backdrop) backdrop.classList.remove('open');
-            document.body.classList.remove('nav-open');
-            document.querySelectorAll('.mobile-menu-icon').forEach(icon => icon.innerHTML = ICONS.menu);
-        });
+        link.addEventListener('click', closeMobileMenu);
     });
 
     el.replaceWith(nav);
+}
+
+function closeMobileMenu() {
+    const menu = document.getElementById('mobile-menu');
+    const backdrop = document.getElementById('mobile-backdrop');
+    const btn = document.querySelector('.mobile-menu-btn');
+    if (menu) menu.classList.remove('open');
+    if (backdrop) backdrop.classList.remove('open');
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+    document.body.classList.remove('nav-open');
+    document.querySelectorAll('.mobile-menu-icon').forEach(icon => icon.innerHTML = ICONS.menu);
 }
 
 function toggleMobileMenu(e) {
     if (e && e.stopPropagation) e.stopPropagation();
     const menu = document.getElementById('mobile-menu');
     const backdrop = document.getElementById('mobile-backdrop');
+    const btn = document.querySelector('.mobile-menu-btn');
     if (!menu) return;
 
     const isOpen = menu.classList.contains('open');
     if (isOpen) {
-        menu.classList.remove('open');
-        if (backdrop) backdrop.classList.remove('open');
-        document.querySelectorAll('.mobile-menu-icon').forEach(icon => icon.innerHTML = ICONS.menu);
-        document.body.classList.remove('nav-open');
+        closeMobileMenu();
     } else {
         menu.classList.add('open');
         if (backdrop) backdrop.classList.add('open');
+        if (btn) btn.setAttribute('aria-expanded', 'true');
         document.querySelectorAll('.mobile-menu-icon').forEach(icon => icon.innerHTML = ICONS.x);
         document.body.classList.add('nav-open');
     }
@@ -269,15 +283,19 @@ function toggleMobileMenu(e) {
 
 document.addEventListener('click', function(e) {
     const menu = document.getElementById('mobile-menu');
-    const backdrop = document.getElementById('mobile-backdrop');
     const btn = document.querySelector('.mobile-menu-btn');
     if (!menu || !menu.classList.contains('open')) return;
     if (btn && (btn === e.target || btn.contains(e.target))) return;
     if (menu.contains(e.target)) return;
-    menu.classList.remove('open');
-    if (backdrop) backdrop.classList.remove('open');
-    document.body.classList.remove('nav-open');
-    document.querySelectorAll('.mobile-menu-icon').forEach(icon => icon.innerHTML = ICONS.menu);
+    closeMobileMenu();
+});
+
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeMobileMenu();
+});
+
+window.addEventListener('resize', function() {
+    if (window.innerWidth > 1024) closeMobileMenu();
 });
 
 /* ─── FOOTER ─────────────────────────────────────────── */
@@ -291,12 +309,8 @@ function buildFooter() {
         <div class="container">
             <div class="footer-grid">
                 <div class="footer-brand">
-                    <a href="index.html" class="nav-logo footer-logo" aria-label="Biryani House Home">
-                        ${LOGO_SVG}
-                        <div class="nav-logo-text">
-                            <span class="brand-top">BIRYANI</span>
-                            <span class="brand-bottom">House</span>
-                        </div>
+                    <a href="index.html" class="nav-logo footer-logo" aria-label="Biryani House &amp; Takeaway Home">
+                        ${createBrandLogoHTML('ftr')}
                     </a>
                     <p>Authentic dum-cooked biryanis and aromatic Indian cuisine, crafted with premium spices and time-honored recipes since 2015.</p>
                     <div class="footer-socials">
@@ -339,7 +353,7 @@ function buildFooter() {
                             <input type="email" placeholder="your@email.com" class="footer-newsletter-input" aria-label="Email address" required>
                             <button type="submit" class="footer-newsletter-btn">Subscribe</button>
                         </form>
-                        <p class="footer-newsletter-status" style="display:none;align-items:center;gap:6px;margin-top:10px;font-size:0.8rem;color:#FDE68A;">
+                        <p class="footer-newsletter-status">
                             <i class="fa-solid fa-circle-check"></i><span>Subscribed! Watch your inbox for fresh handi drops.</span>
                         </p>
                     </div>
@@ -490,14 +504,17 @@ function initFaqAccordion() {
 function initTestimonialSlider() {
     const slider = document.querySelector('.testimonial-slider');
     if (!slider) return;
+    const wrap = slider.closest('.testimonial-slider-wrap') || slider.parentElement;
     const cards = slider.querySelectorAll('.testimonial-card');
-    const dots = slider.parentElement.querySelectorAll('.slider-dot');
-    const prevBtn = slider.parentElement.querySelector('.slider-prev');
-    const nextBtn = slider.parentElement.querySelector('.slider-next');
+    const dots = wrap.querySelectorAll('.slider-dot');
+    const prevBtn = wrap.querySelector('.slider-prev');
+    const nextBtn = wrap.querySelector('.slider-next');
     if (!cards.length) return;
 
     let current = 0;
+    let timer = null;
     const total = cards.length;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     function showSlide(index) {
         current = ((index % total) + total) % total;
@@ -506,17 +523,40 @@ function initTestimonialSlider() {
         });
         dots.forEach((dot, i) => {
             dot.classList.toggle('active', i === current);
+            dot.setAttribute('aria-pressed', i === current ? 'true' : 'false');
         });
     }
 
-    if (prevBtn) prevBtn.addEventListener('click', () => showSlide(current - 1));
-    if (nextBtn) nextBtn.addEventListener('click', () => showSlide(current + 1));
+    function startAutoPlay() {
+        if (prefersReducedMotion || total < 2) return;
+        clearInterval(timer);
+        timer = setInterval(() => showSlide(current + 1), 5000);
+    }
+
+    if (prevBtn) {
+        prevBtn.addEventListener('click', () => {
+            showSlide(current - 1);
+            startAutoPlay();
+        });
+    }
+    if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+            showSlide(current + 1);
+            startAutoPlay();
+        });
+    }
     dots.forEach((dot, i) => {
-        dot.addEventListener('click', () => showSlide(i));
+        dot.addEventListener('click', () => {
+            showSlide(i);
+            startAutoPlay();
+        });
     });
 
+    wrap.addEventListener('mouseenter', () => clearInterval(timer));
+    wrap.addEventListener('mouseleave', startAutoPlay);
+
     showSlide(0);
-    setInterval(() => showSlide(current + 1), 5000);
+    startAutoPlay();
 }
 
 /* ─── COUNTER ANIMATION ──────────────────────────────── */
@@ -604,7 +644,7 @@ function initHeroSpiceEffects() {
                     color = Math.random() > 0.5 ? '#FDE68A' : '#F59E0B';
                     size = 1.5 + Math.random() * 2;
                 } else if (rand < 0.65) {
-                    color = Math.random() > 0.5 ? '#FB923C' : '#EA580C';
+                    color = Math.random() > 0.5 ? '#FBBF24' : '#CA8A04';
                     size = 1.2 + Math.random() * 1.8;
                 } else if (rand < 0.85) {
                     color = '#FFFFFF';

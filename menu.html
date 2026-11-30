@@ -18,109 +18,14 @@
             justify-content: center;
         }
 
-        /* 1. MENU HERO */
-        .hero-section.menu-hero {
-            position: relative;
-            min-height: 460px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 96px 0 84px;
-            overflow: hidden;
-            background: var(--secondary-dark);
-            color: #FAFAF9;
-        }
-
-        .menu-hero-bg {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center;
-            opacity: 0.34;
-            transform: scale(1.03);
-            z-index: 0;
-        }
-
-        .menu-hero-overlay {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(
-                180deg,
-                rgba(12, 10, 9, 0.82) 0%,
-                rgba(28, 25, 23, 0.68) 50%,
-                rgba(12, 10, 9, 0.90) 100%
-            );
-            z-index: 0;
-        }
-
-        .menu-hero .hero-theme-bg {
-            z-index: 1;
-        }
-
-        .menu-hero-content {
-            position: relative;
-            z-index: 2;
-            max-width: 760px;
-            margin: 0 auto;
-        }
-
-        .menu-hero .section-label {
-            color: #FDE68A;
-            background: rgba(185, 28, 28, 0.28);
-            border: 1px solid rgba(253, 230, 138, 0.25);
-            padding: 6px 16px;
-            border-radius: var(--radius-full);
-            margin-bottom: 20px;
-        }
-
-        .menu-hero h1 {
-            color: #FFFFFF;
-            font-weight: 600;
-            margin-bottom: 18px;
-            letter-spacing: -0.01em;
-        }
-
-        .menu-hero-subtitle {
-            color: #E7E5E4;
-            font-size: 1.08rem;
-            font-weight: 400;
-            max-width: 620px;
-            margin: 0 auto 30px;
-            line-height: 1.75;
-        }
-
-        .menu-hero-actions {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 14px;
-            flex-wrap: wrap;
-        }
-
-        .menu-hero .btn-secondary {
-            color: #FAFAF9;
-            border-color: rgba(255, 255, 255, 0.35);
-            background: rgba(255, 255, 255, 0.06);
-        }
-
-        .menu-hero .btn-secondary:hover {
-            background: var(--primary);
-            border-color: var(--primary);
-            color: #FFFFFF;
-        }
-
         .menu-hero-meta {
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 28px;
+            gap: 24px;
             flex-wrap: wrap;
-            margin-top: 36px;
-            padding-top: 24px;
-            border-top: 1px solid rgba(255, 255, 255, 0.14);
+            margin-top: 14px;
+            margin-bottom: 4px;
         }
 
         .menu-hero-meta-item {
@@ -129,11 +34,11 @@
             gap: 8px;
             font-size: 0.85rem;
             font-weight: 500;
-            color: #D6D3D1;
+            color: var(--text-secondary);
         }
 
         .menu-hero-meta-item i {
-            color: var(--accent-light);
+            color: var(--primary);
         }
 
         /* 2. MENU CATEGORIES / FILTER */
@@ -495,7 +400,7 @@
 
         .combo-card.combo-featured {
             border-color: var(--primary);
-            box-shadow: 0 10px 30px rgba(185, 28, 28, 0.14);
+            box-shadow: 0 10px 30px rgba(154, 91, 10, 0.16);
         }
 
         .combo-visual {
@@ -646,8 +551,8 @@
             width: 64px;
             height: 64px;
             border-radius: var(--radius-full);
-            background: rgba(185, 28, 28, 0.08);
-            border: 1px solid rgba(185, 28, 28, 0.18);
+            background: rgba(154, 91, 10, 0.08);
+            border: 1px solid rgba(154, 91, 10, 0.18);
             color: var(--primary);
             display: flex;
             align-items: center;
@@ -658,8 +563,9 @@
         }
 
         html.dark .dietary-icon-circle {
-            background: rgba(239, 68, 68, 0.12);
-            border-color: rgba(239, 68, 68, 0.25);
+            background: rgba(251, 191, 36, 0.12);
+            border-color: rgba(251, 191, 36, 0.25);
+            color: var(--primary-light);
         }
 
         .dietary-card:hover .dietary-icon-circle {
@@ -754,11 +660,6 @@
         }
 
         @media (max-width: 768px) {
-            .hero-section.menu-hero {
-                min-height: 400px;
-                padding: 72px 0 64px;
-            }
-
             .menu-grid {
                 grid-template-columns: 1fr;
             }
@@ -801,29 +702,19 @@
 
     <main>
         <!-- 1. MENU HERO -->
-        <section class="hero-section menu-hero">
-            <img src="assets/images/banner/menu-hero-banner.jpg" alt="Authentic regional biryani feast spread" class="menu-hero-bg">
-            <div class="menu-hero-overlay" aria-hidden="true"></div>
-            <div class="container menu-hero-content fade-up">
-                <span class="section-label"><i class="fa-solid fa-fire"></i> REGIONAL HERITAGE</span>
-                <h1>Our Menu</h1>
-                <p class="menu-hero-subtitle">
-                    Explore India's grand biryani traditions crafted in small batches—from fiery Hyderabadi Kacchi Dum and royal Lucknowi Pukhtan to aromatic Kolkata heritage and coastal Malabar pots.
-                </p>
-                <div class="menu-hero-actions">
-                    <a href="#menu-catalog" class="btn btn-primary btn-lg">
-                        <i class="fa-solid fa-bowl-food"></i>
-                        <span>Browse By Style</span>
-                    </a>
-                    <a href="#combo-deals" class="btn btn-secondary btn-lg">
-                        <i class="fa-solid fa-tags"></i>
-                        <span>View Combo Deals</span>
-                    </a>
-                </div>
-                <div class="menu-hero-meta">
-                    <span class="menu-hero-meta-item"><i class="fa-solid fa-clock"></i> Slow-Cooked Dum Daily</span>
-                    <span class="menu-hero-meta-item"><i class="fa-solid fa-award"></i> 100% Zabiha Halal</span>
-                    <span class="menu-hero-meta-item"><i class="fa-solid fa-truck"></i> Hot Takeaway & Delivery</span>
+        <section class="hero-section page-hero">
+            <div class="page-hero-media">
+                <img src="assets/images/banner/menu-hero-banner.jpg" alt="Authentic regional biryani feast spread" class="page-hero-bg">
+            </div>
+            <div class="page-hero-overlay" aria-hidden="true"></div>
+            <div class="container fade-up">
+                <div class="page-hero-inner">
+                    <span class="section-label"><i class="fa-solid fa-fire"></i> REGIONAL HERITAGE</span>
+                    <h1>Our Menu</h1>
+                    <p class="page-hero-subtitle">
+                        Explore India's grand biryani traditions crafted in small batches—from fiery Hyderabadi Kacchi Dum and royal Lucknowi Pukhtan to aromatic Kolkata heritage and coastal Malabar pots.
+                    </p>
+                    <span class="page-hero-rule" aria-hidden="true"></span>
                 </div>
             </div>
         </section>
@@ -834,6 +725,11 @@
                 <div class="menu-filter-header fade-up">
                     <h2 class="menu-filter-title">Filter by Regional Style</h2>
                     <p class="menu-filter-note">Select a culinary region below to explore our slow-steamed biryanis and traditional accompaniments.</p>
+                    <div class="menu-hero-meta">
+                        <span class="menu-hero-meta-item"><i class="fa-solid fa-clock"></i> Slow-Cooked Dum Daily</span>
+                        <span class="menu-hero-meta-item"><i class="fa-solid fa-award"></i> 100% Zabiha Halal</span>
+                        <span class="menu-hero-meta-item"><i class="fa-solid fa-truck"></i> Hot Takeaway & Delivery</span>
+                    </div>
                 </div>
                 <div class="menu-tabs-bar fade-up" role="tablist" aria-label="Menu style filter">
                     <button class="menu-tab active" data-category="all" role="tab" aria-selected="true">
@@ -880,7 +776,7 @@
                             <div class="menu-card-badge-wrap">
                                 <span class="badge">Hyderabadi</span>
                             </div>
-                            <img src="assets/images/placeholders/menu-01-hyderabadi-kacchi-mutton-dum-biryani.svg" alt="Hyderabadi Kacchi Mutton Dum Biryani" class="card-img">
+                            <img src="assets/images/generated/menu-hyderabadi-kacchi-mutton.jpg" alt="Hyderabadi Kacchi Mutton Dum Biryani" class="card-img">
                         </div>
                         <div class="menu-card-body">
                             <div class="menu-card-top">
@@ -913,7 +809,7 @@
                             <div class="menu-card-badge-wrap">
                                 <span class="badge">Hyderabadi</span>
                             </div>
-                            <img src="assets/images/placeholders/menu-02-zafrani-chicken-dum-biryani.svg" alt="Zafrani Chicken Dum Biryani" class="card-img">
+                            <img src="assets/images/generated/menu-zafrani-chicken-dum.jpg" alt="Zafrani Chicken Dum Biryani" class="card-img">
                         </div>
                         <div class="menu-card-body">
                             <div class="menu-card-top">
@@ -946,7 +842,7 @@
                             <div class="menu-card-badge-wrap">
                                 <span class="badge">Hyderabadi</span>
                             </div>
-                            <img src="assets/images/placeholders/menu-03-subz-nizami-handi-biryani.svg" alt="Subz Nizami Handi Biryani" class="card-img">
+                            <img src="assets/images/generated/menu-subz-nizami-handi.jpg" alt="Subz Nizami Handi Biryani" class="card-img">
                         </div>
                         <div class="menu-card-body">
                             <div class="menu-card-top">
@@ -979,7 +875,7 @@
                             <div class="menu-card-badge-wrap">
                                 <span class="badge">Lucknowi</span>
                             </div>
-                            <img src="assets/images/placeholders/menu-04-awadhi-gosht-pukhtan-biryani.svg" alt="Awadhi Gosht Pukhtan Biryani" class="card-img">
+                            <img src="assets/images/generated/menu-awadhi-gosht-pukhtan.jpg" alt="Awadhi Gosht Pukhtan Biryani" class="card-img">
                         </div>
                         <div class="menu-card-body">
                             <div class="menu-card-top">
@@ -1012,7 +908,7 @@
                             <div class="menu-card-badge-wrap">
                                 <span class="badge">Lucknowi</span>
                             </div>
-                            <img src="assets/images/placeholders/menu-05-lucknowi-murgh-yakhni-biryani.svg" alt="Lucknowi Murgh Yakhni Biryani" class="card-img">
+                            <img src="assets/images/generated/menu-lucknowi-murgh-yakhni.jpg" alt="Lucknowi Murgh Yakhni Biryani" class="card-img">
                         </div>
                         <div class="menu-card-body">
                             <div class="menu-card-top">
@@ -1045,7 +941,7 @@
                             <div class="menu-card-badge-wrap">
                                 <span class="badge">Lucknowi</span>
                             </div>
-                            <img src="assets/images/placeholders/menu-06-nawab-kathal-mushroom-biryani.svg" alt="Nawab Kathal & Mushroom Biryani" class="card-img">
+                            <img src="assets/images/generated/menu-nawab-kathal-mushroom.jpg" alt="Nawab Kathal & Mushroom Biryani" class="card-img">
                         </div>
                         <div class="menu-card-body">
                             <div class="menu-card-top">
@@ -1111,7 +1007,7 @@
                             <div class="menu-card-badge-wrap">
                                 <span class="badge">Kolkata</span>
                             </div>
-                            <img src="assets/images/placeholders/menu-07-calcutta-heritage-chicken-biryani.svg" alt="Calcutta Heritage Chicken Biryani" class="card-img">
+                            <img src="assets/images/generated/menu-calcutta-heritage-chicken.jpg" alt="Calcutta Heritage Chicken Biryani" class="card-img">
                         </div>
                         <div class="menu-card-body">
                             <div class="menu-card-top">
@@ -1144,7 +1040,7 @@
                             <div class="menu-card-badge-wrap">
                                 <span class="badge">Kolkata</span>
                             </div>
-                            <img src="assets/images/placeholders/menu-08-bengal-paneer-aloo-dum-biryani.svg" alt="Bengal Paneer & Aloo Dum Biryani" class="card-img">
+                            <img src="assets/images/generated/menu-bengal-paneer-aloo.jpg" alt="Bengal Paneer & Aloo Dum Biryani" class="card-img">
                         </div>
                         <div class="menu-card-body">
                             <div class="menu-card-top">
@@ -1210,7 +1106,7 @@
                             <div class="menu-card-badge-wrap">
                                 <span class="badge">Malabar</span>
                             </div>
-                            <img src="assets/images/placeholders/menu-09-malabar-kozhikode-chicken-biryani.svg" alt="Malabar Kozhikode Chicken Biryani" class="card-img">
+                            <img src="assets/images/generated/menu-malabar-kozhikode-chicken.jpg" alt="Malabar Kozhikode Chicken Biryani" class="card-img">
                         </div>
                         <div class="menu-card-body">
                             <div class="menu-card-top">
@@ -1243,7 +1139,7 @@
                             <div class="menu-card-badge-wrap">
                                 <span class="badge">Malabar</span>
                             </div>
-                            <img src="assets/images/placeholders/menu-10-kochi-spiced-kingfish-biryani.svg" alt="Kochi Spiced Kingfish Biryani" class="card-img">
+                            <img src="assets/images/generated/menu-kochi-spiced-kingfish.jpg" alt="Kochi Spiced Kingfish Biryani" class="card-img">
                         </div>
                         <div class="menu-card-body">
                             <div class="menu-card-top">
@@ -1276,7 +1172,7 @@
                             <div class="menu-card-badge-wrap">
                                 <span class="badge">Sides</span>
                             </div>
-                            <img src="https://images.unsplash.com/photo-1548943487-a2e4e43b4853?w=600&h=420&fit=crop" alt="Mirchi Ka Salan and Burhani Raita Duo" class="card-img">
+                            <img src="assets/images/generated/mirchi-salan-raita.jpg" alt="Mirchi Ka Salan and Burhani Raita Duo" class="card-img">
                         </div>
                         <div class="menu-card-body">
                             <div class="menu-card-top">
@@ -1342,7 +1238,7 @@
                             <div class="menu-card-badge-wrap">
                                 <span class="badge">Sides</span>
                             </div>
-                            <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600&h=420&fit=crop" alt="Crispy Pyaz Bhaji and Mint Chutney" class="card-img">
+                            <img src="assets/images/generated/crispy-pyaz-bhaji.jpg" alt="Crispy Pyaz Bhaji and Mint Chutney" class="card-img">
                         </div>
                         <div class="menu-card-body">
                             <div class="menu-card-top">
@@ -1383,7 +1279,7 @@
 
                 <div class="chef-feature-card scale-in">
                     <div class="chef-feature-media">
-                        <img src="assets/images/placeholders/menu-11-the-royal-nizam-24-hour-dum-handi.svg" alt="The Royal Nizam 24-Hour Dum Handi">
+                        <img src="assets/images/generated/menu-royal-nizam-24hr-handi.jpg" alt="The Royal Nizam 24-Hour Dum Handi">
                         <span class="chef-pick-tag">
                             <i class="fa-solid fa-star"></i>
                             <span>Chef's #1 Pick — Limited Daily Batch</span>
@@ -1456,7 +1352,7 @@
                     <!-- Combo 1 -->
                     <article class="combo-card fade-up">
                         <div class="combo-visual">
-                            <img src="assets/images/placeholders/menu-12-solo-feast-biryani-combo.svg" alt="Solo Feast Biryani Combo">
+                            <img src="assets/images/generated/menu-solo-feast-combo.jpg" alt="Solo Feast Biryani Combo">
                             <div class="combo-visual-overlay" aria-hidden="true"></div>
                             <div class="combo-savings-badge">
                                 <span class="badge badge-gold">Save 15%</span>
@@ -1487,7 +1383,7 @@
                     <!-- Combo 2 -->
                     <article class="combo-card combo-featured fade-up">
                         <div class="combo-visual">
-                            <img src="assets/images/placeholders/menu-13-couple-s-delight-biryani-combo.svg" alt="Couple's Delight Biryani Combo">
+                            <img src="assets/images/generated/menu-couples-delight-combo.jpg" alt="Couple's Delight Biryani Combo">
                             <div class="combo-visual-overlay" aria-hidden="true"></div>
                             <div class="combo-savings-badge">
                                 <span class="badge badge-gold">Save 20%</span>
@@ -1518,7 +1414,7 @@
                     <!-- Combo 3 -->
                     <article class="combo-card fade-up">
                         <div class="combo-visual">
-                            <img src="assets/images/placeholders/menu-14-family-banquet-biryani-combo.svg" alt="Family Banquet Biryani Combo">
+                            <img src="assets/images/generated/menu-family-banquet-combo.jpg" alt="Family Banquet Biryani Combo">
                             <div class="combo-visual-overlay" aria-hidden="true"></div>
                             <div class="combo-savings-badge">
                                 <span class="badge badge-gold">Save 25%</span>
@@ -1564,7 +1460,7 @@
                             <i class="fa-solid fa-award"></i>
                         </div>
                         <h4>Halal Certified</h4>
-                        <p>100% Zabiha Halal poultry and lamb sourced from certified local farms, stored and prepared in strictly segregated kitchen stations.</p>
+                        <p>100% Zabiha Halal poultry and lamb sourced from certified farms, prepared in strictly segregated stations.</p>
                     </div>
 
                     <div class="dietary-card fade-up">
@@ -1572,7 +1468,7 @@
                             <i class="fa-solid fa-wheat-awn"></i>
                         </div>
                         <h4>Gluten-Free Options</h4>
-                        <p>All our regional biryanis, salan, and raitas are naturally gluten-free—crafted purely with aged rice, whole spices, and herbs.</p>
+                        <p>All regional biryanis, salan, and raitas are naturally gluten-free, made with aged rice, spices, and herbs.</p>
                     </div>
 
                     <div class="dietary-card fade-up">
@@ -1580,7 +1476,7 @@
                             <i class="fa-solid fa-leaf"></i>
                         </div>
                         <h4>Vegan Biryanis</h4>
-                        <p>Vegetable and jackfruit biryanis can be steamed in cold-pressed sunflower oil instead of ghee, paired with dairy-free chutneys.</p>
+                        <p>Our vegetable and jackfruit biryanis can be steamed in sunflower oil without ghee, with dairy-free chutneys.</p>
                     </div>
 
                     <div class="dietary-card fade-up">
@@ -1588,7 +1484,7 @@
                             <i class="fa-solid fa-circle-check"></i>
                         </div>
                         <h4>Nut-Free Available</h4>
-                        <p>Cashew, almond, and peanut garnishes—including salan pairings—can be omitted with sanitized utensils upon allergy request.</p>
+                        <p>All cashew, almond, and peanut garnishes or salan can be omitted using sanitized utensils upon request.</p>
                     </div>
                 </div>
             </div>
@@ -1662,6 +1558,28 @@
                         <div class="faq-answer">
                             <p>The Royal Nizam's 24-Hour Dum Handi is released in limited evening batches, so we recommend ordering early or reserving ahead on weekends. Family Banquets are prepared fresh to order in 30–35 minutes; for gatherings of 10 or more guests, please visit our <a href="party-orders.html" style="color: var(--primary); font-weight: 600;">Party Orders</a> page.</p>
                         </div>
+                    </div>
+                </div>
+
+                <div class="faq-cta-bar fade-up">
+                    <div class="faq-cta-copy">
+                        <div class="faq-cta-icon" aria-hidden="true">
+                            <i class="fa-solid fa-utensils"></i>
+                        </div>
+                        <div>
+                            <h4>Still Have Menu Questions?</h4>
+                            <p>Ask our chefs about spice &amp; allergy prep, or plan handis for a gathering.</p>
+                        </div>
+                    </div>
+                    <div class="faq-cta-actions">
+                        <a href="contact.html" class="btn btn-primary btn-sm">
+                            <i class="fa-solid fa-comments"></i>
+                            <span>Contact Kitchen</span>
+                        </a>
+                        <a href="party-orders.html" class="btn btn-secondary btn-sm">
+                            <i class="fa-solid fa-bag-shopping"></i>
+                            <span>Party Orders</span>
+                        </a>
                     </div>
                 </div>
             </div>

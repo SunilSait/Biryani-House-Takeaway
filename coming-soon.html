@@ -28,14 +28,14 @@
         .cs-bg-pattern {
             position: absolute;
             inset: 0;
-            opacity: 0.045;
-            background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23B91C1C' stroke-width='1.2'%3E%3Cpath d='M40 8 L48 24 L64 16 L56 32 L72 40 L56 48 L64 64 L48 56 L40 72 L32 56 L16 64 L24 48 L8 40 L24 32 L16 16 L32 24 Z'/%3E%3Ccircle cx='40' cy='40' r='7'/%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.05;
+            background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%239A5B0A' stroke-width='1.2'%3E%3Cpath d='M40 8 L48 24 L64 16 L56 32 L72 40 L56 48 L64 64 L48 56 L40 72 L32 56 L16 64 L24 48 L8 40 L24 32 L16 16 L32 24 Z'/%3E%3Ccircle cx='40' cy='40' r='7'/%3E%3C/g%3E%3C/svg%3E");
             background-size: 80px 80px;
         }
 
         html.dark .cs-bg-pattern {
             opacity: 0.06;
-            background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23F59E0B' stroke-width='1.2'%3E%3Cpath d='M40 8 L48 24 L64 16 L56 32 L72 40 L56 48 L64 64 L48 56 L40 72 L32 56 L16 64 L24 48 L8 40 L24 32 L16 16 L32 24 Z'/%3E%3Ccircle cx='40' cy='40' r='7'/%3E%3C/g%3E%3C/svg%3E");
+            background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23FBBF24' stroke-width='1.2'%3E%3Cpath d='M40 8 L48 24 L64 16 L56 32 L72 40 L56 48 L64 64 L48 56 L40 72 L32 56 L16 64 L24 48 L8 40 L24 32 L16 16 L32 24 Z'/%3E%3Ccircle cx='40' cy='40' r='7'/%3E%3C/g%3E%3C/svg%3E");
         }
 
         .cs-bg-glow {
@@ -94,25 +94,6 @@
             background: linear-gradient(90deg, var(--primary), var(--accent), var(--primary));
         }
 
-        .fullscreen-card .auth-top-actions {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            z-index: 50;
-            background: var(--bg-glass);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            padding: 6px;
-            border-radius: var(--radius-full);
-            border: 1px solid var(--border-card);
-            box-shadow: var(--shadow-sm);
-        }
-
-        [dir="rtl"] .fullscreen-card .auth-top-actions {
-            right: auto;
-            left: 20px;
-        }
-
         .fullscreen-card .auth-logo {
             margin-bottom: 22px;
             transition: transform var(--transition-fast);
@@ -120,14 +101,6 @@
 
         .fullscreen-card .auth-logo:hover {
             transform: translateY(-2px);
-        }
-
-        .fullscreen-card .nav-logo-text {
-            text-align: left;
-        }
-
-        [dir="rtl"] .fullscreen-card .nav-logo-text {
-            text-align: right;
         }
 
         .cs-title {
@@ -344,18 +317,16 @@
 
             .cs-preview-grid {
                 grid-template-columns: 1fr;
-                gap: 10px;
+                gap: 12px;
+                max-width: 360px;
+                margin: 0 auto 32px;
             }
 
             .cs-preview-item {
                 display: grid;
                 grid-template-columns: 96px 1fr;
                 align-items: center;
-                text-align: left;
-            }
-
-            [dir="rtl"] .cs-preview-item {
-                text-align: right;
+                text-align: start;
             }
 
             .cs-preview-thumb {
@@ -386,16 +357,6 @@
                 right: 20px;
             }
 
-            .fullscreen-card .auth-top-actions {
-                top: 12px;
-                right: 12px;
-            }
-
-            [dir="rtl"] .fullscreen-card .auth-top-actions {
-                right: auto;
-                left: 12px;
-            }
-
             .cs-newsletter {
                 padding: 18px 14px;
             }
@@ -414,45 +375,20 @@
         <div class="cs-bg-glow cs-glow-gold"></div>
     </div>
 
-    <main class="fullscreen-card fade-up">
-        <!-- Fixed Top-Right RTL & Dark Mode Toggles -->
-        <div class="auth-top-actions">
-            <button type="button" onclick="toggleDir(event)" class="nav-icon-btn" title="Switch to RTL" aria-label="Toggle text direction">
-                <span class="dir-icon-wrap"><i class="fa-solid fa-right-left"></i></span>
-            </button>
-            <button type="button" onclick="toggleTheme(event)" class="nav-icon-btn" title="Toggle Theme" aria-label="Toggle dark mode">
-                <span class="theme-icon-wrap"><i class="fa-solid fa-moon"></i></span>
-            </button>
-        </div>
+    <!-- Fixed Top-Right RTL & Dark Mode Toggles -->
+    <div class="auth-top-actions">
+        <button type="button" onclick="toggleDir(event)" class="nav-icon-btn" title="Switch to RTL" aria-label="Toggle text direction">
+            <span class="dir-icon-wrap"><i class="fa-solid fa-right-left"></i></span>
+        </button>
+        <button type="button" onclick="toggleTheme(event)" class="nav-icon-btn" title="Toggle Theme" aria-label="Toggle dark mode">
+            <span class="theme-icon-wrap"><i class="fa-solid fa-moon"></i></span>
+        </button>
+    </div>
 
+    <main class="fullscreen-card fade-up">
         <!-- Brand Logo (Redirects to index.html) -->
-        <a href="index.html" class="auth-logo" aria-label="Biryani House &amp; Takeaway Home">
-            <svg width="44" height="44" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <defs>
-                    <linearGradient id="bh-bg" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#C2410C"/>
-                        <stop offset="50%" stop-color="#B91C1C"/>
-                        <stop offset="100%" stop-color="#7C2D12"/>
-                    </linearGradient>
-                    <linearGradient id="bh-gold" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#FDE68A"/>
-                        <stop offset="50%" stop-color="#F59E0B"/>
-                        <stop offset="100%" stop-color="#D97706"/>
-                    </linearGradient>
-                    <filter id="bh-shadow" x="-10%" y="-10%" width="120%" height="120%">
-                        <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000" flood-opacity="0.3"/>
-                    </filter>
-                </defs>
-                <path d="M50 6 C72 6 88 18 90 36 C92 56 78 78 50 94 C22 78 8 56 10 36 C12 18 28 6 50 6Z" fill="url(#bh-bg)" filter="url(#bh-shadow)"/>
-                <path d="M50 12 C68 12 82 22 84 37 C86 54 74 72 50 86 C26 72 14 54 16 37 C18 22 32 12 50 12Z" stroke="url(#bh-gold)" stroke-width="1.5" fill="none" opacity="0.7"/>
-                <ellipse cx="50" cy="58" rx="22" ry="8" fill="url(#bh-gold)" opacity="0.9"/>
-                <path d="M28 55 Q28 38 50 34 Q72 38 72 55" fill="url(#bh-gold)" opacity="0.85"/>
-                <ellipse cx="50" cy="55" rx="22" ry="6" fill="#7C2D12" opacity="0.3"/>
-                <ellipse cx="50" cy="32" rx="6" ry="3" fill="url(#bh-gold)"/>
-                <path d="M38 28 Q36 20 40 14" stroke="#FFF" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.7"/>
-                <path d="M50 26 Q48 16 52 10" stroke="#FFF" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.8"/>
-                <path d="M62 28 Q64 20 60 14" stroke="#FFF" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.7"/>
-            </svg>
+        <a href="index.html" class="nav-logo auth-logo" aria-label="Biryani House &amp; Takeaway Home">
+            <span class="brand-logo-slot" data-logo-slot aria-hidden="true"></span>
             <div class="nav-logo-text">
                 <span class="brand-top">BIRYANI</span>
                 <span class="brand-bottom">House</span>
@@ -494,23 +430,23 @@
         <section aria-label="Upcoming highlights">
             <div class="cs-preview-grid stagger">
                 <div class="cs-preview-item fade-up">
-                    <img src="assets/images/placeholders/coming-soon-01-authentic-hyderabadi-dum-biryani-garnish.svg" alt="Authentic Hyderabadi Dum Biryani garnished with saffron and crispy onions" class="cs-preview-thumb" loading="lazy">
+                    <img src="assets/images/generated/coming-soon-dum-handi.jpg" alt="Authentic Hyderabadi Dum Biryani garnished with saffron and crispy onions" class="cs-preview-thumb" loading="lazy">
                     <div class="cs-preview-caption">
-                        <div class="cs-preview-title">Dum-Sealed Handis</div>
-                        <div class="cs-preview-sub">Slow-cooked over charcoal</div>
+                        <div class="cs-preview-title">Dum Handis</div>
+                        <div class="cs-preview-sub">Slow-cooked over warm charcoal</div>
                     </div>
                 </div>
                 <div class="cs-preview-item fade-up">
-                    <img src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=400&h=260&fit=crop" alt="Whole aromatic Indian spices including cardamom, cloves, and star anise" class="cs-preview-thumb" loading="lazy">
+                    <img src="assets/images/generated/heritage-whole-spices.jpg" alt="Whole aromatic Indian spices including cardamom, cloves, and star anise" class="cs-preview-thumb" loading="lazy">
                     <div class="cs-preview-caption">
-                        <div class="cs-preview-title">24 Heritage Spices</div>
-                        <div class="cs-preview-sub">Freshly roasted in-house</div>
+                        <div class="cs-preview-title">24 Spices</div>
+                        <div class="cs-preview-sub">Freshly roasted in-house daily</div>
                     </div>
                 </div>
                 <div class="cs-preview-item fade-up">
-                    <img src="assets/images/placeholders/coming-soon-02-royal-saffron-basmati-biryani-served-war.svg" alt="Royal saffron basmati biryani served warm for takeaway" class="cs-preview-thumb" loading="lazy">
+                    <img src="assets/images/generated/coming-soon-seasonal-menu.jpg" alt="Royal saffron basmati biryani served warm for takeaway" class="cs-preview-thumb" loading="lazy">
                     <div class="cs-preview-caption">
-                        <div class="cs-preview-title">New Seasonal Menu</div>
+                        <div class="cs-preview-title">Seasonal Menu</div>
                         <div class="cs-preview-sub">Crafted for dine-in &amp; takeaway</div>
                     </div>
                 </div>

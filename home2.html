@@ -32,9 +32,21 @@
         .hero2-section {
             position: relative;
             overflow: hidden;
-            padding: 72px 0 92px;
+            padding: 56px 0 68px;
             background: linear-gradient(155deg, var(--bg-section-alt) 0%, var(--bg-main) 62%, var(--bg-section-alt) 100%);
             border-bottom: 1px solid var(--border-light);
+        }
+
+        .hero2-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(rgba(154, 91, 10, 0.14) 1px, transparent 1px);
+            background-size: 26px 26px;
+            mask-image: radial-gradient(ellipse at 70% 45%, rgba(0, 0, 0, 0.65) 0%, transparent 72%);
+            -webkit-mask-image: radial-gradient(ellipse at 70% 45%, rgba(0, 0, 0, 0.65) 0%, transparent 72%);
+            pointer-events: none;
+            z-index: 0;
         }
 
         .hero2-section .container {
@@ -44,8 +56,8 @@
 
         .hero2-grid {
             display: grid;
-            grid-template-columns: 1.05fr 0.95fr;
-            gap: 56px;
+            grid-template-columns: 0.96fr 1.04fr;
+            gap: 44px;
             align-items: center;
         }
 
@@ -68,30 +80,56 @@
             letter-spacing: 2px;
             text-transform: uppercase;
             color: var(--primary);
-            margin-bottom: 22px;
+            margin-bottom: 18px;
             box-shadow: var(--shadow-sm);
         }
 
+        html.dark .hero2-kicker {
+            color: var(--primary-light);
+        }
+
         .hero2-title {
-            font-size: clamp(2.45rem, 4.8vw, 3.85rem);
+            font-size: clamp(2.35rem, 4.5vw, 3.65rem);
             font-weight: 600;
             line-height: 1.12;
             letter-spacing: -0.015em;
-            margin-bottom: 22px;
+            margin-bottom: 18px;
         }
 
         .hero2-title em {
+            position: relative;
             font-style: italic;
             font-weight: 600;
             color: var(--primary);
+            display: inline-block;
+        }
+
+        html.dark .hero2-title em {
+            color: var(--primary-light);
+        }
+
+        .hero2-title em::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 3px;
+            height: 3px;
+            border-radius: var(--radius-full);
+            background: linear-gradient(90deg, var(--accent-light), var(--primary), transparent);
+            opacity: 0.75;
+        }
+
+        [dir="rtl"] .hero2-title em::after {
+            background: linear-gradient(270deg, var(--accent-light), var(--primary), transparent);
         }
 
         .hero2-lead {
-            font-size: 1.05rem;
-            line-height: 1.75;
+            font-size: 1.02rem;
+            line-height: 1.72;
             color: var(--text-secondary);
-            max-width: 520px;
-            margin-bottom: 32px;
+            max-width: 500px;
+            margin-bottom: 28px;
         }
 
         .hero2-actions {
@@ -99,17 +137,17 @@
             flex-wrap: wrap;
             align-items: center;
             gap: 14px;
-            margin-bottom: 36px;
+            margin-bottom: 30px;
         }
 
         .hero2-meta-row {
             display: grid;
             grid-template-columns: repeat(3, auto);
-            gap: 28px;
-            padding-top: 26px;
+            gap: 24px;
+            padding-top: 22px;
             border-top: 1px solid var(--border-card);
             width: 100%;
-            max-width: 520px;
+            max-width: 500px;
         }
 
         .hero2-meta-item {
@@ -120,7 +158,7 @@
 
         .hero2-meta-value {
             font-family: var(--font-heading);
-            font-size: 1.25rem;
+            font-size: 1.22rem;
             font-weight: 600;
             color: var(--text-primary);
             display: inline-flex;
@@ -133,124 +171,276 @@
             color: var(--primary);
         }
 
+        html.dark .hero2-meta-value i {
+            color: var(--primary-light);
+        }
+
         .hero2-meta-label {
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             color: var(--text-muted);
             text-transform: uppercase;
             letter-spacing: 1px;
         }
 
-        /* Overlapping Stacked Biryani Card Arrangement */
-        .hero2-collage {
+        /* Mughal Arch Spotlight Stage & Orbital Halo */
+        .hero2-stage-wrap {
             position: relative;
-            height: 540px;
             width: 100%;
-            max-width: 520px;
+            max-width: 440px;
             margin: 0 auto;
         }
 
-        .hero2-stack-card {
+        .hero2-orbit-ring {
             position: absolute;
-            border-radius: var(--radius-xl);
-            overflow: hidden;
-            border: 4px solid var(--bg-card);
-            box-shadow: var(--shadow-xl);
-            background: var(--bg-card);
-            transition: transform var(--transition-slow), box-shadow var(--transition-slow);
+            width: 430px;
+            height: 430px;
+            top: -18px;
+            left: 50%;
+            margin-left: -215px;
+            border-radius: 50%;
+            border: 1.5px dashed rgba(202, 138, 4, 0.35);
+            box-shadow: 0 0 60px rgba(154, 91, 10, 0.14);
+            pointer-events: none;
+            z-index: 0;
+            animation: hero2-orbit 32s linear infinite;
         }
 
-        .hero2-stack-card img {
+        .hero2-orbit-ring::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: 50%;
+            width: 9px;
+            height: 9px;
+            margin-left: -4.5px;
+            border-radius: 50%;
+            background: var(--accent-light);
+            box-shadow: 0 0 12px var(--accent-light);
+        }
+
+        @keyframes hero2-orbit {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .hero2-arch {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 390px;
+            height: 395px;
+            margin: 0 auto;
+            border-radius: 195px 195px 24px 24px;
+            overflow: hidden;
+            border: 2px solid rgba(202, 138, 4, 0.48);
+            box-shadow:
+                0 26px 56px -12px rgba(0, 0, 0, 0.44),
+                0 0 0 6px rgba(154, 91, 10, 0.10);
+            background: var(--secondary-dark);
+        }
+
+        .hero2-slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 0;
+            transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .hero2-slide.is-active {
+            opacity: 1;
+            pointer-events: auto;
+            z-index: 2;
+        }
+
+        .hero2-slide img {
             width: 100%;
             height: 100%;
             object-fit: cover;
+            object-position: center;
+            display: block;
+            transform: scale(1.08);
+            transition: transform 4.8s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        .hero2-stack-main {
-            width: 72%;
-            height: 410px;
-            top: 64px;
-            left: 14%;
-            z-index: 3;
+        .hero2-slide.is-active img {
+            transform: scale(1);
         }
 
-        .hero2-stack-top {
-            width: 48%;
-            height: 225px;
-            top: 0;
-            right: 0;
-            z-index: 2;
-            transform: rotate(3deg);
-        }
-
-        .hero2-stack-bottom {
-            width: 48%;
-            height: 215px;
-            bottom: 0;
-            left: 0;
-            z-index: 4;
-            transform: rotate(-3deg);
-        }
-
-        .hero2-collage:hover .hero2-stack-main {
-            transform: translateY(-6px);
-        }
-
-        .hero2-collage:hover .hero2-stack-top {
-            transform: rotate(5deg) translate(6px, -6px);
-        }
-
-        .hero2-collage:hover .hero2-stack-bottom {
-            transform: rotate(-5deg) translate(-6px, 4px);
-        }
-
-        .hero2-card-tag {
+        .hero2-slide-scrim {
             position: absolute;
-            left: 14px;
-            right: 14px;
-            bottom: 14px;
-            padding: 10px 14px;
-            border-radius: var(--radius-md);
-            background: var(--bg-glass);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border: 1px solid var(--border-light);
+            inset: 0;
+            background: linear-gradient(
+                180deg,
+                rgba(15, 11, 7, 0.08) 0%,
+                rgba(15, 11, 7, 0.16) 48%,
+                rgba(15, 11, 7, 0.88) 100%
+            );
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .hero2-arch-plaque {
+            position: absolute;
+            left: 16px;
+            right: 16px;
+            bottom: 16px;
+            z-index: 2;
+            padding: 12px 16px;
+            border-radius: var(--radius-lg);
+            background: rgba(15, 11, 7, 0.78);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(253, 230, 138, 0.24);
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 10px;
+            gap: 12px;
+            transform: translateY(10px);
+            opacity: 0;
+            transition: opacity 0.45s ease 0.12s, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
         }
 
-        .hero2-card-tag strong {
+        .hero2-slide.is-active .hero2-arch-plaque {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .hero2-arch-plaque strong {
             font-family: var(--font-heading);
-            font-size: 0.92rem;
+            font-size: 1rem;
             font-weight: 600;
-            color: var(--text-primary);
+            color: #FFFFFF;
             display: block;
+            line-height: 1.25;
         }
 
-        .hero2-card-tag span {
-            font-size: 0.74rem;
-            color: var(--text-secondary);
+        .hero2-arch-plaque span:not(.hero2-arch-price) {
+            font-size: 0.76rem;
+            color: #D6D3D1;
         }
 
-        .hero2-card-price {
+        .hero2-arch-price {
             font-family: var(--font-heading);
             font-weight: 600;
-            font-size: 0.95rem;
-            color: var(--primary);
+            font-size: 1.05rem;
+            color: #FDE68A;
             white-space: nowrap;
         }
 
-        [dir="rtl"] .hero2-stack-top {
-            right: auto;
-            left: 0;
-            transform: rotate(-3deg);
+        .hero2-dock {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 16px;
         }
 
-        [dir="rtl"] .hero2-stack-bottom {
-            left: auto;
+        .hero2-dock-btn {
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 3px;
+            padding: 10px 12px;
+            border-radius: var(--radius-md);
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            cursor: pointer;
+            text-align: start;
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+        }
+
+        .hero2-dock-btn::after {
+            content: '';
+            position: absolute;
+            left: 0;
             right: 0;
-            transform: rotate(3deg);
+            bottom: 0;
+            height: 2.5px;
+            background: linear-gradient(90deg, var(--primary), var(--accent-light));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.35s ease;
+        }
+
+        [dir="rtl"] .hero2-dock-btn::after {
+            transform-origin: right;
+        }
+
+        .hero2-dock-btn:hover {
+            transform: translateY(-2px);
+            border-color: var(--primary);
+        }
+
+        .hero2-dock-btn.is-active {
+            border-color: var(--primary);
+            box-shadow: 0 8px 22px -6px rgba(154, 91, 10, 0.28);
+            background: var(--bg-card);
+        }
+
+        .hero2-dock-btn.is-active::after {
+            transform: scaleX(1);
+        }
+
+        .hero2-dock-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            gap: 6px;
+        }
+
+        .hero2-dock-num {
+            font-family: var(--font-heading);
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .hero2-dock-btn.is-active .hero2-dock-num {
+            color: var(--primary);
+        }
+
+        html.dark .hero2-dock-btn.is-active .hero2-dock-num {
+            color: var(--primary-light);
+        }
+
+        .hero2-dock-price {
+            font-family: var(--font-heading);
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        html.dark .hero2-dock-price {
+            color: var(--primary-light);
+        }
+
+        .hero2-dock-name {
+            font-family: var(--font-heading);
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            line-height: 1.25;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            width: 100%;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .hero2-orbit-ring {
+                animation: none;
+            }
+            .hero2-slide img {
+                transition: none;
+                transform: none;
+            }
         }
 
         /* ─── 2. FEATURED COLLECTION (60/40 EDITORIAL TABS) ──────────────────── */
@@ -609,7 +799,7 @@
             color: var(--border-color);
         }
 
-        /* ─── 5. EXPERIENCE SECTION (SPLIT DIAGONAL CLIP-PATH) ─────────────────── */
+        /* ─── 5. EXPERIENCE SECTION (LAYERED GALLERY FRAME) ─────────────────────── */
         .experience-split {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -620,21 +810,80 @@
         .experience-media-diagonal {
             position: relative;
             height: 490px;
-            border-radius: var(--radius-xl);
+        }
+
+        .experience-media-frame {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            height: 100%;
+            border-radius: 72px 18px 72px 18px;
             overflow: hidden;
+            border: 1.5px solid rgba(253, 230, 138, 0.32);
             box-shadow: var(--shadow-xl);
+            background: var(--secondary-dark);
+        }
+
+        [dir="rtl"] .experience-media-frame {
+            border-radius: 18px 72px 18px 72px;
+        }
+
+        .experience-media-frame::after {
+            content: '';
+            position: absolute;
+            inset: 12px;
+            border-radius: 60px 10px 60px 10px;
+            border: 1px solid rgba(253, 230, 138, 0.32);
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        [dir="rtl"] .experience-media-frame::after {
+            border-radius: 10px 60px 10px 60px;
+        }
+
+        .experience-media-frame::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(15, 11, 7, 0.04) 55%, rgba(15, 11, 7, 0.72) 100%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .experience-media-seal {
+            position: absolute;
+            bottom: 24px;
+            inset-inline-start: 24px;
+            z-index: 3;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 15px;
+            border-radius: var(--radius-full);
+            background: rgba(15, 11, 7, 0.84);
+            border: 1px solid rgba(253, 230, 138, 0.38);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.42);
+            color: #FAFAF9;
+            font-size: 0.76rem;
+            font-weight: 600;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+        }
+
+        .experience-media-seal i {
+            color: #FBBF24;
+            font-size: 0.85rem;
         }
 
         .experience-media-diagonal img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            clip-path: polygon(0 0, 100% 0, 86% 100%, 0% 100%);
+            display: block;
             transition: transform var(--transition-slow);
-        }
-
-        [dir="rtl"] .experience-media-diagonal img {
-            clip-path: polygon(0 0, 100% 0, 100% 100%, 14% 100%);
         }
 
         .experience-media-diagonal:hover img {
@@ -654,7 +903,7 @@
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 16px;
-            margin: 28px 0 32px;
+            margin: 16px 0 28px;
         }
 
         .experience-point {
@@ -696,8 +945,8 @@
             padding: 64px 0;
             background-color: var(--secondary);
             background-image:
-                radial-gradient(circle at 18% 50%, rgba(185, 28, 28, 0.24) 0%, transparent 45%),
-                radial-gradient(circle at 82% 50%, rgba(217, 119, 6, 0.16) 0%, transparent 45%),
+                radial-gradient(circle at 18% 50%, rgba(154, 91, 10, 0.28) 0%, transparent 45%),
+                radial-gradient(circle at 82% 50%, rgba(217, 119, 6, 0.18) 0%, transparent 45%),
                 repeating-linear-gradient(
                     45deg,
                     rgba(255, 255, 255, 0.025) 0px,
@@ -711,7 +960,7 @@
         }
 
         html.dark .stats-ribbon {
-            background-color: #141110;
+            background-color: #130E08;
         }
 
         .stats-ribbon-grid {
@@ -744,7 +993,7 @@
 
         .stat-ribbon-icon {
             font-size: 1.15rem;
-            color: #F59E0B;
+            color: var(--accent-light);
             margin-bottom: 10px;
         }
 
@@ -948,7 +1197,7 @@
             width: 44px;
             height: 44px;
             border-radius: var(--radius-full);
-            background: rgba(185, 28, 28, 0.1);
+            background: rgba(154, 91, 10, 0.1);
             color: var(--primary);
             display: flex;
             align-items: center;
@@ -1171,10 +1420,14 @@
         .reserve-form-grid {
             width: 100%;
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 16px;
+            grid-template-columns: 1.15fr 1fr 0.95fr;
+            gap: 14px;
             margin: 26px 0 24px;
             text-align: left;
+        }
+
+        .reserve-form-grid .form-input {
+            padding-inline-start: 14px;
         }
 
         [dir="rtl"] .reserve-form-grid {
@@ -1187,8 +1440,8 @@
             margin-top: 18px;
             padding: 14px 18px;
             border-radius: var(--radius-md);
-            background: rgba(185, 28, 28, 0.08);
-            border: 1px solid rgba(185, 28, 28, 0.25);
+            background: rgba(154, 91, 10, 0.08);
+            border: 1px solid rgba(154, 91, 10, 0.25);
             color: var(--text-primary);
             font-size: 0.88rem;
             font-weight: 500;
@@ -1203,6 +1456,128 @@
 
         .reserve-status i {
             color: var(--primary);
+        }
+
+        /* ─── 11. ARTISANAL PAIRINGS & ZERO-PROOF ELIXIRS ─────────────────────── */
+        .pairings-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+        }
+
+        .pairing-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-lg);
+            padding: 26px 22px;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            box-shadow: var(--shadow-card);
+            transition: all var(--transition-base);
+        }
+
+        .pairing-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--primary);
+            box-shadow: var(--shadow-card-hover);
+        }
+
+        .pairing-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+        }
+
+        .pairing-num {
+            font-family: var(--font-heading);
+            font-size: 1.55rem;
+            font-weight: 700;
+            color: var(--primary);
+            opacity: 0.45;
+            line-height: 1;
+        }
+
+        html.dark .pairing-num {
+            color: var(--primary-light);
+            opacity: 0.65;
+        }
+
+        .pairing-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: var(--radius-full);
+            background: rgba(154, 91, 10, 0.09);
+            border: 1px solid rgba(154, 91, 10, 0.22);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+
+        html.dark .pairing-icon {
+            background: rgba(251, 191, 36, 0.12);
+            border-color: rgba(251, 191, 36, 0.28);
+            color: var(--primary-light);
+        }
+
+        .pairing-tag {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        html.dark .pairing-tag {
+            color: var(--primary-light);
+        }
+
+        .pairing-title {
+            font-family: var(--font-heading);
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--text-primary);
+        }
+
+        .pairing-desc {
+            font-size: 0.87rem;
+            color: var(--text-secondary);
+            line-height: 1.65;
+            flex: 1;
+            margin-bottom: 18px;
+        }
+
+        .pairing-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding-top: 14px;
+            border-top: 1px dashed var(--border-color);
+            margin-top: auto;
+        }
+
+        .pairing-note {
+            font-size: 0.78rem;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        .pairing-price {
+            font-family: var(--font-heading);
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        html.dark .pairing-price {
+            color: var(--primary-light);
         }
 
         /* ─── RESPONSIVE RULES (1024px, 768px, 360px) ─────────────────────────── */
@@ -1261,11 +1636,6 @@
                 height: 380px;
             }
 
-            .experience-media-diagonal img,
-            [dir="rtl"] .experience-media-diagonal img {
-                clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
-            }
-
             .stats-ribbon-grid {
                 grid-template-columns: repeat(2, 1fr);
                 gap: 28px;
@@ -1309,25 +1679,32 @@
             .reserve-visual {
                 min-height: 280px;
             }
+
+            .pairings-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
         }
 
         @media (max-width: 768px) {
-            .hero2-collage {
-                height: 410px;
-                max-width: 380px;
+            .hero2-orbit-ring {
+                width: 340px;
+                height: 340px;
+                top: 0;
+                margin-left: -170px;
             }
 
-            .hero2-stack-main {
-                height: 310px;
-                top: 48px;
+            .hero2-arch {
+                max-width: 330px;
+                height: 340px;
+                border-radius: 165px 165px 20px 20px;
             }
 
-            .hero2-stack-top {
-                height: 170px;
+            .hero2-dock {
+                gap: 8px;
             }
 
-            .hero2-stack-bottom {
-                height: 160px;
+            .hero2-dock-btn {
+                padding: 9px 10px;
             }
 
             .hero2-meta-row {
@@ -1387,42 +1764,48 @@
             .reserve-form-grid {
                 grid-template-columns: 1fr;
             }
+
+            .pairings-grid {
+                grid-template-columns: 1fr;
+            }
         }
 
         @media (max-width: 360px) {
-            .hero2-collage {
-                height: 340px;
-            }
-
-            .hero2-stack-main {
-                width: 80%;
-                left: 10%;
-                height: 260px;
-            }
-
-            .hero2-stack-top,
-            .hero2-stack-bottom {
-                width: 52%;
-                height: 135px;
-            }
-
-            .hero2-card-tag {
-                padding: 6px 8px;
-                left: 8px;
-                right: 8px;
-                bottom: 8px;
-            }
-
-            .hero2-card-tag strong {
-                font-size: 0.78rem;
-            }
-
-            .hero2-card-tag span:not(.hero2-card-price) {
+            .hero2-orbit-ring {
                 display: none;
             }
 
-            .hero2-card-price {
-                font-size: 0.8rem;
+            .hero2-arch {
+                max-width: 290px;
+                height: 300px;
+                border-radius: 145px 145px 18px 18px;
+            }
+
+            .hero2-arch-plaque {
+                padding: 9px 11px;
+                left: 10px;
+                right: 10px;
+                bottom: 10px;
+            }
+
+            .hero2-arch-plaque strong {
+                font-size: 0.86rem;
+            }
+
+            .hero2-arch-plaque span:not(.hero2-arch-price) {
+                display: none;
+            }
+
+            .hero2-dock {
+                gap: 6px;
+            }
+
+            .hero2-dock-btn {
+                padding: 8px;
+            }
+
+            .hero2-dock-name {
+                font-size: 0.76rem;
             }
 
             .featured-tab-btn {
@@ -1500,38 +1883,70 @@
                         </div>
                     </div>
 
-                    <div class="hero2-collage scale-in" aria-label="Signature biryani showcase">
-                        <div class="hero2-stack-card hero2-stack-top">
-                            <img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=600&h=750&fit=crop" alt="Awadhi Zafrani Chicken Biryani garnished with saffron strands">
-                            <div class="hero2-card-tag">
-                                <div>
-                                    <strong>Awadhi Zafrani</strong>
-                                    <span>Kewra &amp; Saffron</span>
+                    <div class="hero2-stage-wrap scale-in" aria-label="Signature biryani spotlight">
+                        <div class="hero2-orbit-ring" aria-hidden="true"></div>
+                        <div class="hero2-arch">
+                            <div class="hero2-slide" data-hero2-slide="0">
+                                <img src="assets/images/generated/home2-awadhi-zafrani.jpg" alt="Awadhi Zafrani Chicken Biryani garnished with saffron strands">
+                                <div class="hero2-slide-scrim" aria-hidden="true"></div>
+                                <div class="hero2-arch-plaque">
+                                    <div>
+                                        <strong>Awadhi Zafrani</strong>
+                                        <span>Kewra &amp; Saffron</span>
+                                    </div>
+                                    <span class="hero2-arch-price">$17.50</span>
                                 </div>
-                                <span class="hero2-card-price">$17.50</span>
+                            </div>
+
+                            <div class="hero2-slide is-active" data-hero2-slide="1">
+                                <img src="assets/images/generated/home2-kachchi-handi.jpg" alt="Royal Hyderabadi Mutton Dum Biryani served in traditional brass handi">
+                                <div class="hero2-slide-scrim" aria-hidden="true"></div>
+                                <div class="hero2-arch-plaque">
+                                    <div>
+                                        <strong>Hyderabadi Kachchi Dum</strong>
+                                        <span>24-Month Aged Basmati &amp; Goat</span>
+                                    </div>
+                                    <span class="hero2-arch-price">$19.95</span>
+                                </div>
+                            </div>
+
+                            <div class="hero2-slide" data-hero2-slide="2">
+                                <img src="assets/images/generated/home2-subz-shahi.jpg" alt="Smoked Subz Tarkari Dum Biryani with crispy caramelized onions">
+                                <div class="hero2-slide-scrim" aria-hidden="true"></div>
+                                <div class="hero2-arch-plaque">
+                                    <div>
+                                        <strong>Subz Shahi Handi</strong>
+                                        <span>Charred Paneer &amp; Mint</span>
+                                    </div>
+                                    <span class="hero2-arch-price">$15.50</span>
+                                </div>
                             </div>
                         </div>
 
-                        <div class="hero2-stack-card hero2-stack-main">
-                            <img src="https://images.unsplash.com/photo-1728910156510-77488f19b152?w=800&h=1000&fit=crop" alt="Royal Hyderabadi Mutton Dum Biryani served in traditional brass handi">
-                            <div class="hero2-card-tag">
-                                <div>
-                                    <strong>Hyderabadi Kachchi Dum</strong>
-                                    <span>24-Month Aged Basmati &amp; Goat</span>
-                                </div>
-                                <span class="hero2-card-price">$19.95</span>
-                            </div>
-                        </div>
+                        <div class="hero2-dock" role="tablist" aria-label="Choose signature biryani">
+                            <button type="button" class="hero2-dock-btn" role="tab" aria-selected="false" data-hero2-target="0">
+                                <span class="hero2-dock-top">
+                                    <span class="hero2-dock-num">01</span>
+                                    <span class="hero2-dock-price">$17.50</span>
+                                </span>
+                                <span class="hero2-dock-name">Awadhi Zafrani</span>
+                            </button>
 
-                        <div class="hero2-stack-card hero2-stack-bottom">
-                            <img src="https://images.unsplash.com/photo-1645177628172-a94c1f96e6db?w=600&h=750&fit=crop" alt="Smoked Subz Tarkari Dum Biryani with crispy caramelized onions">
-                            <div class="hero2-card-tag">
-                                <div>
-                                    <strong>Subz Shahi Handi</strong>
-                                    <span>Charred Paneer &amp; Mint</span>
-                                </div>
-                                <span class="hero2-card-price">$15.50</span>
-                            </div>
+                            <button type="button" class="hero2-dock-btn is-active" role="tab" aria-selected="true" data-hero2-target="1">
+                                <span class="hero2-dock-top">
+                                    <span class="hero2-dock-num">02</span>
+                                    <span class="hero2-dock-price">$19.95</span>
+                                </span>
+                                <span class="hero2-dock-name">Kachchi Dum</span>
+                            </button>
+
+                            <button type="button" class="hero2-dock-btn" role="tab" aria-selected="false" data-hero2-target="2">
+                                <span class="hero2-dock-top">
+                                    <span class="hero2-dock-num">03</span>
+                                    <span class="hero2-dock-price">$15.50</span>
+                                </span>
+                                <span class="hero2-dock-name">Subz Handi</span>
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -1567,7 +1982,7 @@
                 <!-- Panel 1 -->
                 <article class="featured-editorial-panel active" data-featured-panel="hyderabadi" role="tabpanel">
                     <div class="featured-media">
-                        <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=1000&h=720&fit=crop" alt="Hyderabadi Kachchi Gosht Dum Biryani served with mirchi ka salan">
+                        <img src="assets/images/generated/home2-featured-hyderabadi.jpg" alt="Hyderabadi Kachchi Gosht Dum Biryani served with mirchi ka salan">
                         <span class="featured-media-caption">
                             <i class="fa-solid fa-location-dot"></i> Deccan Royal Lineage
                         </span>
@@ -1598,7 +2013,7 @@
                 <!-- Panel 2 -->
                 <article class="featured-editorial-panel" data-featured-panel="awadhi" role="tabpanel">
                     <div class="featured-media">
-                        <img src="https://images.unsplash.com/photo-1596797038530-2c107229654b?w=1000&h=720&fit=crop" alt="Lucknowi Awadhi Murgh Biryani infused with rosewater and saffron">
+                        <img src="assets/images/generated/home2-featured-awadhi.jpg" alt="Lucknowi Awadhi Murgh Biryani infused with rosewater and saffron">
                         <span class="featured-media-caption">
                             <i class="fa-solid fa-location-dot"></i> Lucknow Nawabi Tradition
                         </span>
@@ -1629,7 +2044,7 @@
                 <!-- Panel 3 -->
                 <article class="featured-editorial-panel" data-featured-panel="malabar" role="tabpanel">
                     <div class="featured-media">
-                        <img src="https://images.unsplash.com/photo-1788604619692-120407b7207c?w=1000&h=720&fit=crop" alt="Malabar Coastal Tiger Prawn Biryani with curry leaves and cashews">
+                        <img src="assets/images/generated/home2-featured-malabar.jpg" alt="Malabar Coastal Tiger Prawn Biryani with curry leaves and cashews">
                         <span class="featured-media-caption">
                             <i class="fa-solid fa-location-dot"></i> Malabar Coast Heritage
                         </span>
@@ -1714,7 +2129,7 @@
                     <!-- Special 1 -->
                     <article class="card special-card fade-up">
                         <div class="special-img-wrap">
-                            <img src="assets/images/placeholders/home2-01-smoked-nalli-nihari-gosht-biryani-topped.svg" alt="Smoked Nalli Nihari Gosht Biryani topped with roasted bone marrow">
+                            <img src="assets/images/generated/home2-nalli-nihari.jpg" alt="Smoked Nalli Nihari Gosht Biryani topped with roasted bone marrow">
                             <span class="special-num-badge">01</span>
                         </div>
                         <div class="special-body">
@@ -1742,7 +2157,7 @@
                     <!-- Special 2 -->
                     <article class="card special-card offset-mid fade-up">
                         <div class="special-img-wrap">
-                            <img src="assets/images/placeholders/home2-02-charred-malai-paneer-and-saffron-subz-ha.svg" alt="Charred Malai Paneer and Saffron Subz Handi Biryani">
+                            <img src="assets/images/generated/home2-paneer-truffle-subz.jpg" alt="Charred Malai Paneer and Saffron Subz Handi Biryani">
                             <span class="special-num-badge">02</span>
                         </div>
                         <div class="special-body">
@@ -1770,7 +2185,7 @@
                     <!-- Special 3 -->
                     <article class="card special-card offset-end fade-up">
                         <div class="special-img-wrap">
-                            <img src="assets/images/placeholders/home2-03-old-delhi-purani-raan-biryani-with-crisp.svg" alt="Old Delhi Purani Raan Biryani with crispy fried onions and cashews">
+                            <img src="assets/images/generated/home2-purani-dilli-raan.jpg" alt="Old Delhi Purani Raan Biryani with crispy fried onions and cashews">
                             <span class="special-num-badge">03</span>
                         </div>
                         <div class="special-body">
@@ -1809,7 +2224,13 @@
             <div class="container">
                 <div class="experience-split">
                     <div class="experience-media-diagonal slide-left">
-                        <img src="https://images.unsplash.com/photo-1551632436-cbf8dd35adfa?w=1000&h=800&fit=crop" alt="Warm candlelit dining room at Biryani House featuring brass accents and intimate seating">
+                        <div class="experience-media-frame">
+                            <img src="assets/images/generated/home2-dining-experience.jpg" alt="Warm candlelit dining room at Biryani House featuring brass accents and intimate seating">
+                            <div class="experience-media-seal">
+                                <i class="fa-solid fa-fire-flame-curved" aria-hidden="true"></i>
+                                <span>Brass Lantern Dining</span>
+                            </div>
+                        </div>
                     </div>
 
                     <div class="experience-content slide-right">
@@ -1817,10 +2238,6 @@
                             <i class="fa-solid fa-champagne-glasses"></i>
                             THE DINING EXPERIENCE
                         </span>
-                        <h2 class="section-title">From Unsealed Brass Handis to Express Thermal Takeaway</h2>
-                        <p>
-                            Whether you settle beneath our warm brass lanterns for tableside dum-crust breaking or collect an insulated family pot on your drive home, every sensory detail is orchestrated to arrive fragrant and steaming.
-                        </p>
 
                         <div class="experience-list">
                             <div class="experience-point">
@@ -1905,7 +2322,7 @@
                             </h3>
                             <ul class="curated-list">
                                 <li class="curated-item">
-                                    <img class="curated-thumb" src="assets/images/placeholders/home2-04-kachchi-gosht-dum-biryani.svg" alt="Kachchi Gosht Dum Biryani">
+                                    <img class="curated-thumb" src="assets/images/generated/home2-curated-kachchi-gosht.jpg" alt="Kachchi Gosht Dum Biryani">
                                     <div class="curated-item-body">
                                         <div class="curated-item-top">
                                             <span class="curated-item-name">Kachchi Gosht Biryani</span>
@@ -1916,7 +2333,7 @@
                                     </div>
                                 </li>
                                 <li class="curated-item">
-                                    <img class="curated-thumb" src="assets/images/placeholders/home2-05-awadhi-murgh-dum-biryani.svg" alt="Awadhi Murgh Dum Biryani">
+                                    <img class="curated-thumb" src="assets/images/generated/home2-curated-awadhi-murgh.jpg" alt="Awadhi Murgh Dum Biryani">
                                     <div class="curated-item-body">
                                         <div class="curated-item-top">
                                             <span class="curated-item-name">Awadhi Murgh Biryani</span>
@@ -1927,7 +2344,7 @@
                                     </div>
                                 </li>
                                 <li class="curated-item">
-                                    <img class="curated-thumb" src="assets/images/placeholders/home2-06-chettinad-pepper-chicken-biryani.svg" alt="Chettinad Pepper Chicken Biryani">
+                                    <img class="curated-thumb" src="assets/images/generated/home2-curated-chettinad-pepper.jpg" alt="Chettinad Pepper Chicken Biryani">
                                     <div class="curated-item-body">
                                         <div class="curated-item-top">
                                             <span class="curated-item-name">Chettinad Pepper Chicken</span>
@@ -1938,7 +2355,7 @@
                                     </div>
                                 </li>
                                 <li class="curated-item">
-                                    <img class="curated-thumb" src="assets/images/placeholders/home2-07-kathal-and-smoked-cashew-biryani.svg" alt="Kathal and Smoked Cashew Biryani">
+                                    <img class="curated-thumb" src="assets/images/generated/home2-curated-kathal-cashew.jpg" alt="Kathal and Smoked Cashew Biryani">
                                     <div class="curated-item-body">
                                         <div class="curated-item-top">
                                             <span class="curated-item-name">Kathal &amp; Cashew Handi</span>
@@ -1959,7 +2376,7 @@
                             </h3>
                             <ul class="curated-list">
                                 <li class="curated-item">
-                                    <img class="curated-thumb" src="assets/images/placeholders/home2-08-mirchi-ka-salan-and-burhani-raita.svg" alt="Mirchi Ka Salan and Burhani Raita">
+                                    <img class="curated-thumb" src="assets/images/generated/home2-curated-salan-burhani.jpg" alt="Mirchi Ka Salan and Burhani Raita">
                                     <div class="curated-item-body">
                                         <div class="curated-item-top">
                                             <span class="curated-item-name">Mirchi Salan &amp; Burhani Trio</span>
@@ -1970,7 +2387,7 @@
                                     </div>
                                 </li>
                                 <li class="curated-item">
-                                    <img class="curated-thumb" src="assets/images/placeholders/home2-09-galouti-kebab-and-ulte-tawe-paratha.svg" alt="Galouti Kebab and Ulte Tawe Paratha">
+                                    <img class="curated-thumb" src="assets/images/generated/home2-curated-galouti-kebab.jpg" alt="Galouti Kebab and Ulte Tawe Paratha">
                                     <div class="curated-item-body">
                                         <div class="curated-item-top">
                                             <span class="curated-item-name">Lucknowi Galouti Kebab</span>
@@ -1981,7 +2398,7 @@
                                     </div>
                                 </li>
                                 <li class="curated-item">
-                                    <img class="curated-thumb" src="assets/images/placeholders/home2-10-charcoal-tandoori-seekh-platter.svg" alt="Charcoal Tandoori Seekh Platter">
+                                    <img class="curated-thumb" src="assets/images/generated/home2-curated-seekh-platter.jpg" alt="Charcoal Tandoori Seekh Platter">
                                     <div class="curated-item-body">
                                         <div class="curated-item-top">
                                             <span class="curated-item-name">Charcoal Seekh Platter</span>
@@ -1992,7 +2409,7 @@
                                     </div>
                                 </li>
                                 <li class="curated-item">
-                                    <img class="curated-thumb" src="assets/images/placeholders/home2-11-shahi-tukda-and-saffron-phirni.svg" alt="Shahi Tukda and Saffron Phirni">
+                                    <img class="curated-thumb" src="assets/images/generated/home2-curated-shahi-tukda.jpg" alt="Shahi Tukda and Saffron Phirni">
                                     <div class="curated-item-body">
                                         <div class="curated-item-top">
                                             <span class="curated-item-name">Shahi Tukda &amp; Phirni</span>
@@ -2083,7 +2500,7 @@
                     <!-- Card 1: Tall Photo Review -->
                     <article class="mosaic-card mosaic-span-tall fade-up">
                         <div class="mosaic-photo-box">
-                            <img src="assets/images/placeholders/home2-12-evening-dining-atmosphere-at-biryani-hou.svg" alt="Evening dining atmosphere at Biryani House">
+                            <img src="assets/images/generated/home2-mosaic-evening-dining.jpg" alt="Evening dining atmosphere at Biryani House">
                         </div>
                         <div class="mosaic-body">
                             <p class="mosaic-quote">
@@ -2133,7 +2550,7 @@
                     <!-- Card 3: Photo Review (Takeaway) -->
                     <article class="mosaic-card mosaic-span-text fade-up">
                         <div class="mosaic-photo-box">
-                            <img src="https://images.unsplash.com/photo-1526367790999-0150786686a2?w=700&h=500&fit=crop" alt="Fresh thermal takeaway delivery package">
+                            <img src="assets/images/generated/home2-takeaway-package.jpg" alt="Fresh thermal takeaway delivery package">
                         </div>
                         <div class="mosaic-body">
                             <p class="mosaic-quote">
@@ -2239,7 +2656,7 @@
             <div class="container">
                 <div class="reserve-editorial-box fade-up">
                     <div class="reserve-visual">
-                        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=900&h=700&fit=crop" alt="Intimate candlelit table setting awaiting evening dinner guests">
+                        <img src="assets/images/generated/home2-reserve-table.jpg" alt="Intimate candlelit table setting awaiting evening dinner guests">
                         <div class="reserve-visual-badge">
                             <strong>Open Daily &bull; 11:30 AM &ndash; 11:00 PM</strong>
                             <span>Walk-ins welcome &bull; Sealed handis prepared fresh each hour</span>
@@ -2270,12 +2687,12 @@
                                         <i class="fa-regular fa-clock"></i> Time
                                     </label>
                                     <select id="res-time" class="form-input" required>
-                                        <option value="12:30 PM">12:30 PM (Lunch)</option>
-                                        <option value="1:30 PM">1:30 PM (Lunch)</option>
-                                        <option value="6:30 PM">6:30 PM (Early Dinner)</option>
-                                        <option value="7:30 PM" selected>7:30 PM (Prime Seating)</option>
-                                        <option value="8:30 PM">8:30 PM (Evening Dum)</option>
-                                        <option value="9:30 PM">9:30 PM (Late Supper)</option>
+                                        <option value="12:30 PM">12:30 PM</option>
+                                        <option value="1:30 PM">1:30 PM</option>
+                                        <option value="6:30 PM">6:30 PM</option>
+                                        <option value="7:30 PM" selected>7:30 PM</option>
+                                        <option value="8:30 PM">8:30 PM</option>
+                                        <option value="9:30 PM">9:30 PM</option>
                                     </select>
                                 </div>
 
@@ -2311,12 +2728,153 @@
                 </div>
             </div>
         </section>
+
+        <!-- 11. ARTISANAL PAIRINGS & ZERO-PROOF ELIXIRS -->
+        <section class="section section-alt" id="artisanal-pairings">
+            <div class="container">
+                <div class="section-header-center fade-up">
+                    <span class="section-label">
+                        <i class="fa-solid fa-mug-hot"></i>
+                        ELIXIRS &amp; CHAI
+                    </span>
+                    <h2 class="section-title">House-Steeped Pairings &amp; Digestifs</h2>
+                    <p class="section-desc">
+                        Hand-churned yogurt lassis, saffron almond milks, and kettle-brewed masalas crafted to balance smoky charcoal dum spices.
+                    </p>
+                </div>
+
+                <div class="pairings-grid stagger">
+                    <article class="pairing-card fade-up">
+                        <div class="pairing-top">
+                            <span class="pairing-num">01</span>
+                            <div class="pairing-icon" aria-hidden="true">
+                                <i class="fa-solid fa-martini-glass-citrus"></i>
+                            </div>
+                        </div>
+                        <span class="pairing-tag">Chilled Yogurt Elixir</span>
+                        <h3 class="pairing-title">Damascus Rose Lassi</h3>
+                        <p class="pairing-desc">
+                            Whipped artisan curd spun with Kannauj rosewater, toasted pistachio crumb, and green cardamom.
+                        </p>
+                        <div class="pairing-footer">
+                            <span class="pairing-note">Best with Hyderabadi</span>
+                            <span class="pairing-price">$5.95</span>
+                        </div>
+                    </article>
+
+                    <article class="pairing-card fade-up">
+                        <div class="pairing-top">
+                            <span class="pairing-num">02</span>
+                            <div class="pairing-icon" aria-hidden="true">
+                                <i class="fa-solid fa-fire"></i>
+                            </div>
+                        </div>
+                        <span class="pairing-tag">Slow-Simmered Warm</span>
+                        <h3 class="pairing-title">Saffron Badam Milk</h3>
+                        <p class="pairing-desc">
+                            Velvet crushed almond milk steeped forty minutes with Kashmiri saffron threads and warm nutmeg.
+                        </p>
+                        <div class="pairing-footer">
+                            <span class="pairing-note">Evening digestif</span>
+                            <span class="pairing-price">$6.50</span>
+                        </div>
+                    </article>
+
+                    <article class="pairing-card fade-up">
+                        <div class="pairing-top">
+                            <span class="pairing-num">03</span>
+                            <div class="pairing-icon" aria-hidden="true">
+                                <i class="fa-solid fa-mug-saucer"></i>
+                            </div>
+                        </div>
+                        <span class="pairing-tag">Kettle-Brewed Classic</span>
+                        <h3 class="pairing-title">Spiced Irani Chai</h3>
+                        <p class="pairing-desc">
+                            Rich Assam leaves simmered with fresh ginger root, crushed cardamom pods, cinnamon, and fennel.
+                        </p>
+                        <div class="pairing-footer">
+                            <span class="pairing-note">Served clay-cup hot</span>
+                            <span class="pairing-price">$4.95</span>
+                        </div>
+                    </article>
+
+                    <article class="pairing-card fade-up">
+                        <div class="pairing-top">
+                            <span class="pairing-num">04</span>
+                            <div class="pairing-icon" aria-hidden="true">
+                                <i class="fa-solid fa-leaf"></i>
+                            </div>
+                        </div>
+                        <span class="pairing-tag">Sparkling Botanical</span>
+                        <h3 class="pairing-title">Gondhoraj Mint Fizz</h3>
+                        <p class="pairing-desc">
+                            Pressed Bengal Gondhoraj lime, crushed garden mint, smoked black salt, and chilled sparkling fizz.
+                        </p>
+                        <div class="pairing-footer">
+                            <span class="pairing-note">Zero-proof refresher</span>
+                            <span class="pairing-price">$5.50</span>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="section-cta-center fade-up">
+                    <a href="menu.html" class="btn btn-primary btn-lg">
+                        <i class="fa-solid fa-book-open"></i> Explore Full Menu
+                    </a>
+                    <a href="#reserve" class="btn btn-secondary btn-lg">
+                        <i class="fa-solid fa-calendar-check"></i> Book Your Table
+                    </a>
+                </div>
+            </div>
+        </section>
     </main>
 
     <div id="footer-placeholder"></div>
     <script src="components.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
+            // 0. Hero Mughal Arch Spotlight Switcher & Auto-Cycle
+            const stageWrap = document.querySelector('.hero2-stage-wrap');
+            const heroSlides = document.querySelectorAll('[data-hero2-slide]');
+            const dockButtons = document.querySelectorAll('[data-hero2-target]');
+            let activeSlideIndex = 1;
+            let stageTimer = null;
+
+            const setHeroSlide = (idx) => {
+                activeSlideIndex = idx;
+                heroSlides.forEach((slide) => {
+                    slide.classList.toggle('is-active', Number(slide.getAttribute('data-hero2-slide')) === idx);
+                });
+                dockButtons.forEach((btn) => {
+                    const isMatch = Number(btn.getAttribute('data-hero2-target')) === idx;
+                    btn.classList.toggle('is-active', isMatch);
+                    btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+                });
+            };
+
+            const startStageAuto = () => {
+                if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !heroSlides.length) return;
+                clearInterval(stageTimer);
+                stageTimer = setInterval(() => {
+                    setHeroSlide((activeSlideIndex + 1) % heroSlides.length);
+                }, 4800);
+            };
+
+            dockButtons.forEach((btn) => {
+                const idx = Number(btn.getAttribute('data-hero2-target'));
+                btn.addEventListener('click', () => {
+                    setHeroSlide(idx);
+                    startStageAuto();
+                });
+                btn.addEventListener('mouseenter', () => setHeroSlide(idx));
+            });
+
+            if (stageWrap) {
+                stageWrap.addEventListener('mouseenter', () => clearInterval(stageTimer));
+                stageWrap.addEventListener('mouseleave', startStageAuto);
+                startStageAuto();
+            }
+
             // 1. Featured Collection Tab Switcher
             const tabButtons = document.querySelectorAll('[data-featured-tab]');
             const tabPanels = document.querySelectorAll('[data-featured-panel]');

@@ -8,74 +8,6 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="style.css">
     <style>
-        /* ─── CONTACT HERO ───────────────────────────────────── */
-        .hero-section {
-            position: relative;
-            padding: 96px 0 88px;
-            background: linear-gradient(135deg, rgba(28, 25, 23, 0.88) 0%, rgba(124, 45, 18, 0.82) 55%, rgba(28, 25, 23, 0.9) 100%),
-                        url('assets/images/restaurant-interior.jpg') center/cover no-repeat;
-            color: #FAFAF9;
-            text-align: center;
-            overflow: hidden;
-        }
-
-        html.dark .hero-section::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(135deg, rgba(12, 10, 9, 0.6) 0%, rgba(124, 45, 18, 0.4) 55%, rgba(12, 10, 9, 0.65) 100%);
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        .hero-inner {
-            position: relative;
-            z-index: 1;
-            max-width: 720px;
-            margin: 0 auto;
-        }
-
-        .hero-section .section-label {
-            color: var(--cream-dark);
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.16);
-            padding: 6px 16px;
-            border-radius: var(--radius-full);
-            margin-bottom: 18px;
-        }
-
-        .hero-section h1 {
-            color: #FFFFFF;
-            margin-bottom: 16px;
-        }
-
-        .hero-subtitle {
-            color: #E7E5E4;
-            font-size: 1.08rem;
-            font-weight: 400;
-            max-width: 600px;
-            margin: 0 auto 28px;
-        }
-
-        .hero-cta-group {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 14px;
-        }
-
-        .hero-section .btn-secondary {
-            color: #FFFFFF;
-            border-color: rgba(255, 255, 255, 0.35);
-            background: rgba(255, 255, 255, 0.06);
-        }
-
-        .hero-section .btn-secondary:hover {
-            background: var(--primary);
-            border-color: var(--primary);
-        }
-
         /* ─── SHARED SECTION HEADER ──────────────────────────── */
         .section-header {
             text-align: center;
@@ -102,21 +34,21 @@
             width: 60px;
             height: 60px;
             border-radius: var(--radius-full);
-            background: rgba(185, 28, 28, 0.09);
+            background: rgba(154, 91, 10, 0.09);
             color: var(--primary);
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 1.35rem;
             margin: 0 auto 18px;
-            border: 1px solid rgba(185, 28, 28, 0.16);
+            border: 1px solid rgba(154, 91, 10, 0.16);
             transition: all var(--transition-base);
         }
 
         html.dark .info-icon-box {
-            background: rgba(239, 68, 68, 0.14);
+            background: rgba(251, 191, 36, 0.14);
             color: var(--primary-light);
-            border-color: rgba(239, 68, 68, 0.24);
+            border-color: rgba(251, 191, 36, 0.24);
         }
 
         .contact-info-card:hover .info-icon-box {
@@ -205,8 +137,8 @@
             margin-top: 18px;
             padding: 14px 18px;
             border-radius: var(--radius-md);
-            background: rgba(185, 28, 28, 0.08);
-            border: 1px solid rgba(185, 28, 28, 0.24);
+            background: rgba(154, 91, 10, 0.08);
+            border: 1px solid rgba(154, 91, 10, 0.24);
             color: var(--text-primary);
             font-size: 0.9rem;
             text-align: center;
@@ -250,7 +182,7 @@
             margin: 20px;
             padding: 24px;
             border-radius: var(--radius-lg);
-            background: rgba(28, 25, 23, 0.88);
+            background: rgba(28, 21, 14, 0.88);
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
             border: 1px solid rgba(255, 255, 255, 0.14);
@@ -284,7 +216,7 @@
             font-weight: 500;
             color: #FDE68A;
             background: rgba(217, 119, 6, 0.18);
-            border: 1px solid rgba(245, 158, 11, 0.3);
+            border: 1px solid rgba(245, 158, 11, 0.32);
             padding: 5px 12px;
             border-radius: var(--radius-full);
         }
@@ -437,11 +369,11 @@
         }
 
         .hours-table tbody tr.is-today {
-            background: rgba(185, 28, 28, 0.06);
+            background: rgba(154, 91, 10, 0.08);
         }
 
         html.dark .hours-table tbody tr.is-today {
-            background: rgba(239, 68, 68, 0.12);
+            background: rgba(251, 191, 36, 0.12);
         }
 
         .hours-table tbody tr.is-today td:first-child {
@@ -560,10 +492,6 @@
         }
 
         @media (max-width: 768px) {
-            .hero-section {
-                padding: 72px 0 64px;
-            }
-
             .contact-form-card {
                 padding: 24px 18px;
             }
@@ -629,24 +557,19 @@
 
     <main>
         <!-- 1. CONTACT HERO -->
-        <section class="hero-section">
-            <div class="container">
-                <div class="hero-inner fade-up">
+        <section class="hero-section page-hero">
+            <div class="page-hero-media">
+                <img src="assets/images/restaurant-interior.jpg" alt="Warm inviting dining room at Biryani House" class="page-hero-bg">
+            </div>
+            <div class="page-hero-overlay" aria-hidden="true"></div>
+            <div class="container fade-up">
+                <div class="page-hero-inner">
                     <span class="section-label"><i class="fa-solid fa-headset"></i> CONNECT WITH US</span>
                     <h1>Get In Touch</h1>
-                    <p class="hero-subtitle">
+                    <p class="page-hero-subtitle">
                         Whether you are booking a family table, planning a grand wedding feast, or checking takeaway delivery across London, our kitchen hospitality team is ready to help.
                     </p>
-                    <div class="hero-cta-group">
-                        <a href="#contact-form-section" class="btn btn-primary btn-lg">
-                            <i class="fa-solid fa-paper-plane"></i>
-                            <span>Send a Message</span>
-                        </a>
-                        <a href="#branches-section" class="btn btn-secondary btn-lg">
-                            <i class="fa-solid fa-location-dot"></i>
-                            <span>Our Branches</span>
-                        </a>
-                    </div>
+                    <span class="page-hero-rule" aria-hidden="true"></span>
                 </div>
             </div>
         </section>
@@ -671,8 +594,9 @@
                             <h3 class="card-title">Visit Us</h3>
                             <div class="info-details">
                                 <p class="info-line">142 Brick Lane, Shoreditch</p>
-                                <p class="info-sub">London E1 6RU, United Kingdom</p>
-                                <p class="info-sub">2 mins walk from Shoreditch High St</p>
+                                <p class="info-sub">Flagship Kitchen &bull; London E1 6RU</p>
+                                <p class="info-line">48 Wardour Street, Soho</p>
+                                <p class="info-sub">City Center &bull; London W1D 6QT</p>
                             </div>
                             <div class="info-hours-pill">
                                 <i class="fa-regular fa-clock"></i>
@@ -803,7 +727,7 @@
                     </div>
 
                     <aside class="contact-visual-card img-overlay-wrap slide-right">
-                        <img src="assets/images/placeholders/contact-01-slow-cooked-hyderabadi-dum-biryani-garni.svg" alt="Slow-cooked Hyderabadi dum biryani garnished with saffron and crispy onions">
+                        <img src="assets/images/generated/contact-hospitality-handi.jpg" alt="Slow-cooked Hyderabadi dum biryani garnished with saffron and crispy onions">
                         <div class="contact-visual-overlay">
                             <h4>Authentic Dum Hospitality</h4>
                             <p>
@@ -951,7 +875,7 @@
                 <div class="grid-3 stagger">
                     <!-- Main Branch -->
                     <article class="card branch-card fade-up">
-                        <img src="assets/images/placeholders/contact-02-biryani-house-main-branch-dining-room-on.svg" alt="Biryani House Main Branch dining room on Brick Lane" class="card-img">
+                        <img src="assets/images/generated/contact-shoreditch-branch.jpg" alt="Biryani House Main Branch dining room on Brick Lane" class="card-img">
                         <div class="card-body">
                             <span class="badge"><i class="fa-solid fa-crown"></i> Main Branch</span>
                             <h3 class="card-title" style="margin-top: 12px;">Shoreditch — Brick Lane</h3>
@@ -982,7 +906,7 @@
 
                     <!-- City Center -->
                     <article class="card branch-card fade-up">
-                        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=700&h=440&fit=crop" alt="Biryani House City Center Soho kitchen and dining space" class="card-img">
+                        <img src="assets/images/generated/contact-soho-branch.jpg" alt="Biryani House City Center Soho kitchen and dining space" class="card-img">
                         <div class="card-body">
                             <span class="badge badge-gold"><i class="fa-solid fa-building"></i> City Center</span>
                             <h3 class="card-title" style="margin-top: 12px;">Soho — Wardour Street</h3>
@@ -1013,7 +937,7 @@
 
                     <!-- Westside -->
                     <article class="card branch-card fade-up">
-                        <img src="https://images.unsplash.com/photo-1590846406792-0adc7f938f1d?w=700&h=440&fit=crop" alt="Biryani House Westside Ealing Broadway interior" class="card-img">
+                        <img src="assets/images/generated/contact-ealing-branch.jpg" alt="Biryani House Westside Ealing Broadway interior" class="card-img">
                         <div class="card-body">
                             <span class="badge"><i class="fa-solid fa-house-chimney"></i> Westside</span>
                             <h3 class="card-title" style="margin-top: 12px;">Ealing Broadway</h3>
@@ -1115,6 +1039,28 @@
                         <div class="faq-answer">
                             <p>All chicken, lamb, and goat cuts served across every Biryani House branch are 100% HMC-certified Halal. We also prepare our Subz Dum Biryani and Jackfruit Kathal Biryani in dedicated vegetarian vessels using pure plant-based oils on request.</p>
                         </div>
+                    </div>
+                </div>
+
+                <div class="faq-cta-bar fade-up">
+                    <div class="faq-cta-copy">
+                        <div class="faq-cta-icon" aria-hidden="true">
+                            <i class="fa-solid fa-headset"></i>
+                        </div>
+                        <div>
+                            <h4>Still Need a Hand From Our Team?</h4>
+                            <p>Write to our hospitality desk or explore fresh handis and party catering trays.</p>
+                        </div>
+                    </div>
+                    <div class="faq-cta-actions">
+                        <a href="#contact-form-section" class="btn btn-primary btn-sm">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>Send a Message</span>
+                        </a>
+                        <a href="menu.html" class="btn btn-secondary btn-sm">
+                            <i class="fa-solid fa-utensils"></i>
+                            <span>Explore Menu</span>
+                        </a>
                     </div>
                 </div>
             </div>

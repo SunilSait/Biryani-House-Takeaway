@@ -19,97 +19,11 @@
             justify-content: center;
         }
 
-        /* ── 1. PARTY HERO ─────────────────────────────────────────── */
-        .hero-section {
-            position: relative;
-            overflow: hidden;
-            padding: 88px 0 80px;
-            background: var(--secondary);
-            color: #FAFAF9;
-        }
-
-        .party-hero-backdrop {
-            position: absolute;
-            inset: 0;
-            z-index: 0;
-        }
-
-        .party-hero-backdrop img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            opacity: 0.28;
-            filter: saturate(1.1);
-        }
-
-        .party-hero-backdrop::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(
-                180deg,
-                rgba(12, 10, 9, 0.78) 0%,
-                rgba(28, 25, 23, 0.72) 55%,
-                rgba(12, 10, 9, 0.92) 100%
-            );
-        }
-
-        .party-hero-inner {
-            position: relative;
-            z-index: 2;
-            text-align: center;
-            max-width: 860px;
-            margin: 0 auto;
-        }
-
-        .party-hero-inner .section-label {
-            color: var(--accent-light);
-            background: rgba(217, 119, 6, 0.14);
-            border: 1px solid rgba(245, 158, 11, 0.35);
-            padding: 6px 16px;
-            border-radius: var(--radius-full);
-            margin-bottom: 20px;
-        }
-
-        .party-hero-title {
-            color: #FFFFFF;
-            font-size: clamp(2.4rem, 5.5vw, 4rem);
-            font-weight: 600;
-            margin-bottom: 18px;
-            letter-spacing: -0.01em;
-        }
-
-        .party-hero-title span {
-            color: var(--accent-light);
-        }
-
-        .party-hero-subtitle {
-            color: #E7E5E4;
-            font-size: clamp(1rem, 2vw, 1.15rem);
-            font-weight: 400;
-            max-width: 660px;
-            margin: 0 auto 32px;
-            line-height: 1.75;
-        }
-
-        .party-hero-actions {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 14px;
-            flex-wrap: wrap;
-            margin-bottom: 48px;
-        }
-
-        .party-hero-actions .btn-secondary {
-            color: #FFFFFF;
-            border-color: rgba(255, 255, 255, 0.35);
-            background: rgba(255, 255, 255, 0.06);
-        }
-
-        .party-hero-actions .btn-secondary:hover {
-            background: var(--primary);
-            border-color: var(--primary);
+        /* ── 1. PARTY SHOWCASE BAND ────────────────────────────────── */
+        .party-showcase-band {
+            padding: 40px 0;
+            background: var(--bg-section-alt);
+            border-bottom: 1px solid var(--border-light);
         }
 
         .party-hero-showcase {
@@ -117,10 +31,8 @@
             grid-template-columns: 1.25fr 1fr;
             gap: 24px;
             align-items: stretch;
-            background: rgba(28, 25, 23, 0.78);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: linear-gradient(135deg, rgba(28, 21, 14, 0.96), rgba(46, 34, 22, 0.94));
+            border: 1px solid rgba(253, 230, 138, 0.22);
             border-radius: var(--radius-xl);
             padding: 18px;
             box-shadow: var(--shadow-xl);
@@ -676,7 +588,7 @@
             display: grid;
             grid-template-columns: 1fr 1.65fr;
             gap: 32px;
-            align-items: start;
+            align-items: stretch;
         }
 
         .inquiry-aside {
@@ -686,16 +598,23 @@
             overflow: hidden;
             box-shadow: var(--shadow-card);
             text-align: center;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
         }
 
         .inquiry-aside-img {
             width: 100%;
             height: 220px;
             object-fit: cover;
+            flex-shrink: 0;
         }
 
         .inquiry-aside-body {
             padding: 28px 24px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
         }
 
         .inquiry-aside-title {
@@ -734,6 +653,50 @@
             width: 18px;
             text-align: center;
             flex-shrink: 0;
+        }
+
+        .concierge-guarantees {
+            padding-top: 20px;
+            border-top: 1px solid var(--border-light);
+            text-align: start;
+            margin-bottom: 24px;
+        }
+
+        .concierge-guarantees-label {
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--accent);
+            margin-bottom: 12px;
+        }
+
+        .concierge-guarantees-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .concierge-guarantee-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 0.86rem;
+            line-height: 1.48;
+            color: var(--text-secondary);
+        }
+
+        .concierge-guarantee-row i {
+            color: var(--accent);
+            margin-top: 3px;
+            font-size: 0.8rem;
+            width: 18px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .concierge-cta-wrap {
+            margin-top: auto;
         }
 
         .inquiry-form-card {
@@ -790,7 +753,7 @@
             gap: 8px;
             padding: 12px 16px;
             border-radius: var(--radius-md);
-            background: rgba(185, 28, 28, 0.06);
+            background: rgba(154, 91, 10, 0.08);
             border: 1px dashed var(--primary);
             margin-bottom: 20px;
             font-size: 0.84rem;
@@ -830,7 +793,7 @@
             height: 68px;
             margin: 0 auto 18px;
             border-radius: var(--radius-full);
-            background: rgba(185, 28, 28, 0.1);
+            background: rgba(154, 91, 10, 0.1);
             color: var(--primary);
             display: flex;
             align-items: center;
@@ -872,8 +835,8 @@
         }
 
         @media (max-width: 768px) {
-            .hero-section {
-                padding: 56px 0 52px;
+            .party-showcase-band {
+                padding: 28px 0;
             }
 
             .party-hero-platter {
@@ -907,30 +870,26 @@
     <div id="navbar-placeholder"></div>
 
     <!-- 1. PARTY HERO -->
-    <section class="hero-section">
-        <div class="party-hero-backdrop" aria-hidden="true">
-            <img src="assets/images/banner/party-hero-banner.jpg" alt="Festive Indian wedding and party catering banquet setup">
+    <section class="hero-section page-hero">
+        <div class="page-hero-media">
+            <img src="assets/images/banner/party-hero-banner.jpg" alt="Festive Indian wedding and party catering banquet setup" class="page-hero-bg">
         </div>
-
-        <div class="container party-hero-inner">
-            <div class="fade-up">
+        <div class="page-hero-overlay" aria-hidden="true"></div>
+        <div class="container fade-up">
+            <div class="page-hero-inner">
                 <span class="section-label"><i class="fa-solid fa-champagne-glasses"></i> ROYAL CATERING &amp; BULK ORDERS</span>
-                <h1 class="party-hero-title">Celebrate with <span>Biryani</span></h1>
-                <p class="party-hero-subtitle">
+                <h1>Celebrate with Biryani</h1>
+                <p class="page-hero-subtitle">
                     From intimate house warmings to grand 500-guest wedding receptions, our master chefs slow-cook sealed copper handis of saffron-kissed Hyderabadi and Lucknowi biryani—delivered hot or served live at your venue.
                 </p>
-                <div class="party-hero-actions">
-                    <a href="#packages" class="btn btn-primary btn-lg">
-                        <i class="fa-solid fa-crown"></i>
-                        <span>Explore Packages</span>
-                    </a>
-                    <a href="#inquiry-form" class="btn btn-secondary btn-lg">
-                        <i class="fa-solid fa-paper-plane"></i>
-                        <span>Request a Quote</span>
-                    </a>
-                </div>
+                <span class="page-hero-rule" aria-hidden="true"></span>
             </div>
+        </div>
+    </section>
 
+    <!-- CATERING SHOWCASE STRIP -->
+    <section class="party-showcase-band" aria-label="Catering highlights">
+        <div class="container">
             <div class="party-hero-showcase scale-in">
                 <div class="party-hero-platter">
                     <img src="assets/images/placeholders/party-orders-01-aromatic-saffron-dum-biryani-feast-platt.svg" alt="Aromatic saffron dum biryani feast platter garnished with fried onions and herbs">
@@ -988,17 +947,17 @@
 
                         <div class="package-subhead">Menu Items Included</div>
                         <ul class="package-menu-list">
-                            <li><i class="fa-solid fa-utensils"></i><span>2 Signature Dum Biryanis (Chicken &amp; Vegetable)</span></li>
+                            <li><i class="fa-solid fa-utensils"></i><span>2 Signature Dum Biryanis (Chicken &amp; Fresh Vegetable)</span></li>
                             <li><i class="fa-solid fa-utensils"></i><span>2 Classic Starters (Paneer Tikka &amp; Samosa Platter)</span></li>
-                            <li><i class="fa-solid fa-utensils"></i><span>Mirchi Ka Salan, Burani Raita &amp; Mint Chutney</span></li>
-                            <li><i class="fa-solid fa-utensils"></i><span>Warm Saffron Gulab Jamun (50 pcs)</span></li>
+                            <li><i class="fa-solid fa-utensils"></i><span>Mirchi Ka Salan, Burani Raita &amp; Crisp Mint Chutney</span></li>
+                            <li><i class="fa-solid fa-utensils"></i><span>Slow-Simmered Saffron Gulab Jamun (50 Festive Pieces)</span></li>
                         </ul>
 
                         <div class="package-subhead">Package Features</div>
                         <ul class="package-feature-list">
-                            <li><i class="fa-solid fa-check"></i><span>Heavy-duty insulated hot-box delivery</span></li>
-                            <li><i class="fa-solid fa-check"></i><span>Eco-friendly plates, napkins &amp; serving tongs</span></li>
-                            <li><i class="fa-solid fa-check"></i><span>Customizable mild or medium spice level</span></li>
+                            <li><i class="fa-solid fa-check"></i><span>Heavy-duty insulated hot-box delivery to your venue</span></li>
+                            <li><i class="fa-solid fa-check"></i><span>Eco-friendly plates, napkins &amp; sturdy serving tongs</span></li>
+                            <li><i class="fa-solid fa-check"></i><span>Customizable mild or medium spice levels per tray</span></li>
                         </ul>
 
                         <div class="package-cta">
@@ -1028,14 +987,14 @@
                             <li><i class="fa-solid fa-utensils"></i><span>3 Royal Dum Biryanis (Hyderabadi Chicken, Lucknowi Mutton &amp; Veg)</span></li>
                             <li><i class="fa-solid fa-utensils"></i><span>3 Tandoori Appetizers (Chicken 65, Seekh Kebab &amp; Aloo Tikki)</span></li>
                             <li><i class="fa-solid fa-utensils"></i><span>2 Heritage Curries (Butter Chicken &amp; Dal Makhani) + Garlic Naan</span></li>
-                            <li><i class="fa-solid fa-utensils"></i><span>Shahi Tukda, Gulab Jamun &amp; Spiced Masala Chai</span></li>
+                            <li><i class="fa-solid fa-utensils"></i><span>Warm Shahi Tukda, Gulab Jamun &amp; Spiced Masala Chai</span></li>
                         </ul>
 
                         <div class="package-subhead">Package Features</div>
                         <ul class="package-feature-list">
-                            <li><i class="fa-solid fa-check"></i><span>Complimentary pre-event tasting for 2 guests</span></li>
+                            <li><i class="fa-solid fa-check"></i><span>Complimentary private tasting session for 2 guests</span></li>
                             <li><i class="fa-solid fa-check"></i><span>Stainless chafing dishes &amp; fuel canisters included</span></li>
-                            <li><i class="fa-solid fa-check"></i><span>2 uniformed buffet stewards for 3 hours</span></li>
+                            <li><i class="fa-solid fa-check"></i><span>2 uniformed buffet stewards included for 3 hours</span></li>
                         </ul>
 
                         <div class="package-cta">
@@ -1062,7 +1021,7 @@
 
                         <div class="package-subhead">Menu Items Included</div>
                         <ul class="package-menu-list">
-                            <li><i class="fa-solid fa-utensils"></i><span>4 Heritage Biryanis (Hyderabadi, Awadi Mutton, Prawn &amp; Jackfruit)</span></li>
+                            <li><i class="fa-solid fa-utensils"></i><span>4 Heritage Biryanis (Hyderabadi, Awadhi Mutton, Prawn &amp; Jackfruit)</span></li>
                             <li><i class="fa-solid fa-utensils"></i><span>4 Chef-Curated Starters + Signature Chaat Platter</span></li>
                             <li><i class="fa-solid fa-utensils"></i><span>3 Regional Curries, Assorted Artisanal Breads &amp; Saffron Pulao</span></li>
                             <li><i class="fa-solid fa-utensils"></i><span>Royal Dessert Trio, Mango Lassi &amp; Sweet Paan Service</span></li>
@@ -1070,9 +1029,9 @@
 
                         <div class="package-subhead">Package Features</div>
                         <ul class="package-feature-list">
-                            <li><i class="fa-solid fa-check"></i><span>Live copper-handi seal-breaking presentation</span></li>
-                            <li><i class="fa-solid fa-check"></i><span>Dedicated Catering Captain &amp; 4+ service staff</span></li>
-                            <li><i class="fa-solid fa-check"></i><span>Full linen buffet setup &amp; post-event teardown</span></li>
+                            <li><i class="fa-solid fa-check"></i><span>Live copper-handi seal-breaking table presentation</span></li>
+                            <li><i class="fa-solid fa-check"></i><span>Dedicated Catering Captain &amp; 4+ full service staff</span></li>
+                            <li><i class="fa-solid fa-check"></i><span>Full linen buffet table setup &amp; post-event teardown</span></li>
                         </ul>
 
                         <div class="package-cta">
@@ -1171,7 +1130,7 @@
 
                 <article class="card event-card fade-up">
                     <div class="img-overlay-wrap event-img-box">
-                        <img src="https://images.unsplash.com/photo-1555244162-803834f70033?w=600&h=420&fit=crop" alt="Corporate luncheon and executive event catering buffet">
+                        <img src="assets/images/generated/party-corporate-catering.jpg" alt="Corporate luncheon and executive event catering buffet">
                         <div class="event-icon-float"><i class="fa-solid fa-briefcase"></i></div>
                     </div>
                     <div class="card-body">
@@ -1264,7 +1223,7 @@
 
                 <article class="card addon-card fade-up">
                     <div class="addon-media">
-                        <img src="https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=600&h=400&fit=crop" alt="Charcoal grilled skewers and kebab platters">
+                        <img src="assets/images/generated/party-live-kebab-counter.jpg" alt="Charcoal grilled skewers and kebab platters">
                         <span class="addon-price-tag">$7.00 / guest</span>
                     </div>
                     <div class="addon-body">
@@ -1381,7 +1340,7 @@
                             <i class="fa-solid fa-star"></i>
                         </div>
                         <p class="event-story-quote">
-                            "When the chefs broke open the dough seal on the Lucknowi mutton handis, the saffron aroma filled the entire marquee. Three weeks later, our guests are still texting us about the biryani and live kebab station."
+                            "When chefs unsealed the Lucknowi mutton handis, the saffron aroma filled the marquee. Guests are still texting weeks later about our biryani and live kebab station."
                         </p>
                         <div class="event-story-author">
                             <img src="assets/images/placeholders/party-orders-16-tariq-and-sana-rahman.svg" alt="Tariq and Sana Rahman" class="testimonial-avatar">
@@ -1407,7 +1366,7 @@
                             <i class="fa-solid fa-star"></i>
                         </div>
                         <p class="event-story-quote">
-                            "Setup finished 25 minutes ahead of schedule, every vegan and halal tray was impeccably labeled, and the Hyderabadi chicken biryani stayed piping hot through two keynote speeches."
+                            "Setup finished 25 minutes early, every vegan and halal tray was impeccably labeled, and the Hyderabadi chicken biryani stayed piping hot through both keynote speeches."
                         </p>
                         <div class="event-story-author">
                             <img src="assets/images/placeholders/party-orders-18-priya-deshmukh.svg" alt="Priya Deshmukh" class="testimonial-avatar">
@@ -1486,10 +1445,35 @@
                                 <span><strong>Service Radius:</strong> Metro Area &amp; 45-Mile Surroundings</span>
                             </div>
                         </div>
-                        <a href="menu.html" class="btn btn-secondary w-full">
-                            <i class="fa-solid fa-book-open"></i>
-                            <span>View Full A La Carte Menu</span>
-                        </a>
+
+                        <div class="concierge-guarantees">
+                            <div class="concierge-guarantees-label">Every Event Includes</div>
+                            <div class="concierge-guarantees-list">
+                                <div class="concierge-guarantee-row">
+                                    <i class="fa-solid fa-fire"></i>
+                                    <span><strong>Hot-Box Retention:</strong> Insulated vessels keep dum biryani steaming for 2+ hours.</span>
+                                </div>
+                                <div class="concierge-guarantee-row">
+                                    <i class="fa-solid fa-award"></i>
+                                    <span><strong>100% Zabiha Halal:</strong> Dedicated vegan, nut-free &amp; mild trays prepared safely.</span>
+                                </div>
+                                <div class="concierge-guarantee-row">
+                                    <i class="fa-solid fa-bowl-rice"></i>
+                                    <span><strong>Pre-Event Tasting:</strong> Complimentary menu tasting for 100+ guest bookings.</span>
+                                </div>
+                                <div class="concierge-guarantee-row">
+                                    <i class="fa-solid fa-file-invoice"></i>
+                                    <span><strong>Zero-Obligation Quote:</strong> Tailored proposal delivered within 24 hours.</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="concierge-cta-wrap">
+                            <a href="menu.html" class="btn btn-secondary w-full">
+                                <i class="fa-solid fa-book-open"></i>
+                                <span>View Full A La Carte Menu</span>
+                            </a>
+                        </div>
                     </div>
                 </aside>
 

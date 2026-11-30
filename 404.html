@@ -63,38 +63,13 @@
             text-align: center;
         }
 
-        .fullscreen-card .auth-top-actions {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            z-index: 50;
-            background: var(--bg-glass);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            padding: 6px;
-            border-radius: var(--radius-full);
-            border: 1px solid var(--border-card);
-            box-shadow: var(--shadow-sm);
-        }
-
-        [dir="rtl"] .fullscreen-card .auth-top-actions {
-            right: auto;
-            left: 20px;
-        }
-
         .error-brand-link {
             margin-bottom: 24px;
-            padding: 8px 18px;
-            border-radius: var(--radius-full);
-            background: var(--bg-card);
-            border: 1px solid var(--border-card);
-            box-shadow: var(--shadow-sm);
-            transition: transform var(--transition-fast), border-color var(--transition-fast);
+            transition: transform var(--transition-fast);
         }
 
         .error-brand-link:hover {
             transform: translateY(-2px);
-            border-color: var(--primary);
         }
 
         .error-stage {
@@ -103,103 +78,16 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            margin-bottom: 28px;
+            margin-bottom: 18px;
         }
 
         .error-code {
             user-select: none;
             letter-spacing: 0.04em;
-            margin-bottom: -36px;
+            margin-bottom: 0;
+            opacity: 0.9;
             position: relative;
             z-index: 0;
-        }
-
-        .pot-visual-frame {
-            position: relative;
-            z-index: 1;
-            width: 100%;
-            max-width: 360px;
-            background: var(--bg-card);
-            border: 1px solid var(--border-card);
-            border-radius: var(--radius-xl);
-            padding: 12px;
-            box-shadow: var(--shadow-xl);
-        }
-
-        .pot-steam-group {
-            position: absolute;
-            top: -28px;
-            left: 50%;
-            transform: translateX(-50%);
-            display: flex;
-            gap: 18px;
-            pointer-events: none;
-            z-index: 2;
-        }
-
-        .pot-steam-line {
-            width: 3px;
-            height: 26px;
-            border-radius: var(--radius-full);
-            background: linear-gradient(to top, var(--primary), transparent);
-            opacity: 0.45;
-            animation: steam-rise 2.4s ease-in-out infinite;
-        }
-
-        .pot-steam-line:nth-child(2) {
-            height: 34px;
-            animation-delay: 0.5s;
-            opacity: 0.6;
-        }
-
-        .pot-steam-line:nth-child(3) {
-            height: 24px;
-            animation-delay: 1s;
-        }
-
-        @keyframes steam-rise {
-            0%, 100% {
-                transform: translateY(4px) scaleY(0.85);
-                opacity: 0.25;
-            }
-            50% {
-                transform: translateY(-6px) scaleY(1.1);
-                opacity: 0.65;
-            }
-        }
-
-        .pot-image-box {
-            position: relative;
-            width: 100%;
-            aspect-ratio: 3 / 2;
-            border-radius: var(--radius-lg);
-            overflow: hidden;
-        }
-
-        .pot-image-box img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform var(--transition-slow);
-        }
-
-        .pot-visual-frame:hover .pot-image-box img {
-            transform: scale(1.04);
-        }
-
-        .pot-caption-strip {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            padding: 12px 8px 4px;
-            font-size: 0.8rem;
-            font-weight: 500;
-            color: var(--text-muted);
-        }
-
-        .pot-caption-strip i {
-            color: var(--primary);
         }
 
         .error-content {
@@ -260,7 +148,7 @@
             height: 38px;
             flex-shrink: 0;
             border-radius: var(--radius-full);
-            background: rgba(185, 28, 28, 0.08);
+            background: rgba(154, 91, 10, 0.09);
             color: var(--primary);
             display: flex;
             align-items: center;
@@ -269,7 +157,7 @@
         }
 
         html.dark .error-fun-icon {
-            background: rgba(239, 68, 68, 0.14);
+            background: rgba(251, 191, 36, 0.14);
         }
 
         .error-fun-note p {
@@ -296,29 +184,11 @@
             .fullscreen-page {
                 padding: 76px 16px 40px;
             }
-
-            .error-code {
-                margin-bottom: -24px;
-            }
-
-            .pot-visual-frame {
-                max-width: 320px;
-            }
         }
 
         @media (max-width: 360px) {
             .fullscreen-page {
                 padding: 72px 12px 32px;
-            }
-
-            .fullscreen-card .auth-top-actions {
-                top: 12px;
-                right: 12px;
-            }
-
-            [dir="rtl"] .fullscreen-card .auth-top-actions {
-                right: auto;
-                left: 12px;
             }
 
             .error-actions {
@@ -343,65 +213,29 @@
 </head>
 <body class="fullscreen-page">
 
-    <main class="fullscreen-card error-wrapper">
-        <!-- Fixed Top-Right RTL & Dark Mode Toggles -->
-        <div class="auth-top-actions">
-            <button type="button" onclick="toggleDir(event)" class="nav-icon-btn" title="Switch to RTL" aria-label="Toggle direction">
-                <span class="dir-icon-wrap"><i class="fa-solid fa-right-left"></i></span>
-            </button>
-            <button type="button" onclick="toggleTheme(event)" class="nav-icon-btn" title="Toggle Theme" aria-label="Toggle dark mode">
-                <span class="theme-icon-wrap"><i class="fa-solid fa-moon"></i></span>
-            </button>
-        </div>
+    <!-- Fixed Top-Right RTL & Dark Mode Toggles -->
+    <div class="auth-top-actions">
+        <button type="button" onclick="toggleDir(event)" class="nav-icon-btn" title="Switch to RTL" aria-label="Toggle direction">
+            <span class="dir-icon-wrap"><i class="fa-solid fa-right-left"></i></span>
+        </button>
+        <button type="button" onclick="toggleTheme(event)" class="nav-icon-btn" title="Toggle Theme" aria-label="Toggle dark mode">
+            <span class="theme-icon-wrap"><i class="fa-solid fa-moon"></i></span>
+        </button>
+    </div>
 
+    <main class="fullscreen-card error-wrapper">
         <!-- Top-Center Brand Logo (Links to index.html) -->
-        <a href="index.html" class="auth-logo error-brand-link fade-in" aria-label="Biryani House & Takeaway Home">
-            <svg width="44" height="44" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <defs>
-                    <linearGradient id="bh-bg-404" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#C2410C"/>
-                        <stop offset="50%" stop-color="#B91C1C"/>
-                        <stop offset="100%" stop-color="#7C2D12"/>
-                    </linearGradient>
-                    <linearGradient id="bh-gold-404" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#FDE68A"/>
-                        <stop offset="50%" stop-color="#F59E0B"/>
-                        <stop offset="100%" stop-color="#D97706"/>
-                    </linearGradient>
-                </defs>
-                <path d="M50 6 C72 6 88 18 90 36 C92 56 78 78 50 94 C22 78 8 56 10 36 C12 18 28 6 50 6Z" fill="url(#bh-bg-404)"/>
-                <path d="M50 12 C68 12 82 22 84 37 C86 54 74 72 50 86 C26 72 14 54 16 37 C18 22 32 12 50 12Z" stroke="url(#bh-gold-404)" stroke-width="1.5" fill="none" opacity="0.7"/>
-                <ellipse cx="50" cy="58" rx="22" ry="8" fill="url(#bh-gold-404)" opacity="0.9"/>
-                <path d="M28 55 Q28 38 50 34 Q72 38 72 55" fill="url(#bh-gold-404)" opacity="0.85"/>
-                <ellipse cx="50" cy="55" rx="22" ry="6" fill="#7C2D12" opacity="0.3"/>
-                <ellipse cx="50" cy="32" rx="6" ry="3" fill="url(#bh-gold-404)"/>
-                <path d="M38 28 Q36 20 40 14" stroke="#FFF" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.7"/>
-                <path d="M50 26 Q48 16 52 10" stroke="#FFF" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.8"/>
-                <path d="M62 28 Q64 20 60 14" stroke="#FFF" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.7"/>
-            </svg>
-            <div class="nav-logo-text" style="text-align:start;">
+        <a href="index.html" class="nav-logo auth-logo error-brand-link fade-in" aria-label="Biryani House &amp; Takeaway Home">
+            <span class="brand-logo-slot" data-logo-slot aria-hidden="true"></span>
+            <div class="nav-logo-text">
                 <span class="brand-top">BIRYANI</span>
                 <span class="brand-bottom">House</span>
             </div>
         </a>
 
-        <!-- Decorative 404 + Steaming Biryani Pot Visual -->
+        <!-- Decorative 404 Display -->
         <div class="error-stage scale-in">
             <div class="error-code" aria-hidden="true">404</div>
-            <div class="pot-visual-frame">
-                <div class="pot-steam-group" aria-hidden="true">
-                    <span class="pot-steam-line"></span>
-                    <span class="pot-steam-line"></span>
-                    <span class="pot-steam-line"></span>
-                </div>
-                <div class="pot-image-box">
-                    <img src="assets/images/placeholders/404-01-steaming-pot-of-authentic-spiced-indian-.svg" alt="Steaming pot of authentic spiced Indian biryani garnished with herbs and saffron rice">
-                </div>
-                <div class="pot-caption-strip">
-                    <i class="fa-solid fa-fire"></i>
-                    <span>Fresh from the Dum Handi — just not on this route</span>
-                </div>
-            </div>
         </div>
 
         <!-- Error Copy & Primary Actions -->
