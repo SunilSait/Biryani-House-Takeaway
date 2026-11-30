@@ -163,9 +163,9 @@
         }
 
         .hero-art-stage:hover .hero-art-halo {
-            transform: scale(1.16);
+            transform: scale(1.06);
             opacity: 1;
-            background: radial-gradient(circle, rgba(245, 158, 11, 0.28) 0%, rgba(180, 83, 9, 0.1) 52%, transparent 74%);
+            background: radial-gradient(circle, rgba(245, 158, 11, 0.24) 0%, rgba(180, 83, 9, 0.08) 52%, transparent 74%);
         }
 
         .hero-art-stage:hover .hero-art-badge {
@@ -2494,14 +2494,14 @@
                 if (pointer.inside) {
                     pointer.vx = Math.max(-30, Math.min(30, nx - pointer.x));
                     pointer.vy = Math.max(-30, Math.min(30, ny - pointer.y));
-                    if (!isDragging && Math.hypot(pointer.vx, pointer.vy) > 2.2 && hoverSparks.length < 48) {
+                    if (!isDragging && Math.hypot(pointer.vx, pointer.vy) > 2.2 && hoverSparks.length < 36) {
                         hoverSparks.push({
-                            x: nx + (Math.random() - 0.5) * 14,
-                            y: ny + (Math.random() - 0.5) * 14,
-                            vx: pointer.vx * 0.16 + (Math.random() - 0.5) * 0.7,
-                            vy: pointer.vy * 0.12 - (0.5 + Math.random() * 0.7),
-                            size: 4.5 + Math.random() * 4.5,
-                            alpha: 0.85,
+                            x: nx + (Math.random() - 0.5) * 6,
+                            y: ny + (Math.random() - 0.5) * 6,
+                            vx: pointer.vx * 0.14 + (Math.random() - 0.5) * 0.5,
+                            vy: pointer.vy * 0.10 - (0.4 + Math.random() * 0.5),
+                            size: 2.6 + Math.random() * 2.2,
+                            alpha: 0.78,
                             sprite: Math.random() > 0.35 ? 0 : 1
                         });
                     }
@@ -2544,7 +2544,7 @@
                     spinVel *= 0.94;
                 }
                 hoverLevel += ((pointer.inside ? 1 : 0) - hoverLevel) * 0.08;
-                const lidHoverFloor = (pointer.inside && !isDragging && pointer.y < h * 0.44) ? 0.22 : 0;
+                const lidHoverFloor = (pointer.inside && !isDragging && pointer.y < h * 0.44) ? 0.14 : 0;
                 lidLift = Math.max(lidHoverFloor, lidLift * 0.945);
 
                 const autoSpin = pointer.inside || isDragging ? 0 : Math.sin(t * 0.55) * 0.14;
@@ -2703,13 +2703,13 @@
                 // Interactive Hover Thermal Spotlight Lens at Cursor
                 if (hoverLevel > 0.02 && pointer.inside) {
                     ctx.save();
-                    const spotGrad = ctx.createRadialGradient(pointer.x, pointer.y, 2, pointer.x, pointer.y, 125);
-                    spotGrad.addColorStop(0, `rgba(253, 230, 138, ${(0.16 * hoverLevel).toFixed(2)})`);
-                    spotGrad.addColorStop(0.45, `rgba(245, 158, 11, ${(0.07 * hoverLevel).toFixed(2)})`);
+                    const spotGrad = ctx.createRadialGradient(pointer.x, pointer.y, 1, pointer.x, pointer.y, 64);
+                    spotGrad.addColorStop(0, `rgba(253, 230, 138, ${(0.12 * hoverLevel).toFixed(2)})`);
+                    spotGrad.addColorStop(0.5, `rgba(245, 158, 11, ${(0.05 * hoverLevel).toFixed(2)})`);
                     spotGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
                     ctx.fillStyle = spotGrad;
                     ctx.beginPath();
-                    ctx.arc(pointer.x, pointer.y, 125, 0, Math.PI * 2);
+                    ctx.arc(pointer.x, pointer.y, 64, 0, Math.PI * 2);
                     ctx.fill();
                     ctx.restore();
                 }
@@ -2791,27 +2791,27 @@
                         const dx = proj.sx - pointer.x;
                         const dy = proj.sy - pointer.y;
                         const dist = Math.hypot(dx, dy);
-                        if (dist < 118 && dist > 1) {
-                            const force = (1 - dist / 118) * 0.068;
+                        if (dist < 64 && dist > 1) {
+                            const force = (1 - dist / 64) * 0.036;
                             const tangX = -dy / dist;
                             const tangY = dx / dist;
-                            p.vx += ((dx / dist) * 0.78 + tangX * 0.72) * force + pointer.vx * 0.0014;
-                            p.vy += ((dy / dist) * 0.78 + tangY * 0.72) * force + pointer.vy * 0.0014;
-                            p.vz += (Math.random() - 0.5) * force * 0.9;
-                            p.flare = Math.max(p.flare, (1 - dist / 118) * 1.15);
+                            p.vx += ((dx / dist) * 0.78 + tangX * 0.68) * force + pointer.vx * 0.001;
+                            p.vy += ((dy / dist) * 0.78 + tangY * 0.68) * force + pointer.vy * 0.001;
+                            p.vz += (Math.random() - 0.5) * force * 0.8;
+                            p.flare = Math.max(p.flare, (1 - dist / 64) * 0.85);
                         }
                     }
 
-                    const frontShade = Math.max(0.24, Math.min(1, 0.65 - proj.z2 * 0.58 + hoverLevel * 0.08));
+                    const frontShade = Math.max(0.24, Math.min(1, 0.65 - proj.z2 * 0.58 + hoverLevel * 0.06));
                     let alpha = frontShade * (0.86 + Math.sin(t * 3.2 + p.seed) * 0.14);
                     if (dst.kind === 'steam') {
                         alpha = (1 - dst.alt * 0.8) * (0.52 + lidLift * 0.35) * frontShade;
                     } else if (dst.kind === 'ember') {
                         alpha = 0.65 + Math.sin(t * 5.2 + p.seed) * 0.32;
                     }
-                    alpha = Math.min(1, alpha + p.flare * 0.55);
+                    alpha = Math.min(1, alpha + p.flare * 0.42);
 
-                    const drawSize = p.size * proj.persp * (1 + p.flare * 0.42) * 6.2;
+                    const drawSize = p.size * proj.persp * (1 + p.flare * 0.2) * 6.2;
                     ctx.globalAlpha = alpha;
                     ctx.drawImage(sprites[p.sprite], proj.sx - drawSize * 0.5, proj.sy - drawSize * 0.5, drawSize, drawSize);
                 }
