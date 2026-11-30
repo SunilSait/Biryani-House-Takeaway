@@ -335,6 +335,18 @@
             font-size: 0.88rem;
             font-weight: 500;
             color: var(--text-primary);
+            padding: 6px 10px;
+            border-radius: var(--radius-sm);
+            transition: background var(--transition-fast), transform var(--transition-fast);
+        }
+
+        .chef-ingredient-item:hover {
+            background: var(--bg-section-alt);
+            transform: translateX(3px);
+        }
+
+        [dir="rtl"] .chef-ingredient-item:hover {
+            transform: translateX(-3px);
         }
 
         .chef-ingredient-item i {

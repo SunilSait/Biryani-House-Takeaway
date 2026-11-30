@@ -391,27 +391,56 @@ function buildBackToTop() {
 
 /* ─── SCROLL ANIMATIONS ──────────────────────────────── */
 function initScrollAnimations() {
+    const targets = document.querySelectorAll('.fade-up, .fade-in, .scale-in, .slide-left, .slide-right');
+    if (!targets.length) return;
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        targets.forEach(el => el.classList.add('animate-in'));
+        return;
+    }
+
     const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
-                entry.target.classList.add('animate-in');
-                observer.unobserve(entry.target);
+                const el = entry.target;
+                el.classList.add('animate-in');
+                observer.unobserve(el);
+                // Clear stagger transition-delay once entrance settles so hover interactions react without lag
+                const resetDelay = () => {
+                    el.style.transitionDelay = '0s';
+                };
+                el.addEventListener('transitionend', (e) => {
+                    if (e.target === el && (e.propertyName === 'opacity' || e.propertyName === 'transform')) {
+                        resetDelay();
+                    }
+                }, { once: true });
+                setTimeout(resetDelay, 950);
             }
         });
-    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
 
-    document.querySelectorAll('.fade-up, .fade-in, .scale-in, .slide-left, .slide-right').forEach(el => {
-        observer.observe(el);
-    });
+    targets.forEach(el => observer.observe(el));
 }
 
 /* ─── HEADER SCROLL ────────────────────────────────────── */
 function initHeaderScroll() {
     const header = document.getElementById('navbar');
     if (!header) return;
+
+    let ticking = false;
+    function updateHeaderOnScroll() {
+        const y = window.scrollY || window.pageYOffset || 0;
+        header.classList.toggle('scrolled', y > 60);
+        ticking = false;
+    }
+
     window.addEventListener('scroll', () => {
-        header.classList.toggle('scrolled', window.scrollY > 60);
-    });
+        if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(updateHeaderOnScroll);
+        }
+    }, { passive: true });
+    updateHeaderOnScroll();
 }
 
 /* ─── MENU TABS ────────────────────────────────────────── */

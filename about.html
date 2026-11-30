@@ -43,6 +43,11 @@
             text-align: center;
             padding: 4px 8px;
             border-inline-end: 1px solid rgba(255, 255, 255, 0.12);
+            transition: transform var(--transition-fast);
+        }
+
+        .about-hero-stat:hover {
+            transform: translateY(-3px);
         }
 
         .about-hero-stat:last-child {
@@ -578,6 +583,17 @@
             border-radius: var(--radius-xl);
             padding: 24px;
             box-shadow: var(--shadow-sm);
+            transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+        }
+
+        .sourcing-pair:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-card-hover);
+            border-color: rgba(154, 91, 10, 0.32);
+        }
+
+        html.dark .sourcing-pair:hover {
+            border-color: rgba(251, 191, 36, 0.32);
         }
 
         .sourcing-pair.is-reversed .sourcing-media {
@@ -655,6 +671,12 @@
             font-size: 0.8rem;
             font-weight: 500;
             color: var(--text-primary);
+            transition: transform var(--transition-fast), border-color var(--transition-fast);
+        }
+
+        .sourcing-spec-pill:hover {
+            transform: translateY(-2px);
+            border-color: var(--primary);
         }
 
         .sourcing-spec-pill i {

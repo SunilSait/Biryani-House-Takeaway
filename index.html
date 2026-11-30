@@ -49,6 +49,12 @@
             margin: 0 auto;
         }
 
+        .hero-section .section-label { animation: heroFadeUp 0.55s var(--ease) both; }
+        .hero-title { animation: heroFadeUp 0.65s var(--ease) 0.08s both; }
+        .hero-subtitle { animation: heroFadeUp 0.65s var(--ease) 0.16s both; }
+        .hero-ctas { animation: heroFadeUp 0.65s var(--ease) 0.24s both; }
+        .hero-highlights { animation: heroFadeUp 0.65s var(--ease) 0.32s both; }
+
         .hero-section .section-label {
             background: rgba(217, 119, 6, 0.2);
             border: 1px solid rgba(245, 158, 11, 0.42);
@@ -248,12 +254,24 @@
             align-items: center;
             gap: 3px;
             text-align: center;
+            transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+        }
+
+        .bento-spec-tile:hover {
+            transform: translateY(-2px);
+            border-color: var(--primary);
+            box-shadow: var(--shadow-sm);
         }
 
         .bento-spec-tile i {
             font-size: 0.9rem;
             color: var(--primary);
             margin-bottom: 2px;
+            transition: transform var(--transition-fast);
+        }
+
+        .bento-spec-tile:hover i {
+            transform: scale(1.12);
         }
 
         html.dark .bento-spec-tile i {
@@ -349,6 +367,13 @@
             padding: 18px 14px;
             text-align: center;
             box-shadow: var(--shadow-sm);
+            transition: transform var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
+        }
+
+        .stat-box:hover {
+            transform: translateY(-3px);
+            border-color: var(--primary);
+            box-shadow: var(--shadow-card);
         }
 
         .stat-number {
@@ -856,6 +881,13 @@
             justify-content: center;
             font-size: 1.15rem;
             flex-shrink: 0;
+            transition: all var(--transition-base);
+        }
+
+        .kitchen-card:hover .kitchen-icon {
+            background: var(--primary);
+            color: #FFFFFF;
+            transform: scale(1.08);
         }
 
         html.dark .kitchen-icon {
@@ -863,11 +895,20 @@
             color: var(--primary-light);
         }
 
+        html.dark .kitchen-card:hover .kitchen-icon {
+            background: var(--primary-light);
+            color: #1C150E;
+        }
+
+        .kitchen-card .card-text {
+            margin-bottom: 18px;
+        }
+
         .kitchen-meta {
             display: flex;
             flex-direction: column;
             gap: 10px;
-            margin: 16px 0 22px;
+            margin: auto 0 22px;
             padding-top: 16px;
             border-top: 1px solid var(--border-light);
         }
@@ -1153,7 +1194,7 @@
                             <div>
                                 <h3 class="card-title">Subz Zafrani Handi</h3>
                                 <p class="card-text">
-                                    Char-grilled paneer, baby potatoes, and seasonal vegetables kissed with rosewater.
+                                    Char-grilled paneer, baby potatoes, and garden herbs steamed in rosewater.
                                 </p>
                             </div>
                             <div class="bento-meta">
@@ -1175,7 +1216,7 @@
                             <div>
                                 <h3 class="card-title">Awadhi Lamb Shank</h3>
                                 <p class="card-text">
-                                    Fall-off-the-bone lamb braised in kewra essence and golden ghee-toasted cashews.
+                                    Fall-off-the-bone lamb braised in kewra essence and ghee-toasted cashews.
                                 </p>
                             </div>
                             <div class="bento-meta">
@@ -1450,7 +1491,7 @@
                                     </span>
                                 </div>
                                 <h3 class="card-title">Thalassery Chicken</h3>
-                                <p class="card-text">Short-grain jeerakasala rice tossed with curry leaves, Tellicherry pepper, and toasted cashews.</p>
+                                <p class="card-text">Short-grain jeerakasala rice tossed with curry leaves, pepper, and toasted cashews.</p>
                             </div>
                             <div class="menu-card-footer">
                                 <span class="menu-price">$18.49</span>
@@ -1516,8 +1557,140 @@
             </div>
         </section>
 
-        <!-- 7. TESTIMONIALS (SLIDER) -->
+        <!-- 7. LONDON KITCHENS & EXPRESS PICKUP -->
         <section class="section">
+            <div class="container">
+                <div class="section-header fade-up">
+                    <span class="section-label"><i class="fa-solid fa-store"></i> Visit or Collect Hot</span>
+                    <h2 class="section-title">Three London Kitchens, One Timeless Standard</h2>
+                    <p class="section-desc">
+                        Join us for tableside brass handi service or collect sealed terracotta pots hot from our express counters.
+                    </p>
+                </div>
+
+                <div class="grid-3 stagger">
+                    <article class="card kitchen-card fade-up">
+                        <div class="card-body">
+                            <div class="kitchen-head">
+                                <div class="kitchen-icon" aria-hidden="true">
+                                    <i class="fa-solid fa-crown"></i>
+                                </div>
+                                <span class="badge"><i class="fa-solid fa-star"></i> Main Branch</span>
+                            </div>
+                            <h3 class="card-title">Shoreditch — Brick Lane</h3>
+                            <p class="card-text">
+                                Original 90-seat dining room with charcoal counters and express clay pickup.
+                            </p>
+                            <div class="kitchen-meta">
+                                <div class="kitchen-meta-row">
+                                    <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                                    <span>142 Brick Lane, London E1 6RU</span>
+                                </div>
+                                <div class="kitchen-meta-row">
+                                    <i class="fa-regular fa-clock" aria-hidden="true"></i>
+                                    <span>Daily: 11:30 AM – 11:00 PM</span>
+                                </div>
+                                <div class="kitchen-meta-row">
+                                    <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+                                    <span>15-min pickup &bull; +44 20 7946 0182</span>
+                                </div>
+                            </div>
+                            <div class="kitchen-actions">
+                                <a href="menu.html" class="btn btn-primary btn-sm">
+                                    <i class="fa-solid fa-utensils"></i>
+                                    <span>Order Pickup</span>
+                                </a>
+                                <a href="contact.html#branches-section" class="btn btn-secondary btn-sm">
+                                    <i class="fa-solid fa-location-arrow"></i>
+                                    <span>Directions</span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card kitchen-card fade-up">
+                        <div class="card-body">
+                            <div class="kitchen-head">
+                                <div class="kitchen-icon" aria-hidden="true">
+                                    <i class="fa-solid fa-bolt"></i>
+                                </div>
+                                <span class="badge badge-gold"><i class="fa-solid fa-building"></i> City Center</span>
+                            </div>
+                            <h3 class="card-title">Soho — Wardour Street</h3>
+                            <p class="card-text">
+                                Theatre-district kitchen serving brisk workday lunches and sealed late pots.
+                            </p>
+                            <div class="kitchen-meta">
+                                <div class="kitchen-meta-row">
+                                    <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                                    <span>48 Wardour St, London W1D 6QT</span>
+                                </div>
+                                <div class="kitchen-meta-row">
+                                    <i class="fa-regular fa-clock" aria-hidden="true"></i>
+                                    <span>Daily: 11:30 AM – 11:30 PM</span>
+                                </div>
+                                <div class="kitchen-meta-row">
+                                    <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+                                    <span>12-min pickup &bull; +44 20 7946 0319</span>
+                                </div>
+                            </div>
+                            <div class="kitchen-actions">
+                                <a href="menu.html" class="btn btn-primary btn-sm">
+                                    <i class="fa-solid fa-utensils"></i>
+                                    <span>Order Pickup</span>
+                                </a>
+                                <a href="contact.html#branches-section" class="btn btn-secondary btn-sm">
+                                    <i class="fa-solid fa-location-arrow"></i>
+                                    <span>Directions</span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card kitchen-card fade-up">
+                        <div class="card-body">
+                            <div class="kitchen-head">
+                                <div class="kitchen-icon" aria-hidden="true">
+                                    <i class="fa-solid fa-house-chimney"></i>
+                                </div>
+                                <span class="badge"><i class="fa-solid fa-compass"></i> Westside</span>
+                            </div>
+                            <h3 class="card-title">Ealing — The Broadway</h3>
+                            <p class="card-text">
+                                West London family dining room built for fast curbside and tray collection.
+                            </p>
+                            <div class="kitchen-meta">
+                                <div class="kitchen-meta-row">
+                                    <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                                    <span>29 The Broadway, London W5 2NP</span>
+                                </div>
+                                <div class="kitchen-meta-row">
+                                    <i class="fa-regular fa-clock" aria-hidden="true"></i>
+                                    <span>Daily: 11:30 AM – 11:00 PM</span>
+                                </div>
+                                <div class="kitchen-meta-row">
+                                    <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+                                    <span>15-min pickup &bull; +44 20 7946 0574</span>
+                                </div>
+                            </div>
+                            <div class="kitchen-actions">
+                                <a href="menu.html" class="btn btn-primary btn-sm">
+                                    <i class="fa-solid fa-utensils"></i>
+                                    <span>Order Pickup</span>
+                                </a>
+                                <a href="contact.html#branches-section" class="btn btn-secondary btn-sm">
+                                    <i class="fa-solid fa-location-arrow"></i>
+                                    <span>Directions</span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. TESTIMONIALS (SLIDER) -->
+        <section class="section section-alt">
             <div class="container">
                 <div class="section-header fade-up">
                     <span class="section-label"><i class="fa-solid fa-heart"></i> Guest Stories</span>
@@ -1611,8 +1784,8 @@
             </div>
         </section>
 
-        <!-- 8. OUR PROCESS (4-STEP HORIZONTAL TIMELINE) -->
-        <section class="section section-alt">
+        <!-- 9. OUR PROCESS (4-STEP HORIZONTAL TIMELINE) -->
+        <section class="section">
             <div class="container">
                 <div class="section-header fade-up">
                     <span class="section-label"><i class="fa-solid fa-clock"></i> How It Works</span>
@@ -1662,8 +1835,8 @@
             </div>
         </section>
 
-        <!-- 9. INSTAGRAM FEED (MASONRY-STYLE 7-PHOTO GRID) -->
-        <section class="section">
+        <!-- 10. INSTAGRAM FEED (MASONRY-STYLE 7-PHOTO GRID) -->
+        <section class="section section-alt">
             <div class="container">
                 <div class="section-header fade-up">
                     <span class="section-label"><i class="fa-brands fa-instagram"></i> @biryanihouse.takeaway</span>
@@ -1740,8 +1913,8 @@
             </div>
         </section>
 
-        <!-- 10. NEWSLETTER & APP DOWNLOAD CTA SECTION -->
-        <section class="section section-alt">
+        <!-- 11. NEWSLETTER & APP DOWNLOAD CTA SECTION -->
+        <section class="section">
             <div class="container">
                 <div class="cta-card fade-up">
                     <span class="section-label"><i class="fa-solid fa-envelope"></i> Join The Spice Club</span>
@@ -1778,138 +1951,6 @@
                             </div>
                         </a>
                     </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 11. LONDON KITCHENS & EXPRESS PICKUP -->
-        <section class="section">
-            <div class="container">
-                <div class="section-header fade-up">
-                    <span class="section-label"><i class="fa-solid fa-store"></i> Visit or Collect Hot</span>
-                    <h2 class="section-title">Three London Kitchens, One Timeless Standard</h2>
-                    <p class="section-desc">
-                        Join us for tableside brass handi service or collect sealed terracotta pots hot from our express counters.
-                    </p>
-                </div>
-
-                <div class="grid-3 stagger">
-                    <article class="card kitchen-card fade-up">
-                        <div class="card-body">
-                            <div class="kitchen-head">
-                                <div class="kitchen-icon" aria-hidden="true">
-                                    <i class="fa-solid fa-crown"></i>
-                                </div>
-                                <span class="badge"><i class="fa-solid fa-star"></i> Main Branch</span>
-                            </div>
-                            <h3 class="card-title">Shoreditch — Brick Lane</h3>
-                            <p class="card-text">
-                                Original 90-seat flagship dining room featuring open charcoal counters and clay-pot takeaway.
-                            </p>
-                            <div class="kitchen-meta">
-                                <div class="kitchen-meta-row">
-                                    <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
-                                    <span>142 Brick Lane, Shoreditch, London E1 6RU</span>
-                                </div>
-                                <div class="kitchen-meta-row">
-                                    <i class="fa-regular fa-clock" aria-hidden="true"></i>
-                                    <span>Daily: 11:30 AM – 11:00 PM</span>
-                                </div>
-                                <div class="kitchen-meta-row">
-                                    <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
-                                    <span>15-min pickup &bull; +44 20 7946 0182</span>
-                                </div>
-                            </div>
-                            <div class="kitchen-actions">
-                                <a href="menu.html" class="btn btn-primary btn-sm">
-                                    <i class="fa-solid fa-utensils"></i>
-                                    <span>Order Pickup</span>
-                                </a>
-                                <a href="contact.html#branches-section" class="btn btn-secondary btn-sm">
-                                    <i class="fa-solid fa-location-arrow"></i>
-                                    <span>Directions</span>
-                                </a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article class="card kitchen-card fade-up">
-                        <div class="card-body">
-                            <div class="kitchen-head">
-                                <div class="kitchen-icon" aria-hidden="true">
-                                    <i class="fa-solid fa-bolt"></i>
-                                </div>
-                                <span class="badge badge-gold"><i class="fa-solid fa-building"></i> City Center</span>
-                            </div>
-                            <h3 class="card-title">Soho — Wardour Street</h3>
-                            <p class="card-text">
-                                Theatre-district kitchen built for brisk workday lunches and late-night sealed supper pots.
-                            </p>
-                            <div class="kitchen-meta">
-                                <div class="kitchen-meta-row">
-                                    <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
-                                    <span>48 Wardour Street, Soho, London W1D 6QT</span>
-                                </div>
-                                <div class="kitchen-meta-row">
-                                    <i class="fa-regular fa-clock" aria-hidden="true"></i>
-                                    <span>Daily: 11:30 AM – 11:30 PM</span>
-                                </div>
-                                <div class="kitchen-meta-row">
-                                    <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
-                                    <span>12-min pickup &bull; +44 20 7946 0319</span>
-                                </div>
-                            </div>
-                            <div class="kitchen-actions">
-                                <a href="menu.html" class="btn btn-primary btn-sm">
-                                    <i class="fa-solid fa-utensils"></i>
-                                    <span>Order Pickup</span>
-                                </a>
-                                <a href="contact.html#branches-section" class="btn btn-secondary btn-sm">
-                                    <i class="fa-solid fa-location-arrow"></i>
-                                    <span>Directions</span>
-                                </a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article class="card kitchen-card fade-up">
-                        <div class="card-body">
-                            <div class="kitchen-head">
-                                <div class="kitchen-icon" aria-hidden="true">
-                                    <i class="fa-solid fa-house-chimney"></i>
-                                </div>
-                                <span class="badge"><i class="fa-solid fa-compass"></i> Westside</span>
-                            </div>
-                            <h3 class="card-title">Ealing Broadway</h3>
-                            <p class="card-text">
-                                Spacious West London family dining room offering curbside collection and party platters.
-                            </p>
-                            <div class="kitchen-meta">
-                                <div class="kitchen-meta-row">
-                                    <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
-                                    <span>29 The Broadway, Ealing, London W5 2NP</span>
-                                </div>
-                                <div class="kitchen-meta-row">
-                                    <i class="fa-regular fa-clock" aria-hidden="true"></i>
-                                    <span>Daily: 11:30 AM – 11:00 PM</span>
-                                </div>
-                                <div class="kitchen-meta-row">
-                                    <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
-                                    <span>Curbside pickup &bull; +44 20 7946 0574</span>
-                                </div>
-                            </div>
-                            <div class="kitchen-actions">
-                                <a href="menu.html" class="btn btn-primary btn-sm">
-                                    <i class="fa-solid fa-utensils"></i>
-                                    <span>Order Pickup</span>
-                                </a>
-                                <a href="contact.html#branches-section" class="btn btn-secondary btn-sm">
-                                    <i class="fa-solid fa-location-arrow"></i>
-                                    <span>Directions</span>
-                                </a>
-                            </div>
-                        </div>
-                    </article>
                 </div>
             </div>
         </section>

@@ -261,7 +261,7 @@
             object-position: center;
             display: block;
             transform: scale(1.08);
-            transition: transform 4.8s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: transform 5s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         .hero2-slide.is-active img {
@@ -377,6 +377,11 @@
             border-color: var(--primary);
         }
 
+        @keyframes dockProgress5s {
+            from { transform: scaleX(0); }
+            to { transform: scaleX(1); }
+        }
+
         .hero2-dock-btn.is-active {
             border-color: var(--primary);
             box-shadow: 0 8px 22px -6px rgba(154, 91, 10, 0.28);
@@ -385,6 +390,14 @@
 
         .hero2-dock-btn.is-active::after {
             transform: scaleX(1);
+            animation: dockProgress5s 5s linear forwards;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .hero2-dock-btn.is-active::after {
+                animation: none;
+                transform: scaleX(1);
+            }
         }
 
         .hero2-dock-top {
@@ -700,6 +713,17 @@
             position: relative;
             display: flex;
             flex-direction: column;
+            transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+        }
+
+        .special-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-card-hover);
+            border-color: rgba(154, 91, 10, 0.35);
+        }
+
+        html.dark .special-card:hover {
+            border-color: rgba(251, 191, 36, 0.35);
         }
 
         .special-card.offset-mid {
@@ -995,6 +1019,11 @@
             font-size: 1.15rem;
             color: var(--accent-light);
             margin-bottom: 10px;
+            transition: transform var(--transition-base);
+        }
+
+        .stat-ribbon-item:hover .stat-ribbon-icon {
+            transform: translateY(-4px) scale(1.12);
         }
 
         .stat-ribbon-num {
@@ -1062,6 +1091,17 @@
             gap: 16px;
             padding-bottom: 20px;
             border-bottom: 1px dashed var(--border-color);
+            transition: transform var(--transition-fast);
+        }
+
+        @media (hover: hover) {
+            .curated-item:hover {
+                transform: translateX(4px);
+            }
+
+            [dir="rtl"] .curated-item:hover {
+                transform: translateX(-4px);
+            }
         }
 
         .curated-item:last-child {
@@ -1076,6 +1116,12 @@
             object-fit: cover;
             flex-shrink: 0;
             border: 2px solid var(--border-card);
+            transition: transform var(--transition-base), border-color var(--transition-base);
+        }
+
+        .curated-item:hover .curated-thumb {
+            transform: scale(1.08);
+            border-color: var(--primary);
         }
 
         .curated-item-body {
@@ -1203,6 +1249,23 @@
             align-items: center;
             justify-content: center;
             font-size: 1rem;
+            transition: all var(--transition-base);
+        }
+
+        .catering-float-card:hover .catering-float-icon {
+            background: var(--primary);
+            color: #FFFFFF;
+            transform: scale(1.08);
+        }
+
+        html.dark .catering-float-icon {
+            background: rgba(251, 191, 36, 0.14);
+            color: var(--primary-light);
+        }
+
+        html.dark .catering-float-card:hover .catering-float-icon {
+            background: var(--primary-light);
+            color: #1C150E;
         }
 
         .catering-float-card h4 {
@@ -1515,12 +1578,26 @@
             align-items: center;
             justify-content: center;
             font-size: 1rem;
+            transition: all var(--transition-base);
+        }
+
+        .pairing-card:hover .pairing-icon {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #FFFFFF;
+            transform: scale(1.08);
         }
 
         html.dark .pairing-icon {
             background: rgba(251, 191, 36, 0.12);
             border-color: rgba(251, 191, 36, 0.28);
             color: var(--primary-light);
+        }
+
+        html.dark .pairing-card:hover .pairing-icon {
+            background: var(--primary-light);
+            border-color: var(--primary-light);
+            color: #1C150E;
         }
 
         .pairing-tag {
@@ -1886,7 +1963,7 @@
                     <div class="hero2-stage-wrap scale-in" aria-label="Signature biryani spotlight">
                         <div class="hero2-orbit-ring" aria-hidden="true"></div>
                         <div class="hero2-arch">
-                            <div class="hero2-slide" data-hero2-slide="0">
+                            <div class="hero2-slide is-active" data-hero2-slide="0">
                                 <img src="assets/images/generated/home2-awadhi-zafrani.jpg" alt="Awadhi Zafrani Chicken Biryani garnished with saffron strands">
                                 <div class="hero2-slide-scrim" aria-hidden="true"></div>
                                 <div class="hero2-arch-plaque">
@@ -1898,7 +1975,7 @@
                                 </div>
                             </div>
 
-                            <div class="hero2-slide is-active" data-hero2-slide="1">
+                            <div class="hero2-slide" data-hero2-slide="1">
                                 <img src="assets/images/generated/home2-kachchi-handi.jpg" alt="Royal Hyderabadi Mutton Dum Biryani served in traditional brass handi">
                                 <div class="hero2-slide-scrim" aria-hidden="true"></div>
                                 <div class="hero2-arch-plaque">
@@ -1924,7 +2001,7 @@
                         </div>
 
                         <div class="hero2-dock" role="tablist" aria-label="Choose signature biryani">
-                            <button type="button" class="hero2-dock-btn" role="tab" aria-selected="false" data-hero2-target="0">
+                            <button type="button" class="hero2-dock-btn is-active" role="tab" aria-selected="true" data-hero2-target="0">
                                 <span class="hero2-dock-top">
                                     <span class="hero2-dock-num">01</span>
                                     <span class="hero2-dock-price">$17.50</span>
@@ -1932,7 +2009,7 @@
                                 <span class="hero2-dock-name">Awadhi Zafrani</span>
                             </button>
 
-                            <button type="button" class="hero2-dock-btn is-active" role="tab" aria-selected="true" data-hero2-target="1">
+                            <button type="button" class="hero2-dock-btn" role="tab" aria-selected="false" data-hero2-target="1">
                                 <span class="hero2-dock-top">
                                     <span class="hero2-dock-num">02</span>
                                     <span class="hero2-dock-price">$19.95</span>
@@ -2833,11 +2910,11 @@
     <script src="components.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            // 0. Hero Mughal Arch Spotlight Switcher & Auto-Cycle
-            const stageWrap = document.querySelector('.hero2-stage-wrap');
+            // 0. Hero Mughal Arch Spotlight Switcher & 5s Auto-Cycle
+            const HERO_AUTO_SWITCH_MS = 5000;
             const heroSlides = document.querySelectorAll('[data-hero2-slide]');
             const dockButtons = document.querySelectorAll('[data-hero2-target]');
-            let activeSlideIndex = 1;
+            let activeSlideIndex = 0;
             let stageTimer = null;
 
             const setHeroSlide = (idx) => {
@@ -2847,17 +2924,21 @@
                 });
                 dockButtons.forEach((btn) => {
                     const isMatch = Number(btn.getAttribute('data-hero2-target')) === idx;
-                    btn.classList.toggle('is-active', isMatch);
+                    btn.classList.remove('is-active');
+                    if (isMatch) {
+                        void btn.offsetWidth; // Restart 5s dock progress bar cleanly
+                        btn.classList.add('is-active');
+                    }
                     btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
                 });
             };
 
             const startStageAuto = () => {
-                if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !heroSlides.length) return;
+                if (!heroSlides.length) return;
                 clearInterval(stageTimer);
                 stageTimer = setInterval(() => {
                     setHeroSlide((activeSlideIndex + 1) % heroSlides.length);
-                }, 4800);
+                }, HERO_AUTO_SWITCH_MS);
             };
 
             dockButtons.forEach((btn) => {
@@ -2866,13 +2947,24 @@
                     setHeroSlide(idx);
                     startStageAuto();
                 });
-                btn.addEventListener('mouseenter', () => setHeroSlide(idx));
+                btn.addEventListener('mouseenter', () => {
+                    if (activeSlideIndex !== idx) {
+                        setHeroSlide(idx);
+                        startStageAuto();
+                    }
+                });
             });
 
-            if (stageWrap) {
-                stageWrap.addEventListener('mouseenter', () => clearInterval(stageTimer));
-                stageWrap.addEventListener('mouseleave', startStageAuto);
+            if (heroSlides.length) {
+                setHeroSlide(activeSlideIndex);
                 startStageAuto();
+                document.addEventListener('visibilitychange', () => {
+                    if (document.hidden) {
+                        clearInterval(stageTimer);
+                    } else {
+                        startStageAuto();
+                    }
+                });
             }
 
             // 1. Featured Collection Tab Switcher
