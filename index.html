@@ -159,6 +159,18 @@
             background: radial-gradient(circle, rgba(217, 119, 6, 0.18) 0%, rgba(154, 91, 10, 0.06) 52%, transparent 74%);
             filter: blur(28px);
             pointer-events: none;
+            transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+        }
+
+        .hero-art-stage:hover .hero-art-halo {
+            transform: scale(1.16);
+            opacity: 1;
+            background: radial-gradient(circle, rgba(245, 158, 11, 0.28) 0%, rgba(180, 83, 9, 0.1) 52%, transparent 74%);
+        }
+
+        .hero-art-stage:hover .hero-art-badge {
+            border-color: rgba(251, 191, 36, 0.56);
+            box-shadow: 0 0 18px rgba(245, 158, 11, 0.18);
         }
 
         .hero-art-canvas {
@@ -2417,14 +2429,14 @@
             let w = 0, h = 0, dpr = 1, scaleUnit = 210;
             let animId = null, isVisible = true, t = 0;
             let camRotY = 0.08, camRotX = 0.22, targetRotY = 0.08, targetRotX = 0.22;
-            let spinOffset = 0, spinVel = 0, lidLift = 0;
+            let spinOffset = 0, spinVel = 0, lidLift = 0, hoverLevel = 0;
             let isDragging = false, dragMoved = 0, lastDragX = 0, lastDragY = 0;
             const ripples = [];
+            const hoverSparks = [];
             const pointer = { x: -9999, y: -9999, vx: 0, vy: 0, inside: false };
 
             function unsealDumBurst(cx, cy) {
                 lidLift = 1.0;
-                spinVel += 0.035;
                 ripples.push({ x: cx, y: cy, r: 8, maxR: Math.max(w, h) * 0.54, alpha: 0.9, lw: 2.1 });
                 ripples.push({ x: cx, y: cy, r: 2, maxR: Math.max(w, h) * 0.40, alpha: 0.65, lw: 1.2 });
                 for (let i = 0; i < COUNT; i++) {
@@ -2475,13 +2487,24 @@
                     lastDragX = e.clientX;
                     lastDragY = e.clientY;
                 } else {
-                    targetRotY = ((nx / r.width) - 0.5) * 0.58;
-                    targetRotX = ((ny / r.height) - 0.5) * -0.45 + 0.22;
+                    targetRotY = ((nx / r.width) - 0.5) * 0.84;
+                    targetRotX = ((ny / r.height) - 0.5) * -0.56 + 0.22;
                 }
 
                 if (pointer.inside) {
                     pointer.vx = Math.max(-30, Math.min(30, nx - pointer.x));
                     pointer.vy = Math.max(-30, Math.min(30, ny - pointer.y));
+                    if (!isDragging && Math.hypot(pointer.vx, pointer.vy) > 2.2 && hoverSparks.length < 48) {
+                        hoverSparks.push({
+                            x: nx + (Math.random() - 0.5) * 14,
+                            y: ny + (Math.random() - 0.5) * 14,
+                            vx: pointer.vx * 0.16 + (Math.random() - 0.5) * 0.7,
+                            vy: pointer.vy * 0.12 - (0.5 + Math.random() * 0.7),
+                            size: 4.5 + Math.random() * 4.5,
+                            alpha: 0.85,
+                            sprite: Math.random() > 0.35 ? 0 : 1
+                        });
+                    }
                 }
                 pointer.x = nx;
                 pointer.y = ny;
@@ -2520,7 +2543,9 @@
                     spinOffset += spinVel;
                     spinVel *= 0.94;
                 }
-                lidLift *= 0.945;
+                hoverLevel += ((pointer.inside ? 1 : 0) - hoverLevel) * 0.08;
+                const lidHoverFloor = (pointer.inside && !isDragging && pointer.y < h * 0.44) ? 0.22 : 0;
+                lidLift = Math.max(lidHoverFloor, lidLift * 0.945);
 
                 const autoSpin = pointer.inside || isDragging ? 0 : Math.sin(t * 0.55) * 0.14;
                 camRotY += (targetRotY + autoSpin + spinOffset - camRotY) * 0.085;
@@ -2675,7 +2700,21 @@
                 }
                 ctx.restore();
 
-                // 3. Expanding click shockwave ripples
+                // Interactive Hover Thermal Spotlight Lens at Cursor
+                if (hoverLevel > 0.02 && pointer.inside) {
+                    ctx.save();
+                    const spotGrad = ctx.createRadialGradient(pointer.x, pointer.y, 2, pointer.x, pointer.y, 125);
+                    spotGrad.addColorStop(0, `rgba(253, 230, 138, ${(0.16 * hoverLevel).toFixed(2)})`);
+                    spotGrad.addColorStop(0.45, `rgba(245, 158, 11, ${(0.07 * hoverLevel).toFixed(2)})`);
+                    spotGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+                    ctx.fillStyle = spotGrad;
+                    ctx.beginPath();
+                    ctx.arc(pointer.x, pointer.y, 125, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+
+                // 3. Expanding click shockwave ripples & Hover ember wake trail
                 for (let i = ripples.length - 1; i >= 0; i--) {
                     const rp = ripples[i];
                     rp.r += 5.8;
@@ -2694,8 +2733,23 @@
                     ctx.restore();
                 }
 
-                // 4. 1,360 Additive Holographic Particles
+                // 4. 1,360 Additive Holographic Particles + Hover Wake Sparks
                 ctx.globalCompositeOperation = 'lighter';
+
+                for (let i = hoverSparks.length - 1; i >= 0; i--) {
+                    const hs = hoverSparks[i];
+                    hs.x += hs.vx;
+                    hs.y += hs.vy;
+                    hs.vx *= 0.96;
+                    hs.alpha -= 0.026;
+                    hs.size *= 0.985;
+                    if (hs.alpha <= 0.02) {
+                        hoverSparks.splice(i, 1);
+                        continue;
+                    }
+                    ctx.globalAlpha = hs.alpha;
+                    ctx.drawImage(sprites[hs.sprite], hs.x - hs.size * 0.5, hs.y - hs.size * 0.5, hs.size, hs.size);
+                }
 
                 for (let i = 0; i < COUNT; i++) {
                     const p = particles[i];
@@ -2737,27 +2791,27 @@
                         const dx = proj.sx - pointer.x;
                         const dy = proj.sy - pointer.y;
                         const dist = Math.hypot(dx, dy);
-                        if (dist < 100 && dist > 1) {
-                            const force = (1 - dist / 100) * 0.05;
+                        if (dist < 118 && dist > 1) {
+                            const force = (1 - dist / 118) * 0.068;
                             const tangX = -dy / dist;
                             const tangY = dx / dist;
-                            p.vx += ((dx / dist) * 0.78 + tangX * 0.68) * force + pointer.vx * 0.0012;
-                            p.vy += ((dy / dist) * 0.78 + tangY * 0.68) * force + pointer.vy * 0.0012;
-                            p.vz += (Math.random() - 0.5) * force * 0.85;
-                            p.flare = Math.max(p.flare, 1 - dist / 100);
+                            p.vx += ((dx / dist) * 0.78 + tangX * 0.72) * force + pointer.vx * 0.0014;
+                            p.vy += ((dy / dist) * 0.78 + tangY * 0.72) * force + pointer.vy * 0.0014;
+                            p.vz += (Math.random() - 0.5) * force * 0.9;
+                            p.flare = Math.max(p.flare, (1 - dist / 118) * 1.15);
                         }
                     }
 
-                    const frontShade = Math.max(0.24, Math.min(1, 0.65 - proj.z2 * 0.58));
+                    const frontShade = Math.max(0.24, Math.min(1, 0.65 - proj.z2 * 0.58 + hoverLevel * 0.08));
                     let alpha = frontShade * (0.86 + Math.sin(t * 3.2 + p.seed) * 0.14);
                     if (dst.kind === 'steam') {
                         alpha = (1 - dst.alt * 0.8) * (0.52 + lidLift * 0.35) * frontShade;
                     } else if (dst.kind === 'ember') {
                         alpha = 0.65 + Math.sin(t * 5.2 + p.seed) * 0.32;
                     }
-                    alpha = Math.min(1, alpha + p.flare * 0.45);
+                    alpha = Math.min(1, alpha + p.flare * 0.55);
 
-                    const drawSize = p.size * proj.persp * (1 + p.flare * 0.35) * 6.2;
+                    const drawSize = p.size * proj.persp * (1 + p.flare * 0.42) * 6.2;
                     ctx.globalAlpha = alpha;
                     ctx.drawImage(sprites[p.sprite], proj.sx - drawSize * 0.5, proj.sy - drawSize * 0.5, drawSize, drawSize);
                 }
