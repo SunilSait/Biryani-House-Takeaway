@@ -146,6 +146,16 @@
             color: var(--text-muted);
         }
 
+        [dir="rtl"] .mode-btn-sub,
+        [dir="rtl"] .summary-item-name {
+            direction: ltr;
+            unicode-bidi: embed;
+        }
+
+        [dir="rtl"] .summary-item-name {
+            text-align: right;
+        }
+
         /* ── DISH LIST & STEPPERS ────────────────────────────────── */
         .order-dish-list {
             display: flex;

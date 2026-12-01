@@ -618,149 +618,23 @@ function initCounterAnimation() {
     counters.forEach(el => observer.observe(el));
 }
 
-/* ─── HERO SPICE PARTICLE EFFECTS ──────────────────────── */
+/* ─── HERO AMBIENT BACKGROUND ──────────────────────────── */
 function initHeroSpiceEffects() {
     const heroSections = document.querySelectorAll('.hero-section, .hero2-section');
     if (!heroSections.length) return;
 
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
     heroSections.forEach((hero) => {
-        let themeBg = hero.querySelector('.hero-theme-bg');
-        if (!themeBg) {
-            themeBg = document.createElement('div');
+        if (!hero.querySelector('.hero-theme-bg')) {
+            const themeBg = document.createElement('div');
             themeBg.className = 'hero-theme-bg';
             themeBg.setAttribute('aria-hidden', 'true');
             themeBg.innerHTML = `
                 <div class="hero-ambient-glow orb-saffron"></div>
                 <div class="hero-ambient-glow orb-chili"></div>
                 <div class="hero-ambient-glow orb-turmeric"></div>
-                <canvas class="hero-particle-canvas"></canvas>
             `;
             hero.insertBefore(themeBg, hero.firstChild);
         }
-
-        const canvas = themeBg.querySelector('.hero-particle-canvas');
-        if (!canvas || prefersReducedMotion) {
-            if (canvas) canvas.style.display = 'none';
-            return;
-        }
-
-        const ctx = canvas.getContext('2d');
-        if (!ctx) return;
-
-        let width = 0, height = 0, dpr = 1, particles = [], animId = null, isVisible = true;
-
-        function resize() {
-            const rect = hero.getBoundingClientRect();
-            width = Math.max(rect.width, 320);
-            height = Math.max(rect.height, 400);
-            dpr = Math.min(window.devicePixelRatio || 1, 2);
-            canvas.width = Math.floor(width * dpr);
-            canvas.height = Math.floor(height * dpr);
-            canvas.style.width = width + 'px';
-            canvas.style.height = height + 'px';
-            createParticles();
-        }
-
-        function createParticles() {
-            particles = [];
-            const count = width < 768 ? 20 : 40;
-            for (let i = 0; i < count; i++) {
-                const rand = Math.random();
-                let color, size;
-                if (rand < 0.35) {
-                    color = Math.random() > 0.5 ? '#FDE68A' : '#F59E0B';
-                    size = 1.5 + Math.random() * 2;
-                } else if (rand < 0.65) {
-                    color = Math.random() > 0.5 ? '#FBBF24' : '#CA8A04';
-                    size = 1.2 + Math.random() * 1.8;
-                } else if (rand < 0.85) {
-                    color = '#FFFFFF';
-                    size = 1 + Math.random() * 1.5;
-                } else {
-                    color = '#FDE68A';
-                    size = 3 + Math.random() * 3;
-                }
-                particles.push({
-                    x: Math.random() * width, y: Math.random() * height,
-                    vy: -(0.15 + Math.random() * 0.4), size, color,
-                    alpha: 0.2 + Math.random() * 0.6,
-                    twinkleSpeed: 0.02 + Math.random() * 0.04,
-                    twinklePhase: Math.random() * Math.PI * 2,
-                    wobble: 0.3 + Math.random() * 0.6,
-                    wobblePhase: Math.random() * Math.PI * 2,
-                    wobbleSpeed: 0.01 + Math.random() * 0.02,
-                    isStar: rand >= 0.85, rot: Math.random() * Math.PI * 2,
-                    rotSpeed: (Math.random() - 0.5) * 0.03,
-                });
-            }
-        }
-
-        function drawStar(ctx, x, y, r, rot, alpha, color) {
-            ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
-            ctx.fillStyle = color; ctx.globalAlpha = alpha;
-            ctx.beginPath();
-            for (let i = 0; i < 4; i++) {
-                const a = (i * Math.PI) / 2;
-                ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
-                const ha = a + Math.PI / 4;
-                ctx.lineTo(Math.cos(ha) * (r * 0.25), Math.sin(ha) * (r * 0.25));
-            }
-            ctx.closePath(); ctx.fill(); ctx.restore();
-        }
-
-        function render(time) {
-            if (!isVisible) return;
-            ctx.save(); ctx.scale(dpr, dpr);
-            ctx.clearRect(0, 0, width, height);
-            const isDark = document.documentElement.classList.contains('dark');
-            const t = time * 0.001;
-
-            for (const p of particles) {
-                p.wobblePhase += p.wobbleSpeed;
-                p.x += Math.sin(p.wobblePhase) * p.wobble;
-                p.y += p.vy;
-                p.rot += p.rotSpeed;
-                if (p.y < -20) { p.y = height + 15; p.x = Math.random() * width; }
-                if (p.x < -20) p.x = width + 15;
-                if (p.x > width + 20) p.x = -15;
-
-                p.twinklePhase += p.twinkleSpeed;
-                const tw = (Math.sin(p.twinklePhase) + 1) * 0.5;
-                const ca = Math.max(0.1, Math.min(1, p.alpha * (0.4 + tw * 0.6)));
-
-                if (p.isStar) {
-                    drawStar(ctx, p.x, p.y, p.size, p.rot, ca, p.color);
-                } else {
-                    ctx.save(); ctx.beginPath();
-                    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-                    ctx.fillStyle = p.color; ctx.globalAlpha = ca;
-                    if (isDark) { ctx.shadowBlur = 6; ctx.shadowColor = p.color; }
-                    ctx.fill(); ctx.restore();
-                }
-            }
-            ctx.restore();
-            animId = requestAnimationFrame(render);
-        }
-
-        if ('IntersectionObserver' in window) {
-            const obs = new IntersectionObserver((entries) => {
-                entries.forEach(e => {
-                    if (e.isIntersecting) {
-                        if (!isVisible) { isVisible = true; animId = requestAnimationFrame(render); }
-                    } else {
-                        isVisible = false;
-                        if (animId) { cancelAnimationFrame(animId); animId = null; }
-                    }
-                });
-            }, { threshold: 0.05 });
-            obs.observe(hero);
-        }
-
-        resize();
-        window.addEventListener('resize', debounce(resize, 150));
-        animId = requestAnimationFrame(render);
     });
 }
 

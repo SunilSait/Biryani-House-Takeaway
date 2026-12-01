@@ -355,6 +355,16 @@
             flex-shrink: 0;
         }
 
+        [dir="rtl"] .chef-ingredient-item {
+            direction: ltr;
+            text-align: left;
+        }
+
+        [dir="rtl"] .nutrition-stat-value {
+            direction: ltr;
+            unicode-bidi: embed;
+        }
+
         .chef-nutrition-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -522,7 +532,11 @@
         }
 
         [dir="rtl"] .combo-items-list {
-            text-align: right;
+            text-align: left;
+        }
+
+        [dir="rtl"] .combo-items-list li {
+            direction: ltr;
         }
 
         .combo-items-list li {
@@ -687,7 +701,7 @@
             }
 
             [dir="rtl"] .chef-ingredients-grid {
-                text-align: right;
+                text-align: left;
             }
         }
 

@@ -83,6 +83,15 @@
             line-height: 1.1;
         }
 
+        [dir="rtl"] .hero-stat-value,
+        [dir="rtl"] .package-price,
+        [dir="rtl"] .package-per-head,
+        [dir="rtl"] .event-meta,
+        [dir="rtl"] .addon-price-tag {
+            direction: ltr;
+            unicode-bidi: embed;
+        }
+
         .hero-stat-label {
             font-size: 0.78rem;
             color: var(--text-secondary);
@@ -229,7 +238,13 @@
 
         [dir="rtl"] .package-menu-list,
         [dir="rtl"] .package-feature-list {
-            text-align: right;
+            text-align: left;
+        }
+
+        [dir="rtl"] .package-menu-list li,
+        [dir="rtl"] .package-feature-list li {
+            direction: ltr;
+            text-align: left;
         }
 
         .package-menu-list li,
@@ -670,7 +685,13 @@
         }
 
         [dir="rtl"] .concierge-list {
-            text-align: right;
+            text-align: left;
+        }
+
+        [dir="rtl"] .concierge-item,
+        [dir="rtl"] .concierge-guarantee-row {
+            direction: ltr;
+            text-align: left;
         }
 
         .concierge-item {
@@ -926,7 +947,7 @@
             }
 
             [dir="rtl"] .concierge-guarantees-list {
-                text-align: right;
+                text-align: left;
             }
         }
 

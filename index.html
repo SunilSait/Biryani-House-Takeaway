@@ -501,6 +501,11 @@
             line-height: 1.25;
         }
 
+        [dir="rtl"] .bento-spec-val {
+            direction: ltr;
+            unicode-bidi: embed;
+        }
+
         /* ─── 3. ABOUT PREVIEW (SPLIT + STATS) ─────────────── */
         .about-split {
             display: grid;
@@ -1404,7 +1409,6 @@
                 <div class="hero-ambient-glow orb-saffron"></div>
                 <div class="hero-ambient-glow orb-chili"></div>
                 <div class="hero-ambient-glow orb-turmeric"></div>
-                <canvas class="hero-particle-canvas"></canvas>
             </div>
             <div class="container">
                 <div class="hero-grid">
@@ -2364,8 +2368,8 @@
             }
 
             const sprites = [
-                makeGlowSprite('#FFFBEB', 'rgba(253, 230, 138, 0.94)', 'rgba(245, 158, 11, 0.24)'), // 0: Saffron Gold Spark
-                makeGlowSprite('#FED7AA', 'rgba(249, 115, 22, 0.88)', 'rgba(194, 65, 12, 0.22)'),  // 1: Coal Ember Spark
+                null,
+                null,
                 makeGlowSprite('rgba(255, 252, 246, 0.38)', 'rgba(255, 249, 236, 0.18)', 'rgba(253, 230, 138, 0.02)', true), // 2: Soft Volumetric Steam Puff
                 makeSaffronSprite()                                                                  // 3: Floating Saffron Filament
             ];
@@ -2380,7 +2384,6 @@
 
             const pointer = { x: -9999, y: -9999, vx: 0, vy: 0, inside: false };
             const steamPuffs = [];
-            const embers = [];
             const saffronThreads = [];
             const ripples = [];
             const wakeSparks = [];
@@ -2398,21 +2401,6 @@
                         swayFreq: 1.4 + Math.random() * 1.4,
                         phase: Math.random() * Math.PI * 2,
                         alpha: 0.30 + Math.random() * 0.24
-                    });
-                }
-
-                embers.length = 0;
-                const emberCount = w < 420 ? 24 : 38;
-                for (let i = 0; i < emberCount; i++) {
-                    embers.push({
-                        angleOffset: Math.random() * Math.PI * 2,
-                        radiusFrac: 0.16 + Math.random() * 0.90,
-                        yOffset: Math.random() * 140,
-                        vy: 0.36 + Math.random() * 0.52,
-                        size: 2.8 + Math.random() * 3.1,
-                        phase: Math.random() * Math.PI * 2,
-                        alpha: 0.42 + Math.random() * 0.46,
-                        sprite: i % 4 === 0 ? 1 : 0
                     });
                 }
 
@@ -2468,10 +2456,10 @@
                 ripples.push({ x: cx, y: cy, r: 10, maxR: Math.max(w, h) * 0.54, alpha: 0.72, lw: 1.7 });
                 ripples.push({ x: cx, y: cy, r: 2, maxR: Math.max(w, h) * 0.38, alpha: 0.48, lw: 1.1 });
 
-                // Release concentrated aromatic saffron & ember burst from rice crest
+                // Release concentrated aromatic saffron burst from rice crest
                 const burstX = dishCx;
                 const burstY = steamBaseY + dishH * 0.04;
-                for (let i = 0; i < 22; i++) {
+                for (let i = 0; i < 8; i++) {
                     const ang = -Math.PI * 0.5 + (Math.random() - 0.5) * 2.0;
                     const spd = 1.1 + Math.random() * 2.3;
                     wakeSparks.push({
@@ -2479,10 +2467,10 @@
                         y: burstY + (Math.random() - 0.5) * 18,
                         vx: Math.cos(ang) * spd,
                         vy: Math.sin(ang) * spd - 0.75,
-                        size: i % 5 === 0 ? 15 : (3.2 + Math.random() * 3.0),
+                        size: 15,
                         alpha: 0.92,
                         rot: Math.random() * Math.PI * 2,
-                        sprite: i % 5 === 0 ? 3 : (i % 3 === 0 ? 1 : 0)
+                        sprite: 3
                     });
                 }
             }
@@ -2539,17 +2527,6 @@
                 if (pointer.inside) {
                     pointer.vx = Math.max(-24, Math.min(24, nx - pointer.x));
                     pointer.vy = Math.max(-24, Math.min(24, ny - pointer.y));
-                    if (!reducedMotion && !isDragging && Math.hypot(pointer.vx, pointer.vy) > 2.2 && wakeSparks.length < 32) {
-                        wakeSparks.push({
-                            x: nx + (Math.random() - 0.5) * 6,
-                            y: ny + (Math.random() - 0.5) * 6,
-                            vx: pointer.vx * 0.13 + (Math.random() - 0.5) * 0.4,
-                            vy: pointer.vy * 0.08 - (0.45 + Math.random() * 0.45),
-                            size: 2.5 + Math.random() * 2.0,
-                            alpha: 0.72,
-                            sprite: Math.random() > 0.35 ? 0 : 1
-                        });
-                    }
                 }
                 pointer.x = nx;
                 pointer.y = ny;
@@ -2739,42 +2716,8 @@
                     ctx.restore();
                 }
 
-                // 6. Golden Aroma Embers & Pointer Wake Sparks
+                // 6. Pointer / Burst Saffron Strands
                 ctx.globalCompositeOperation = 'lighter';
-
-                for (let i = 0; i < embers.length; i++) {
-                    const em = embers[i];
-                    if (!reducedMotion) {
-                        em.yOffset += em.vy + steamBoost * 0.45;
-                        em.angleOffset += spinVel * 0.0045;
-                        if (em.yOffset > steamHeight * 1.05) {
-                            em.yOffset = 0;
-                            em.angleOffset = Math.random() * Math.PI * 2;
-                            em.radiusFrac = 0.16 + Math.random() * 0.90;
-                        }
-                    }
-
-                    const baseX = dishCx + Math.cos(em.angleOffset) * (dishW * 0.32) * em.radiusFrac * (1 - em.yOffset / (steamHeight * 2.8));
-                    const sway = Math.sin(t * 1.8 + em.phase) * 6;
-                    let sx = baseX + sway;
-                    let sy = steamBaseY + 26 - em.yOffset;
-
-                    if (pointer.inside) {
-                        const dx = sx - pointer.x;
-                        const dy = sy - pointer.y;
-                        const dist = Math.hypot(dx, dy);
-                        if (dist < 64 && dist > 1) {
-                            const push = (1 - dist / 64) * 14;
-                            sx += (dx / dist) * push;
-                            sy += (dy / dist) * push;
-                        }
-                    }
-
-                    const lifeFade = Math.sin(Math.min(1, (em.yOffset / steamHeight) * 4) * Math.PI * 0.5) * Math.max(0, 1 - em.yOffset / (steamHeight * 1.05));
-                    ctx.globalAlpha = Math.max(0, em.alpha * lifeFade * (0.8 + steamBoost * 0.4));
-                    const sz = em.size * 2.2;
-                    ctx.drawImage(sprites[em.sprite], sx - sz * 0.5, sy - sz * 0.5, sz, sz);
-                }
 
                 for (let i = wakeSparks.length - 1; i >= 0; i--) {
                     const s = wakeSparks[i];
@@ -2782,22 +2725,16 @@
                     s.y += s.vy;
                     s.vx *= 0.96;
                     s.alpha -= 0.022;
-                    if (s.sprite !== 3) s.size *= 0.985;
                     if (s.alpha <= 0.02) {
                         wakeSparks.splice(i, 1);
                         continue;
                     }
                     ctx.globalAlpha = s.alpha;
-                    if (s.sprite === 3) {
-                        ctx.save();
-                        ctx.translate(s.x, s.y);
-                        ctx.rotate((s.rot || 0) + t * 1.5);
-                        ctx.drawImage(sprites[3], -s.size * 0.5, -s.size * 0.3, s.size, s.size * 0.6);
-                        ctx.restore();
-                    } else {
-                        const sz = s.size * 2.2;
-                        ctx.drawImage(sprites[s.sprite], s.x - sz * 0.5, s.y - sz * 0.5, sz, sz);
-                    }
+                    ctx.save();
+                    ctx.translate(s.x, s.y);
+                    ctx.rotate((s.rot || 0) + t * 1.5);
+                    ctx.drawImage(sprites[3], -s.size * 0.5, -s.size * 0.3, s.size, s.size * 0.6);
+                    ctx.restore();
                 }
 
                 pointer.vx *= 0.85;
