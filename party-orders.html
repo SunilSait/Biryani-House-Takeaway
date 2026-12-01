@@ -31,11 +31,11 @@
             grid-template-columns: 1.25fr 1fr;
             gap: 24px;
             align-items: stretch;
-            background: linear-gradient(135deg, rgba(28, 21, 14, 0.96), rgba(46, 34, 22, 0.94));
-            border: 1px solid rgba(253, 230, 138, 0.22);
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
             border-radius: var(--radius-xl);
             padding: 18px;
-            box-shadow: var(--shadow-xl);
+            box-shadow: var(--shadow-lg);
             text-align: center;
         }
 
@@ -58,8 +58,8 @@
         }
 
         .hero-stat-box {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: var(--bg-section-alt);
+            border: 1px solid var(--border-color);
             border-radius: var(--radius-md);
             padding: 16px 12px;
             display: flex;
@@ -70,7 +70,7 @@
         }
 
         .hero-stat-box i {
-            color: var(--accent-light);
+            color: var(--primary);
             font-size: 1.05rem;
             margin-bottom: 4px;
         }
@@ -79,13 +79,13 @@
             font-family: var(--font-heading);
             font-size: 1.45rem;
             font-weight: 600;
-            color: #FFFFFF;
+            color: var(--text-primary);
             line-height: 1.1;
         }
 
         .hero-stat-label {
             font-size: 0.78rem;
-            color: #D6D3D1;
+            color: var(--text-secondary);
         }
 
         /* ── 2. PARTY PACKAGES ─────────────────────────────────────── */
@@ -222,7 +222,9 @@
             display: flex;
             flex-direction: column;
             gap: 9px;
-            margin-bottom: 20px;
+            width: fit-content;
+            max-width: 100%;
+            margin: 0 auto 20px;
         }
 
         [dir="rtl"] .package-menu-list,
@@ -834,6 +836,29 @@
         }
 
         /* ── DARK MODE TWEAKS ──────────────────────────────────────── */
+        html.dark .party-hero-showcase {
+            background: linear-gradient(135deg, rgba(28, 21, 14, 0.96), rgba(46, 34, 22, 0.94));
+            border-color: rgba(253, 230, 138, 0.22);
+            box-shadow: var(--shadow-xl);
+        }
+
+        html.dark .hero-stat-box {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        html.dark .hero-stat-box i {
+            color: var(--accent-light);
+        }
+
+        html.dark .hero-stat-value {
+            color: #FFFFFF;
+        }
+
+        html.dark .hero-stat-label {
+            color: #D6D3D1;
+        }
+
         html.dark .package-card.popular {
             border-color: var(--primary-light);
         }
@@ -843,10 +868,21 @@
             box-shadow: var(--shadow-card);
         }
 
+        @media (min-width: 1025px) {
+            .package-menu-list li,
+            .package-feature-list li {
+                min-height: 2.9em;
+            }
+        }
+
         /* ── RESPONSIVE ────────────────────────────────────────────── */
         @media (max-width: 1024px) {
             .party-hero-showcase {
                 grid-template-columns: 1fr;
+            }
+
+            .party-hero-platter {
+                height: 320px;
             }
 
             .package-card.popular {
@@ -864,6 +900,34 @@
             .inquiry-layout {
                 grid-template-columns: 1fr;
             }
+
+            .inquiry-aside-img {
+                height: clamp(240px, 50vw, 520px);
+                object-position: center 35%;
+            }
+
+            .concierge-list {
+                width: fit-content;
+                max-width: 100%;
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .concierge-guarantees-label {
+                text-align: center;
+            }
+
+            .concierge-guarantees-list {
+                width: fit-content;
+                max-width: 100%;
+                margin-left: auto;
+                margin-right: auto;
+                text-align: left;
+            }
+
+            [dir="rtl"] .concierge-guarantees-list {
+                text-align: right;
+            }
         }
 
         @media (max-width: 768px) {
@@ -872,7 +936,14 @@
             }
 
             .party-hero-platter {
-                height: 200px;
+                height: clamp(220px, 40vw, 290px);
+            }
+
+            .package-media,
+            .event-img-box,
+            .addon-media,
+            .event-story-photo {
+                height: clamp(220px, 47vw, 360px);
             }
 
             .form-grid-2,
@@ -924,7 +995,7 @@
         <div class="container">
             <div class="party-hero-showcase scale-in">
                 <div class="party-hero-platter">
-                    <img src="assets/images/placeholders/party-orders-01-aromatic-saffron-dum-biryani-feast-platt.svg" alt="Aromatic saffron dum biryani feast platter garnished with fried onions and herbs">
+                    <img src="assets/images/generated/party-showcase-platter.jpg" alt="Aromatic saffron dum biryani feast platter garnished with fried onions and herbs">
                 </div>
                 <div class="party-hero-stats">
                     <div class="hero-stat-box">
@@ -968,7 +1039,7 @@
                 <article class="card package-card fade-up">
                     <div class="package-media">
                         <span class="badge package-badge-float badge-tier"><i class="fa-solid fa-award"></i> Silver Tier</span>
-                        <img src="assets/images/placeholders/party-orders-02-hyderabadi-chicken-dum-biryani-tray-for-.svg" alt="Hyderabadi chicken dum biryani tray for 50 guests">
+                        <img src="assets/images/generated/party-package-silver.jpg" alt="Hyderabadi chicken dum biryani tray for 50 guests">
                         <span class="package-guests-pill"><i class="fa-solid fa-users"></i> 50 Guests</span>
                     </div>
                     <div class="package-body">
@@ -982,7 +1053,7 @@
                             <li><i class="fa-solid fa-utensils"></i><span>2 Signature Dum Biryanis (Chicken &amp; Fresh Vegetable)</span></li>
                             <li><i class="fa-solid fa-utensils"></i><span>2 Classic Starters (Paneer Tikka &amp; Samosa Platter)</span></li>
                             <li><i class="fa-solid fa-utensils"></i><span>Mirchi Ka Salan, Burani Raita &amp; Crisp Mint Chutney</span></li>
-                            <li><i class="fa-solid fa-utensils"></i><span>Slow-Simmered Saffron Gulab Jamun (50 Festive Pieces)</span></li>
+                            <li><i class="fa-solid fa-utensils"></i><span>Slow-Simmered Saffron Gulab Jamun (50 Pieces)</span></li>
                         </ul>
 
                         <div class="package-subhead">Package Features</div>
@@ -1005,7 +1076,7 @@
                 <article class="card package-card popular fade-up">
                     <div class="package-media">
                         <span class="badge badge-gold package-badge-float badge-popular"><i class="fa-solid fa-star"></i> Most Popular</span>
-                        <img src="assets/images/placeholders/party-orders-03-royal-saffron-mutton-and-chicken-biryani.svg" alt="Royal saffron mutton and chicken biryani feast for 100 guests">
+                        <img src="assets/images/generated/party-package-gold.jpg" alt="Royal saffron mutton and chicken biryani feast for 100 guests">
                         <span class="package-guests-pill"><i class="fa-solid fa-users"></i> 100 Guests</span>
                     </div>
                     <div class="package-body">
@@ -1016,9 +1087,9 @@
 
                         <div class="package-subhead">Menu Items Included</div>
                         <ul class="package-menu-list">
-                            <li><i class="fa-solid fa-utensils"></i><span>3 Royal Dum Biryanis (Hyderabadi Chicken, Lucknowi Mutton &amp; Veg)</span></li>
-                            <li><i class="fa-solid fa-utensils"></i><span>3 Tandoori Appetizers (Chicken 65, Seekh Kebab &amp; Aloo Tikki)</span></li>
-                            <li><i class="fa-solid fa-utensils"></i><span>2 Heritage Curries (Butter Chicken &amp; Dal Makhani) + Garlic Naan</span></li>
+                            <li><i class="fa-solid fa-utensils"></i><span>3 Royal Dum Biryanis (Chicken, Mutton &amp; Veg Trays)</span></li>
+                            <li><i class="fa-solid fa-utensils"></i><span>3 Tandoori Starters (Chicken 65, Seekh &amp; Tikki)</span></li>
+                            <li><i class="fa-solid fa-utensils"></i><span>2 Heritage Curries (Chicken &amp; Dal) + Garlic Naan</span></li>
                             <li><i class="fa-solid fa-utensils"></i><span>Warm Shahi Tukda, Gulab Jamun &amp; Spiced Masala Chai</span></li>
                         </ul>
 
@@ -1042,7 +1113,7 @@
                 <article class="card package-card fade-up">
                     <div class="package-media">
                         <span class="badge package-badge-float badge-tier"><i class="fa-solid fa-gem"></i> Grand Banquet</span>
-                        <img src="assets/images/placeholders/party-orders-04-grand-platinum-biryani-banquet-spread-fo.svg" alt="Grand platinum biryani banquet spread for 200+ guests">
+                        <img src="assets/images/generated/party-package-platinum.jpg" alt="Grand platinum biryani banquet spread for 200+ guests">
                         <span class="package-guests-pill"><i class="fa-solid fa-users"></i> 200+ Guests</span>
                     </div>
                     <div class="package-body">
@@ -1053,9 +1124,9 @@
 
                         <div class="package-subhead">Menu Items Included</div>
                         <ul class="package-menu-list">
-                            <li><i class="fa-solid fa-utensils"></i><span>4 Heritage Biryanis (Hyderabadi, Awadhi Mutton, Prawn &amp; Jackfruit)</span></li>
+                            <li><i class="fa-solid fa-utensils"></i><span>4 Heritage Biryanis (Lamb, Chicken, Prawn &amp; Veg)</span></li>
                             <li><i class="fa-solid fa-utensils"></i><span>4 Chef-Curated Starters + Signature Chaat Platter</span></li>
-                            <li><i class="fa-solid fa-utensils"></i><span>3 Regional Curries, Assorted Artisanal Breads &amp; Saffron Pulao</span></li>
+                            <li><i class="fa-solid fa-utensils"></i><span>3 Regional Curries, Baked Naan &amp; Saffron Pulao</span></li>
                             <li><i class="fa-solid fa-utensils"></i><span>Royal Dessert Trio, Mango Lassi &amp; Sweet Paan Service</span></li>
                         </ul>
 
@@ -1150,12 +1221,12 @@
             <div class="grid-3 stagger">
                 <article class="card event-card fade-up">
                     <div class="img-overlay-wrap event-img-box">
-                        <img src="assets/images/placeholders/party-orders-05-grand-wedding-reception-dining-tables-an.svg" alt="Grand wedding reception dining tables and celebration lights">
+                        <img src="assets/images/generated/party-event-weddings.jpg" alt="Grand wedding reception dining tables and celebration lights">
                         <div class="event-icon-float"><i class="fa-solid fa-gem"></i></div>
                     </div>
                     <div class="card-body">
                         <h3 class="card-title">Weddings</h3>
-                        <p class="card-text">Sangeet nights, nikah banquets, and grand receptions featuring ceremonial dum-handi unsealing and full hospitality teams.</p>
+                        <p class="card-text">Sangeet nights, nikah banquets, and receptions with ceremonial handi unsealing and full service teams.</p>
                         <span class="event-meta">100 – 1,000+ Guests</span>
                     </div>
                 </article>
@@ -1174,7 +1245,7 @@
 
                 <article class="card event-card fade-up">
                     <div class="img-overlay-wrap event-img-box">
-                        <img src="assets/images/placeholders/party-orders-06-joyful-birthday-dinner-celebration-with-.svg" alt="Joyful birthday dinner celebration with family and friends">
+                        <img src="assets/images/generated/party-event-birthdays.jpg" alt="Joyful birthday dinner celebration with family and friends">
                         <div class="event-icon-float"><i class="fa-solid fa-cake-candles"></i></div>
                     </div>
                     <div class="card-body">
@@ -1186,7 +1257,7 @@
 
                 <article class="card event-card fade-up">
                     <div class="img-overlay-wrap event-img-box">
-                        <img src="assets/images/placeholders/party-orders-07-community-and-religious-gathering-shared.svg" alt="Community and religious gathering shared meal setup">
+                        <img src="assets/images/generated/party-event-religious.jpg" alt="Community and religious gathering shared meal setup">
                         <div class="event-icon-float"><i class="fa-solid fa-hands-praying"></i></div>
                     </div>
                     <div class="card-body">
@@ -1198,19 +1269,19 @@
 
                 <article class="card event-card fade-up">
                     <div class="img-overlay-wrap event-img-box">
-                        <img src="assets/images/placeholders/party-orders-08-warm-house-warming-feast-shared-around-a.svg" alt="Warm house warming feast shared around a dining table">
+                        <img src="assets/images/generated/party-event-housewarming.jpg" alt="Warm house warming feast shared around a dining table">
                         <div class="event-icon-float"><i class="fa-solid fa-house-chimney"></i></div>
                     </div>
                     <div class="card-body">
                         <h3 class="card-title">House Warmings</h3>
-                        <p class="card-text">Effortless drop-off handis and warm appetizers that turn your new home into a welcoming feast without kitchen stress.</p>
+                        <p class="card-text">Effortless drop-off handis and warm appetizers turning your new home into a welcoming feast for guests.</p>
                         <span class="event-meta">50 – 120 Guests</span>
                     </div>
                 </article>
 
                 <article class="card event-card fade-up">
                     <div class="img-overlay-wrap event-img-box">
-                        <img src="assets/images/placeholders/party-orders-09-festive-indian-spices-and-celebratory-di.svg" alt="Festive Indian spices and celebratory Diwali and Eid dishes">
+                        <img src="assets/images/generated/party-event-festivals.jpg" alt="Festive Indian spices and celebratory Diwali and Eid dishes">
                         <div class="event-icon-float"><i class="fa-solid fa-sun"></i></div>
                     </div>
                     <div class="card-body">
@@ -1237,7 +1308,7 @@
             <div class="grid-3 stagger">
                 <article class="card addon-card fade-up">
                     <div class="addon-media">
-                        <img src="assets/images/placeholders/party-orders-10-freshly-baked-flatbreads-and-naan-from-t.svg" alt="Freshly baked flatbreads and naan from the tandoor">
+                        <img src="assets/images/generated/party-addon-naan-station.jpg" alt="Freshly baked flatbreads and naan from the tandoor">
                         <span class="addon-price-tag">$4.50 / guest</span>
                     </div>
                     <div class="addon-body">
@@ -1273,7 +1344,7 @@
 
                 <article class="card addon-card fade-up">
                     <div class="addon-media">
-                        <img src="assets/images/placeholders/party-orders-11-curated-festive-dessert-table-and-sweet-.svg" alt="Curated festive dessert table and sweet platters">
+                        <img src="assets/images/generated/party-addon-dessert-bar.jpg" alt="Curated festive dessert table and sweet platters">
                         <span class="addon-price-tag">$5.50 / guest</span>
                     </div>
                     <div class="addon-body">
@@ -1291,7 +1362,7 @@
 
                 <article class="card addon-card fade-up">
                     <div class="addon-media">
-                        <img src="assets/images/placeholders/party-orders-12-refreshing-indian-beverages-and-mango-la.svg" alt="Refreshing Indian beverages and mango lassi bar">
+                        <img src="assets/images/generated/party-addon-beverages.jpg" alt="Refreshing Indian beverages and mango lassi bar">
                         <span class="addon-price-tag">$3.50 / guest</span>
                     </div>
                     <div class="addon-body">
@@ -1309,7 +1380,7 @@
 
                 <article class="card addon-card fade-up">
                     <div class="addon-media">
-                        <img src="assets/images/placeholders/party-orders-13-warm-festive-banquet-table-styling-and-f.svg" alt="Warm festive banquet table styling and floral decor">
+                        <img src="assets/images/generated/party-addon-decor.jpg" alt="Warm festive banquet table styling and floral decor">
                         <span class="addon-price-tag">From $450</span>
                     </div>
                     <div class="addon-body">
@@ -1327,7 +1398,7 @@
 
                 <article class="card addon-card fade-up">
                     <div class="addon-media">
-                        <img src="assets/images/placeholders/party-orders-14-atmospheric-evening-dining-room-with-liv.svg" alt="Atmospheric evening dining room with live musical ambiance">
+                        <img src="assets/images/generated/party-addon-live-music.jpg" alt="Atmospheric evening dining room with live musical ambiance">
                         <span class="addon-price-tag">From $600</span>
                     </div>
                     <div class="addon-body">
@@ -1360,7 +1431,7 @@
             <div class="grid-3 stagger">
                 <article class="card event-story-card fade-up">
                     <div class="event-story-photo">
-                        <img src="assets/images/placeholders/party-orders-15-plated-wedding-reception-dinner-service-.svg" alt="Plated wedding reception dinner service by Biryani House">
+                        <img src="assets/images/generated/party-story-wedding.jpg" alt="Plated wedding reception dinner service by Biryani House">
                         <span class="event-story-tag"><i class="fa-solid fa-gem"></i> Wedding Reception • 280 Guests</span>
                     </div>
                     <div class="event-story-body">
@@ -1375,7 +1446,7 @@
                             "When chefs unsealed the Lucknowi mutton handis, the saffron aroma filled the marquee. Guests are still texting weeks later about our biryani and live kebab station."
                         </p>
                         <div class="event-story-author">
-                            <img src="assets/images/placeholders/party-orders-16-tariq-and-sana-rahman.svg" alt="Tariq and Sana Rahman" class="testimonial-avatar">
+                            <img src="assets/images/generated/party-reviewer-tariq-sana.jpg" alt="Tariq and Sana Rahman" class="testimonial-avatar">
                             <div class="event-story-author-meta">
                                 <div class="testimonial-name">Tariq &amp; Sana Rahman</div>
                                 <div class="testimonial-role">Platinum Grandeur Package</div>
@@ -1386,7 +1457,7 @@
 
                 <article class="card event-story-card fade-up">
                     <div class="event-story-photo">
-                        <img src="assets/images/placeholders/party-orders-17-corporate-annual-summit-catering-buffet-.svg" alt="Corporate annual summit catering buffet setup">
+                        <img src="assets/images/generated/party-story-corporate.jpg" alt="Corporate annual summit catering buffet setup">
                         <span class="event-story-tag"><i class="fa-solid fa-briefcase"></i> Corporate Gala • 150 Guests</span>
                     </div>
                     <div class="event-story-body">
@@ -1401,7 +1472,7 @@
                             "Setup finished 25 minutes early, every vegan and halal tray was impeccably labeled, and the Hyderabadi chicken biryani stayed piping hot through both keynote speeches."
                         </p>
                         <div class="event-story-author">
-                            <img src="assets/images/placeholders/party-orders-18-priya-deshmukh.svg" alt="Priya Deshmukh" class="testimonial-avatar">
+                            <img src="assets/images/generated/party-reviewer-priya-deshmukh.jpg" alt="Priya Deshmukh" class="testimonial-avatar">
                             <div class="event-story-author-meta">
                                 <div class="testimonial-name">Priya Deshmukh</div>
                                 <div class="testimonial-role">Operations Lead, Northstar Tech</div>
@@ -1412,7 +1483,7 @@
 
                 <article class="card event-story-card fade-up">
                     <div class="event-story-photo">
-                        <img src="assets/images/placeholders/party-orders-19-festive-community-diwali-dinner-evening-.svg" alt="Festive community Diwali dinner evening ambiance">
+                        <img src="assets/images/generated/party-story-diwali.jpg" alt="Festive community Diwali dinner evening ambiance">
                         <span class="event-story-tag"><i class="fa-solid fa-sun"></i> Diwali Feast • 110 Guests</span>
                     </div>
                     <div class="event-story-body">
@@ -1427,7 +1498,7 @@
                             "From the marigold buffet styling to the mango lassi bar and jackfruit biryani for our vegetarian elders, Biryani House made hosting 110 neighbors feel completely effortless."
                         </p>
                         <div class="event-story-author">
-                            <img src="assets/images/placeholders/party-orders-20-vikram-meera-nair.svg" alt="Vikram &amp; Meera Nair" class="testimonial-avatar">
+                            <img src="assets/images/generated/party-reviewer-vikram-meera.jpg" alt="Vikram &amp; Meera Nair" class="testimonial-avatar">
                             <div class="event-story-author-meta">
                                 <div class="testimonial-name">Vikram &amp; Meera Nair</div>
                                 <div class="testimonial-role">Gold Royal + Decoration Setup</div>
@@ -1453,7 +1524,7 @@
             <div class="inquiry-layout">
                 <!-- Concierge Aside -->
                 <aside class="inquiry-aside slide-left">
-                    <img src="assets/images/placeholders/party-orders-21-chef-prepared-traditional-copper-pot-dum.svg" alt="Chef-prepared traditional copper pot dum biryani" class="inquiry-aside-img">
+                    <img src="assets/images/generated/party-concierge-handi.jpg" alt="Chef-prepared traditional copper pot dum biryani" class="inquiry-aside-img">
                     <div class="inquiry-aside-body">
                         <h3 class="inquiry-aside-title">Catering Concierge</h3>
                         <p class="inquiry-aside-desc">

@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Now — Biryani House &amp; Takeaway</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ── ORDER NOW PAGE LAYOUT ───────────────────────────────── */
+        .order-page-section {
+            padding-top: 52px;
+        }
+
+        .order-header-center {
+            text-align: center;
+            max-width: 680px;
+            margin: 0 auto 40px;
+        }
+
+        .order-header-center .section-label {
+            justify-content: center;
+        }
+
+        .order-header-center .section-title {
+            font-size: clamp(2rem, 4vw, 2.9rem);
+            margin-bottom: 12px;
+        }
+
+        .order-header-center .section-desc {
+            margin: 0 auto;
+        }
+
+        .order-grid {
+            display: grid;
+            grid-template-columns: 1.25fr 1fr;
+            gap: 28px;
+            align-items: start;
+        }
+
+        .order-panel {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-xl);
+            padding: 28px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .order-panel-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .order-panel-title {
+            font-size: 1.25rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0;
+        }
+
+        .order-panel-title i {
+            color: var(--primary);
+            font-size: 1.05rem;
+        }
+
+        .order-step-badge {
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--primary);
+            background: rgba(154, 91, 10, 0.1);
+            padding: 4px 10px;
+            border-radius: var(--radius-full);
+        }
+
+        html.dark .order-step-badge {
+            color: var(--primary-light);
+            background: rgba(251, 191, 36, 0.14);
+        }
+
+        /* ── FULFILLMENT MODE SWITCH ─────────────────────────────── */
+        .order-mode-switch {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .mode-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 4px;
+            padding: 14px 12px;
+            border-radius: var(--radius-md);
+            border: 1.5px solid var(--border-color);
+            background: var(--bg-section-alt);
+            color: var(--text-primary);
+            transition: border-color var(--transition-fast), background var(--transition-fast), box-shadow var(--transition-fast);
+        }
+
+        .mode-btn:hover {
+            border-color: var(--primary);
+        }
+
+        .mode-btn.active {
+            border-color: var(--primary);
+            background: rgba(154, 91, 10, 0.08);
+            box-shadow: 0 0 0 2px rgba(154, 91, 10, 0.12);
+        }
+
+        html.dark .mode-btn.active {
+            border-color: var(--primary-light);
+            background: rgba(251, 191, 36, 0.12);
+            box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.15);
+        }
+
+        .mode-btn-title {
+            font-size: 0.92rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .mode-btn-title i {
+            color: var(--primary);
+        }
+
+        html.dark .mode-btn-title i {
+            color: var(--primary-light);
+        }
+
+        .mode-btn-sub {
+            font-size: 0.76rem;
+            color: var(--text-muted);
+        }
+
+        /* ── DISH LIST & STEPPERS ────────────────────────────────── */
+        .order-dish-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .order-dish-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 14px 16px;
+            border: 1.5px solid var(--border-light);
+            border-radius: var(--radius-md);
+            background: var(--bg-main);
+            transition: border-color var(--transition-fast), background var(--transition-fast);
+        }
+
+        .order-dish-row.is-selected {
+            border-color: var(--primary);
+            background: rgba(154, 91, 10, 0.04);
+        }
+
+        html.dark .order-dish-row.is-selected {
+            border-color: var(--primary-light);
+            background: rgba(251, 191, 36, 0.08);
+        }
+
+        .dish-info {
+            min-width: 0;
+            flex: 1;
+            text-align: start;
+        }
+
+        .dish-title {
+            font-family: var(--font-heading);
+            font-size: 1.02rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            line-height: 1.3;
+        }
+
+        .dish-meta {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .dish-controls {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-shrink: 0;
+        }
+
+        .dish-price {
+            font-weight: 600;
+            font-size: 0.94rem;
+            color: var(--primary);
+            min-width: 56px;
+            text-align: end;
+        }
+
+        html.dark .dish-price {
+            color: var(--primary-light);
+        }
+
+        .qty-stepper {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-full);
+            padding: 4px 6px;
+        }
+
+        .qty-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: var(--radius-full);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            color: var(--text-primary);
+            background: var(--bg-section-alt);
+            transition: background var(--transition-fast), color var(--transition-fast);
+        }
+
+        .qty-btn:hover {
+            background: var(--primary);
+            color: #FFFFFF;
+        }
+
+        .qty-val {
+            min-width: 20px;
+            text-align: center;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        /* ── SPICE LEVEL & QUICK LINKS ───────────────────────────── */
+        .spice-block {
+            padding-top: 16px;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .spice-pills {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .spice-pill {
+            padding: 10px 12px;
+            border-radius: var(--radius-md);
+            border: 1.5px solid var(--border-color);
+            background: var(--bg-section-alt);
+            color: var(--text-secondary);
+            font-size: 0.84rem;
+            font-weight: 500;
+            text-align: center;
+            transition: border-color var(--transition-fast), background var(--transition-fast), color var(--transition-fast);
+        }
+
+        .spice-pill:hover {
+            border-color: var(--primary);
+        }
+
+        .spice-pill.active {
+            border-color: var(--primary);
+            background: var(--primary);
+            color: #FFFFFF;
+        }
+
+        .order-menu-links {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border-light);
+            font-size: 0.84rem;
+        }
+
+        .order-inline-link {
+            color: var(--primary);
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        html.dark .order-inline-link {
+            color: var(--primary-light);
+        }
+
+        .order-inline-link:hover {
+            text-decoration: underline;
+        }
+
+        /* ── CHECKOUT SUMMARY & FORM ─────────────────────────────── */
+        .order-summary-box {
+            background: var(--bg-section-alt);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            margin-bottom: 20px;
+        }
+
+        .summary-items-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed var(--border-color);
+            font-size: 0.86rem;
+        }
+
+        .summary-item-row,
+        .summary-total-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .summary-item-name {
+            color: var(--text-secondary);
+            text-align: start;
+        }
+
+        .summary-item-amt {
+            font-weight: 600;
+            color: var(--text-primary);
+            white-space: nowrap;
+        }
+
+        .summary-empty {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            padding: 6px 0;
+        }
+
+        .summary-totals {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            font-size: 0.86rem;
+            color: var(--text-secondary);
+        }
+
+        .summary-total-row.is-grand {
+            margin-top: 4px;
+            padding-top: 8px;
+            border-top: 1px solid var(--border-color);
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .summary-total-row.is-grand strong {
+            color: var(--primary);
+        }
+
+        html.dark .summary-total-row.is-grand strong {
+            color: var(--primary-light);
+        }
+
+        .order-alert {
+            display: none;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 14px;
+            margin-bottom: 16px;
+            border-radius: var(--radius-md);
+            background: rgba(185, 28, 28, 0.08);
+            border: 1px solid rgba(185, 28, 28, 0.35);
+            color: #991B1B;
+            font-size: 0.84rem;
+            font-weight: 500;
+        }
+
+        html.dark .order-alert {
+            background: rgba(239, 68, 68, 0.14);
+            color: #FCA5A5;
+        }
+
+        .order-alert.visible {
+            display: flex;
+        }
+
+        .order-submit-note {
+            text-align: center;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-top: 12px;
+        }
+
+        /* ── ORDER CONFIRMATION PANEL ────────────────────────────── */
+        .order-confirmation {
+            display: none;
+            text-align: center;
+            padding: 14px 6px 6px;
+        }
+
+        .order-confirmation.visible {
+            display: block;
+        }
+
+        .order-confirm-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: var(--radius-full);
+            background: rgba(154, 91, 10, 0.12);
+            color: var(--primary);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.7rem;
+            margin-bottom: 14px;
+        }
+
+        html.dark .order-confirm-icon {
+            background: rgba(251, 191, 36, 0.15);
+            color: var(--primary-light);
+        }
+
+        .order-ref-pill {
+            display: inline-block;
+            padding: 5px 14px;
+            border-radius: var(--radius-full);
+            background: var(--bg-section-alt);
+            border: 1px solid var(--border-color);
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin: 10px 0 16px;
+        }
+
+        html.dark .order-ref-pill {
+            color: var(--primary-light);
+        }
+
+        .order-confirm-details {
+            text-align: start;
+            background: var(--bg-section-alt);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-md);
+            padding: 14px 16px;
+            font-size: 0.86rem;
+            line-height: 1.65;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+        }
+
+        /* ── ORDER SIDEBAR VISUAL CARD ───────────────────────────── */
+        .order-right-col {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .order-visual-card {
+            position: relative;
+            width: 100%;
+            height: 210px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-card);
+            overflow: hidden;
+            box-shadow: var(--shadow-card);
+            background: var(--bg-card);
+            margin: 0;
+        }
+
+        .order-visual-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+            transition: transform var(--transition-slow);
+        }
+
+        .order-visual-card:hover img {
+            transform: scale(1.04);
+        }
+
+        .order-visual-caption {
+            position: absolute;
+            bottom: 14px;
+            inset-inline-start: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 14px;
+            border-radius: var(--radius-full);
+            background: rgba(15, 11, 7, 0.84);
+            color: #FAF7F0;
+            border: 1px solid rgba(253, 230, 138, 0.25);
+            font-size: 0.78rem;
+            font-weight: 600;
+            backdrop-filter: blur(8px);
+        }
+
+        .order-visual-caption i {
+            color: #FBBF24;
+        }
+
+        /* ── RESPONSIVE ──────────────────────────────────────────── */
+        @media (max-width: 1024px) {
+            .order-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .order-visual-card {
+                height: clamp(220px, 42vw, 360px);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .order-page-section {
+                padding-top: 36px;
+            }
+
+            .order-panel {
+                padding: 22px 18px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .order-dish-row {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            .dish-controls {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .dish-price {
+                text-align: start;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .order-panel {
+                padding: 18px 14px;
+            }
+
+            .order-mode-switch,
+            .spice-pills {
+                grid-template-columns: 1fr;
+            }
+
+            .order-menu-links {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="navbar-placeholder"></div>
+
+    <main>
+        <section class="section order-page-section">
+            <div class="container">
+                <header class="order-header-center fade-up">
+                    <span class="section-label"><i class="fa-solid fa-bag-shopping"></i> QUICK TAKEAWAY &amp; DELIVERY</span>
+                    <h1 class="section-title">Order Now</h1>
+                    <p class="section-desc">
+                        Select your freshly sealed dum biryani, set your spice preference, and submit for express kitchen pickup or hot delivery.
+                    </p>
+                </header>
+
+                <div class="order-grid">
+                    <!-- Column 1: Simple Dish & Customization Builder -->
+                    <div class="order-panel fade-up">
+                        <div class="order-panel-head">
+                            <h2 class="order-panel-title">
+                                <i class="fa-solid fa-utensils"></i>
+                                <span>Select Dishes</span>
+                            </h2>
+                            <span class="order-step-badge">Step 1 of 2</span>
+                        </div>
+
+                        <!-- Pickup vs Delivery Toggle -->
+                        <div class="order-mode-switch" role="radiogroup" aria-label="Order fulfillment type">
+                            <button type="button" class="mode-btn active" data-mode="pickup" aria-checked="true" role="radio">
+                                <span class="mode-btn-title"><i class="fa-solid fa-store"></i> Takeaway Pickup</span>
+                                <span class="mode-btn-sub">Ready in 15–20 min &bull; Free</span>
+                            </button>
+                            <button type="button" class="mode-btn" data-mode="delivery" aria-checked="false" role="radio">
+                                <span class="mode-btn-title"><i class="fa-solid fa-motorcycle"></i> Hot Delivery</span>
+                                <span class="mode-btn-sub">35–45 min &bull; $3.99 fee</span>
+                            </button>
+                        </div>
+
+                        <!-- Quick-Order Dish Rows -->
+                        <div class="order-dish-list" id="order-dish-list"></div>
+
+                        <!-- Spice Preference -->
+                        <div class="spice-block">
+                            <span class="form-label">Spice Level Preference</span>
+                            <div class="spice-pills" role="radiogroup" aria-label="Spice level">
+                                <button type="button" class="spice-pill" data-spice="Mild" role="radio" aria-checked="false">Mild</button>
+                                <button type="button" class="spice-pill active" data-spice="Medium" role="radio" aria-checked="true">Medium</button>
+                                <button type="button" class="spice-pill" data-spice="Hyderabadi Spicy" role="radio" aria-checked="false">Spicy</button>
+                            </div>
+                        </div>
+
+                        <div class="order-menu-links">
+                            <a href="menu.html" class="order-inline-link">
+                                <i class="fa-solid fa-book-open"></i>
+                                <span>Browse Full Menu</span>
+                            </a>
+                            <a href="party-orders.html" class="order-inline-link">
+                                <i class="fa-solid fa-people-group"></i>
+                                <span>Catering for 50+ Guests</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Column 2: Summary, Checkout Form & Dispatch Visual -->
+                    <div class="order-right-col">
+                        <div class="order-panel order-checkout-card fade-up">
+                            <div class="order-panel-head">
+                                <h2 class="order-panel-title">
+                                    <i class="fa-solid fa-receipt"></i>
+                                    <span>Your Order</span>
+                                </h2>
+                                <span class="order-step-badge">Step 2 of 2</span>
+                            </div>
+
+                            <div id="order-form-wrap">
+                                <div class="order-summary-box" aria-live="polite">
+                                    <div class="summary-items-list" id="summary-items-list"></div>
+                                    <div class="summary-totals">
+                                        <div class="summary-total-row">
+                                            <span>Subtotal</span>
+                                            <span id="summary-subtotal">$0.00</span>
+                                        </div>
+                                        <div class="summary-total-row">
+                                            <span id="summary-fee-label">Takeaway Fee</span>
+                                            <span id="summary-fee">$0.00</span>
+                                        </div>
+                                        <div class="summary-total-row is-grand">
+                                            <span>Total</span>
+                                            <strong id="summary-total">$0.00</strong>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="order-alert" id="order-alert" role="alert">
+                                    <i class="fa-solid fa-circle-exclamation"></i>
+                                    <span id="order-alert-text">Please complete the required fields.</span>
+                                </div>
+
+                                <form id="quick-order-form" novalidate>
+                                    <div class="form-group">
+                                        <label for="order-name" class="form-label">Full Name *</label>
+                                        <input type="text" id="order-name" name="name" class="form-input" placeholder="Your full name" autocomplete="name" required>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="order-phone" class="form-label">Phone Number *</label>
+                                        <input type="tel" id="order-phone" name="phone" class="form-input" placeholder="+44 20 7946 0000" autocomplete="tel" required>
+                                    </div>
+
+                                    <div class="form-group" id="pickup-branch-group">
+                                        <label for="order-branch" class="form-label">Pickup Kitchen *</label>
+                                        <select id="order-branch" name="branch" class="form-input">
+                                            <option value="Shoreditch — 142 Brick Lane">Shoreditch — 142 Brick Lane</option>
+                                            <option value="Soho — 48 Wardour Street">Soho — 48 Wardour Street</option>
+                                            <option value="Ealing — 29 The Broadway">Ealing — 29 The Broadway</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="form-group" id="delivery-address-group" hidden>
+                                        <label for="order-address" class="form-label">Delivery Address *</label>
+                                        <input type="text" id="order-address" name="address" class="form-input" placeholder="Flat, street address &amp; postcode" autocomplete="street-address">
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="order-notes" class="form-label">Kitchen Notes (Optional)</label>
+                                        <input type="text" id="order-notes" name="notes" class="form-input" placeholder="Allergy note, extra raita, or cutlery request">
+                                    </div>
+
+                                    <button type="submit" class="btn btn-primary w-full btn-lg">
+                                        <i class="fa-solid fa-bag-shopping"></i>
+                                        <span>Place Order (<span id="order-btn-total">$0.00</span>)</span>
+                                    </button>
+                                    <p class="order-submit-note">Pay at collection or contactless on delivery.</p>
+                                </form>
+                            </div>
+
+                            <!-- Instant Confirmation State -->
+                            <div class="order-confirmation" id="order-confirmation" role="status" aria-live="polite">
+                                <div class="order-confirm-icon">
+                                    <i class="fa-solid fa-check"></i>
+                                </div>
+                                <h3>Order Confirmed</h3>
+                                <span class="order-ref-pill" id="confirm-ref">Order #BH-1024</span>
+                                <div class="order-confirm-details" id="confirm-details"></div>
+                                <button type="button" class="btn btn-secondary w-full" id="new-order-btn">
+                                    <i class="fa-solid fa-rotate-left"></i>
+                                    <span>Start Another Order</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <figure class="order-visual-card fade-up">
+                            <img src="assets/images/hero-biryani.jpg" alt="Steaming copper handi of saffron dum biryani with raita and mirchi ka salan">
+                            <figcaption class="order-visual-caption">
+                                <i class="fa-solid fa-fire-flame-curved" aria-hidden="true"></i>
+                                <span>Packed Steaming Hot to Order</span>
+                            </figcaption>
+                        </figure>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="components.js"></script>
+    <script>
+        (function initQuickOrderPage() {
+            const DELIVERY_FEE = 3.99;
+
+            const catalog = [
+                { id: 'hyderabadi-mutton', name: 'Hyderabadi Kacchi Mutton Dum', meta: 'Hyderabadi • Bone-In Goat', price: 18.99, qty: 0 },
+                { id: 'zafrani-chicken', name: 'Zafrani Chicken Dum Biryani', meta: 'Hyderabadi • Bestseller', price: 16.49, qty: 0 },
+                { id: 'lucknowi-murgh', name: 'Lucknowi Murgh Yakhni Biryani', meta: 'Lucknowi • Mild Aromatic', price: 16.99, qty: 0 },
+                { id: 'subz-nizami', name: 'Subz Nizami Handi Biryani', meta: 'Vegetarian • Paneer & Veg', price: 14.49, qty: 0 },
+                { id: 'kolkata-mutton', name: 'Kolkata Royal Mutton Biryani', meta: 'Kolkata • With Saffron Aloo', price: 18.49, qty: 0 },
+                { id: 'thalassery-prawn', name: 'Thalassery Prawn Dum Biryani', meta: 'Malabar • Coastal Spice', price: 20.49, qty: 0 },
+                { id: 'salan-raita', name: 'Mirchi Ka Salan & Raita Duo', meta: 'Essential Side • 2 Cups', price: 6.99, qty: 0 },
+                { id: 'pyaz-bhaji', name: 'Crispy Pyaz Bhaji & Chutney', meta: 'Starter • 6 Pieces', price: 6.49, qty: 0 }
+            ];
+
+            let fulfillmentMode = 'pickup';
+            let spiceLevel = 'Medium';
+
+            const listEl = document.getElementById('order-dish-list');
+            const summaryItemsEl = document.getElementById('summary-items-list');
+            const subtotalEl = document.getElementById('summary-subtotal');
+            const feeLabelEl = document.getElementById('summary-fee-label');
+            const feeEl = document.getElementById('summary-fee');
+            const totalEl = document.getElementById('summary-total');
+            const btnTotalEl = document.getElementById('order-btn-total');
+
+            const modeBtns = document.querySelectorAll('.mode-btn');
+            const spiceBtns = document.querySelectorAll('.spice-pill');
+            const branchGroup = document.getElementById('pickup-branch-group');
+            const addressGroup = document.getElementById('delivery-address-group');
+            const branchSelect = document.getElementById('order-branch');
+            const addressInput = document.getElementById('order-address');
+
+            const formWrap = document.getElementById('order-form-wrap');
+            const formEl = document.getElementById('quick-order-form');
+            const alertEl = document.getElementById('order-alert');
+            const alertTextEl = document.getElementById('order-alert-text');
+            const confirmBox = document.getElementById('order-confirmation');
+            const confirmRefEl = document.getElementById('confirm-ref');
+            const confirmDetailsEl = document.getElementById('confirm-details');
+            const newOrderBtn = document.getElementById('new-order-btn');
+
+            function formatMoney(amount) {
+                return '$' + amount.toFixed(2);
+            }
+
+            function upsertDishSelection(dishName, dishPriceText, qtyToAdd) {
+                const normalized = (dishName || '').trim().toLowerCase();
+                if (!normalized) return;
+
+                const existing = catalog.find(item => item.name.toLowerCase() === normalized);
+                if (existing) {
+                    existing.qty += qtyToAdd;
+                    return;
+                }
+
+                const parsedPrice = parseFloat(String(dishPriceText || '').replace(/[^0-9.]/g, ''));
+                catalog.unshift({
+                    id: 'custom-' + catalog.length,
+                    name: dishName.trim(),
+                    meta: 'Selected Dish',
+                    price: Number.isFinite(parsedPrice) && parsedPrice > 0 ? parsedPrice : 17.99,
+                    qty: qtyToAdd
+                });
+            }
+
+            function loadInitialSelection() {
+                const params = new URLSearchParams(window.location.search);
+                const paramBranch = (params.get('branch') || '').toLowerCase();
+                if (paramBranch && branchSelect) {
+                    const branchMap = {
+                        shoreditch: 'Shoreditch — 142 Brick Lane',
+                        soho: 'Soho — 48 Wardour Street',
+                        ealing: 'Ealing — 29 The Broadway'
+                    };
+                    if (branchMap[paramBranch]) branchSelect.value = branchMap[paramBranch];
+                }
+
+                const paramDish = params.get('dish');
+                const paramPrice = params.get('price');
+                if (paramDish) {
+                    upsertDishSelection(paramDish, paramPrice, 1);
+                    return;
+                }
+
+                try {
+                    const stored = JSON.parse(localStorage.getItem('bh_order_cart') || '[]');
+                    if (Array.isArray(stored) && stored.length > 0) {
+                        stored.forEach(entry => {
+                            if (entry && entry.dish) {
+                                upsertDishSelection(entry.dish, entry.price, Math.max(1, Number(entry.qty) || 1));
+                            }
+                        });
+                        return;
+                    }
+                } catch (err) {
+                    // Ignore storage restrictions
+                }
+
+                catalog[1].qty = 1;
+            }
+
+            function renderDishRows() {
+                if (!listEl) return;
+                listEl.textContent = '';
+
+                catalog.forEach((item, index) => {
+                    const row = document.createElement('div');
+                    row.className = 'order-dish-row' + (item.qty > 0 ? ' is-selected' : '');
+
+                    const info = document.createElement('div');
+                    info.className = 'dish-info';
+
+                    const title = document.createElement('div');
+                    title.className = 'dish-title';
+                    title.textContent = item.name;
+
+                    const meta = document.createElement('div');
+                    meta.className = 'dish-meta';
+                    meta.textContent = item.meta;
+
+                    info.appendChild(title);
+                    info.appendChild(meta);
+
+                    const controls = document.createElement('div');
+                    controls.className = 'dish-controls';
+
+                    const price = document.createElement('span');
+                    price.className = 'dish-price';
+                    price.textContent = formatMoney(item.price);
+
+                    const stepper = document.createElement('div');
+                    stepper.className = 'qty-stepper';
+
+                    const minusBtn = document.createElement('button');
+                    minusBtn.type = 'button';
+                    minusBtn.className = 'qty-btn';
+                    minusBtn.setAttribute('aria-label', 'Decrease quantity of ' + item.name);
+                    minusBtn.innerHTML = '<i class="fa-solid fa-minus" aria-hidden="true"></i>';
+                    minusBtn.addEventListener('click', () => {
+                        if (catalog[index].qty > 0) {
+                            catalog[index].qty -= 1;
+                            renderDishRows();
+                            renderSummary();
+                        }
+                    });
+
+                    const qtyVal = document.createElement('span');
+                    qtyVal.className = 'qty-val';
+                    qtyVal.textContent = String(item.qty);
+
+                    const plusBtn = document.createElement('button');
+                    plusBtn.type = 'button';
+                    plusBtn.className = 'qty-btn';
+                    plusBtn.setAttribute('aria-label', 'Increase quantity of ' + item.name);
+                    plusBtn.innerHTML = '<i class="fa-solid fa-plus" aria-hidden="true"></i>';
+                    plusBtn.addEventListener('click', () => {
+                        catalog[index].qty += 1;
+                        renderDishRows();
+                        renderSummary();
+                    });
+
+                    stepper.appendChild(minusBtn);
+                    stepper.appendChild(qtyVal);
+                    stepper.appendChild(plusBtn);
+
+                    controls.appendChild(price);
+                    controls.appendChild(stepper);
+
+                    row.appendChild(info);
+                    row.appendChild(controls);
+                    listEl.appendChild(row);
+                });
+            }
+
+            function renderSummary() {
+                if (!summaryItemsEl) return;
+                summaryItemsEl.textContent = '';
+
+                const chosen = catalog.filter(item => item.qty > 0);
+                let subtotal = 0;
+
+                if (chosen.length === 0) {
+                    const empty = document.createElement('div');
+                    empty.className = 'summary-empty';
+                    empty.textContent = 'Select at least one dish to build your order.';
+                    summaryItemsEl.appendChild(empty);
+                } else {
+                    chosen.forEach(item => {
+                        const lineTotal = item.price * item.qty;
+                        subtotal += lineTotal;
+
+                        const line = document.createElement('div');
+                        line.className = 'summary-item-row';
+
+                        const nameEl = document.createElement('span');
+                        nameEl.className = 'summary-item-name';
+                        nameEl.textContent = item.qty + ' x ' + item.name;
+
+                        const amtEl = document.createElement('span');
+                        amtEl.className = 'summary-item-amt';
+                        amtEl.textContent = formatMoney(lineTotal);
+
+                        line.appendChild(nameEl);
+                        line.appendChild(amtEl);
+                        summaryItemsEl.appendChild(line);
+                    });
+                }
+
+                const fee = chosen.length > 0 && fulfillmentMode === 'delivery' ? DELIVERY_FEE : 0;
+                const total = subtotal + fee;
+
+                if (subtotalEl) subtotalEl.textContent = formatMoney(subtotal);
+                if (feeLabelEl) feeLabelEl.textContent = fulfillmentMode === 'delivery' ? 'Delivery Fee' : 'Takeaway Fee';
+                if (feeEl) feeEl.textContent = fee === 0 ? 'Free' : formatMoney(fee);
+                if (totalEl) totalEl.textContent = formatMoney(total);
+                if (btnTotalEl) btnTotalEl.textContent = formatMoney(total);
+            }
+
+            function syncFulfillmentUI() {
+                modeBtns.forEach(btn => {
+                    const isActive = btn.dataset.mode === fulfillmentMode;
+                    btn.classList.toggle('active', isActive);
+                    btn.setAttribute('aria-checked', String(isActive));
+                });
+
+                const isDelivery = fulfillmentMode === 'delivery';
+                if (branchGroup) branchGroup.hidden = isDelivery;
+                if (addressGroup) addressGroup.hidden = !isDelivery;
+                if (addressInput) addressInput.required = isDelivery;
+
+                renderSummary();
+            }
+
+            modeBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    fulfillmentMode = btn.dataset.mode || 'pickup';
+                    syncFulfillmentUI();
+                });
+            });
+
+            spiceBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    spiceLevel = btn.dataset.spice || 'Medium';
+                    spiceBtns.forEach(b => {
+                        const active = b === btn;
+                        b.classList.toggle('active', active);
+                        b.setAttribute('aria-checked', String(active));
+                    });
+                });
+            });
+
+            function showAlert(message) {
+                if (alertTextEl) alertTextEl.textContent = message;
+                if (alertEl) alertEl.classList.add('visible');
+            }
+
+            function clearAlert() {
+                if (alertEl) alertEl.classList.remove('visible');
+            }
+
+            if (formEl) {
+                formEl.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    clearAlert();
+
+                    const chosen = catalog.filter(item => item.qty > 0);
+                    if (chosen.length === 0) {
+                        showAlert('Please select at least one dish before placing your order.');
+                        return;
+                    }
+
+                    const nameVal = (document.getElementById('order-name').value || '').trim();
+                    const phoneVal = (document.getElementById('order-phone').value || '').trim();
+                    const addressVal = (addressInput ? addressInput.value : '').trim();
+                    const branchVal = branchSelect ? branchSelect.value : 'Shoreditch — 142 Brick Lane';
+                    const notesVal = (document.getElementById('order-notes').value || '').trim();
+
+                    if (!nameVal) {
+                        showAlert('Please enter your full name.');
+                        document.getElementById('order-name').focus();
+                        return;
+                    }
+                    if (!phoneVal) {
+                        showAlert('Please enter a contact phone number.');
+                        document.getElementById('order-phone').focus();
+                        return;
+                    }
+                    if (fulfillmentMode === 'delivery' && !addressVal) {
+                        showAlert('Please enter your delivery address.');
+                        if (addressInput) addressInput.focus();
+                        return;
+                    }
+
+                    const subtotal = chosen.reduce((sum, item) => sum + item.price * item.qty, 0);
+                    const total = subtotal + (fulfillmentMode === 'delivery' ? DELIVERY_FEE : 0);
+                    const ref = '#BH-' + Math.floor(1000 + Math.random() * 9000);
+
+                    try {
+                        localStorage.removeItem('bh_order_cart');
+                    } catch (err) {
+                        // Ignore storage errors
+                    }
+
+                    if (confirmRefEl) confirmRefEl.textContent = 'Order ' + ref;
+                    if (confirmDetailsEl) {
+                        const dishLines = chosen.map(i => i.qty + ' x ' + i.name).join(', ');
+                        const where = fulfillmentMode === 'delivery'
+                            ? 'Delivery to ' + addressVal + ' (ETA 35–45 mins)'
+                            : 'Pickup at ' + branchVal + ' (Ready in 15–20 mins)';
+                        confirmDetailsEl.innerHTML =
+                            '<strong>Guest:</strong> ' + escapeHTML(nameVal) + ' (' + escapeHTML(phoneVal) + ')<br>' +
+                            '<strong>Dishes:</strong> ' + escapeHTML(dishLines) + '<br>' +
+                            '<strong>Spice:</strong> ' + escapeHTML(spiceLevel) + '<br>' +
+                            '<strong>Fulfillment:</strong> ' + escapeHTML(where) + '<br>' +
+                            (notesVal ? '<strong>Notes:</strong> ' + escapeHTML(notesVal) + '<br>' : '') +
+                            '<strong>Total Due:</strong> ' + formatMoney(total);
+                    }
+
+                    if (formWrap) formWrap.style.display = 'none';
+                    if (confirmBox) confirmBox.classList.add('visible');
+                });
+            }
+
+            function escapeHTML(str) {
+                return String(str).replace(/[&<>"']/g, ch => ({
+                    '&': '&amp;',
+                    '<': '&lt;',
+                    '>': '&gt;',
+                    '"': '&quot;',
+                    "'": '&#39;'
+                }[ch]));
+            }
+
+            if (newOrderBtn) {
+                newOrderBtn.addEventListener('click', () => {
+                    if (formEl) formEl.reset();
+                    catalog.forEach((item, idx) => { item.qty = idx === 1 ? 1 : 0; });
+                    fulfillmentMode = 'pickup';
+                    spiceLevel = 'Medium';
+                    spiceBtns.forEach(b => {
+                        const active = b.dataset.spice === spiceLevel;
+                        b.classList.toggle('active', active);
+                        b.setAttribute('aria-checked', String(active));
+                    });
+                    renderDishRows();
+                    syncFulfillmentUI();
+                    if (formWrap) formWrap.style.display = '';
+                    if (confirmBox) confirmBox.classList.remove('visible');
+                    clearAlert();
+                });
+            }
+
+            loadInitialSelection();
+            renderDishRows();
+            syncFulfillmentUI();
+        })();
+    </script>
+</body>
+</html>

@@ -151,6 +151,70 @@ input, textarea, select { font-family: inherit; font-size: inherit; }
 [dir="rtl"] textarea::placeholder {
     text-align: right !important;
 }
+[dir="rtl"] a[href^="tel:"] {
+    direction: ltr;
+    unicode-bidi: embed;
+}
+/* Keep icons on the left side of labels, buttons, badges, pills, and tags in RTL */
+[dir="rtl"] .section-label:has(> i:first-child),
+[dir="rtl"] .badge:has(> i:first-child),
+[dir="rtl"] .btn:has(> i:first-child),
+[dir="rtl"] .social-btn:has(> .social-icon),
+[dir="rtl"] .hero-eyebrow:has(> i:first-child),
+[dir="rtl"] .hero-highlight-item:has(> i:first-child),
+[dir="rtl"] .hero-art-badge:has(> i:first-child),
+[dir="rtl"] .offer-code-pill:has(> i:first-child),
+[dir="rtl"] .menu-tab:has(> i:first-child),
+[dir="rtl"] .app-store-btn:has(> i:first-child),
+[dir="rtl"] .hero2-kicker:has(> i:first-child),
+[dir="rtl"] .hero2-meta-value:has(> i:first-child),
+[dir="rtl"] .featured-tab-btn:has(> i:first-child),
+[dir="rtl"] .featured-media-caption:has(> i:first-child),
+[dir="rtl"] .featured-spec-val:has(> i:first-child),
+[dir="rtl"] .sourcing-origin-tag:has(> i:first-child),
+[dir="rtl"] .sourcing-spec-pill:has(> i:first-child),
+[dir="rtl"] .menu-hero-meta-item:has(> i:first-child),
+[dir="rtl"] .chef-pick-tag:has(> i:first-child),
+[dir="rtl"] .order-toast:has(> i:first-child),
+[dir="rtl"] .package-guests-pill:has(> i:first-child),
+[dir="rtl"] .addon-title-row:has(> i:first-child),
+[dir="rtl"] .event-story-tag:has(> i:first-child),
+[dir="rtl"] .info-hours-pill:has(> i:first-child),
+[dir="rtl"] .hours-live-badge:has(> i:first-child),
+[dir="rtl"] .hours-service-chip:has(> i:first-child),
+[dir="rtl"] .branch-meta-item:has(> i:first-child),
+[dir="rtl"] .branch-map-pin:has(> i:first-child),
+[dir="rtl"] .map-overlay-meta span:has(> i:first-child),
+[dir="rtl"] .visual-perk:has(> i:first-child),
+[dir="rtl"] .experience-media-seal:has(> i:first-child),
+[dir="rtl"] .selected-addons-bar:has(> i:first-child),
+[dir="rtl"] .order-panel-title:has(> i:first-child),
+[dir="rtl"] .order-visual-caption:has(> i:first-child),
+[dir="rtl"] .mode-btn-title:has(> i:first-child),
+[dir="rtl"] .order-inline-link:has(> i:first-child),
+[dir="rtl"] .order-alert:has(> i:first-child),
+[dir="rtl"] .footer-newsletter-status:has(> i:first-child),
+[dir="rtl"] .cs-newsletter-status:has(> i:first-child),
+[dir="rtl"] .reserve-status:has(> i:first-child),
+[dir="rtl"] .auth-status:has(> i:first-child),
+[dir="rtl"] .form-feedback:has(> i:first-child) {
+    direction: ltr;
+}
+[dir="rtl"] .reserve-form-grid .form-label:has(> i:first-child) {
+    direction: ltr;
+    unicode-bidi: embed;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 6px;
+}
+[dir="rtl"] .btn:has(> i:first-child) .rtl-flip {
+    transform: none;
+}
+[dir="rtl"] .auth-form .form-label:has(> i:first-child) {
+    direction: ltr;
+    justify-content: flex-end;
+}
 
 /* ─── TYPOGRAPHY ───────────────────────────────────────── */
 h1, h2, h3, h4, h5, h6 {
@@ -1268,6 +1332,21 @@ html.dark select.form-input {
     background-position: left 14px center;
 }
 
+[dir="rtl"] input[type="date"].form-input {
+    position: relative;
+    padding-left: 42px;
+}
+
+[dir="rtl"] input[type="date"].form-input::-webkit-calendar-picker-indicator {
+    position: absolute;
+    left: 14px;
+    right: auto;
+    top: 50%;
+    transform: translateY(-50%);
+    margin: 0;
+    cursor: pointer;
+}
+
 /* ─── PASSWORD INPUT ───────────────────────────────────── */
 .password-wrap {
     position: relative;
@@ -1839,7 +1918,7 @@ html.dark .faq-cta-bar:hover .faq-cta-icon {
 .badge {
     display: inline-flex;
     align-items: center;
-    gap: 4px;
+    gap: 6px;
     font-size: 0.72rem;
     font-weight: 600;
     text-transform: uppercase;
@@ -1993,11 +2072,14 @@ html.dark .faq-cta-bar:hover .faq-cta-icon {
         flex-direction: column;
         text-align: center;
         padding: 22px 20px;
+        gap: 16px;
     }
 
     .faq-cta-copy {
         flex-direction: column;
         text-align: center;
+        flex: 0 1 auto;
+        width: 100%;
     }
 
     .faq-cta-actions {

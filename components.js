@@ -213,7 +213,7 @@ function buildNavbar() {
                     <span class="theme-icon-wrap">${isDark ? ICONS.sun : ICONS.moon}</span>
                 </button>
                 <a href="login.html" class="btn btn-secondary btn-sm nav-signin-btn">Sign In</a>
-                <a href="menu.html" class="btn btn-primary btn-sm nav-cta-btn">
+                <a href="order-now.html" class="btn btn-primary btn-sm nav-cta-btn">
                     ${ICONS.utensils}
                     <span>Order Now</span>
                 </a>
@@ -226,7 +226,7 @@ function buildNavbar() {
         <div class="mobile-menu" id="mobile-menu">
             ${mobileLinksHTML}
             <div class="mob-actions">
-                <a href="menu.html" class="btn btn-primary w-full">
+                <a href="order-now.html" class="btn btn-primary w-full">
                     ${ICONS.utensils} <span>Order Now</span>
                 </a>
                 <a href="login.html" class="btn btn-secondary w-full">Sign In</a>

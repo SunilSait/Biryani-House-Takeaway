@@ -325,22 +325,7 @@
             background: rgba(245, 158, 11, 0.24);
         }
 
-        .hero-art-dot {
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: #FBBF24;
-            box-shadow: 0 0 8px rgba(251, 191, 36, 0.85);
-            animation: copperDotGlow 2.4s ease-in-out infinite;
-        }
-
-        @keyframes copperDotGlow {
-            0%, 100% { transform: scale(1); opacity: 0.85; }
-            50% { transform: scale(1.35); opacity: 1; }
-        }
-
         @media (prefers-reduced-motion: reduce) {
-            .hero-art-dot,
             .hero-art-halo {
                 animation: none !important;
             }
@@ -1038,7 +1023,7 @@
         }
 
         [dir="rtl"] .app-store-btn {
-            text-align: right;
+            text-align: left;
         }
 
         .app-store-btn:hover {
@@ -1144,6 +1129,12 @@
             line-height: 1.5;
         }
 
+        [dir="rtl"] .kitchen-meta-row {
+            direction: ltr;
+            justify-content: flex-end;
+            text-align: left;
+        }
+
         .kitchen-meta-row i {
             color: var(--primary);
             margin-top: 3px;
@@ -1176,7 +1167,22 @@
             }
 
             .hero-content {
+                width: 100%;
                 max-width: 680px;
+                margin: 0 auto;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            .hero-subtitle {
+                margin: 0 auto 26px;
+            }
+
+            .hero-ctas,
+            .hero-specs {
+                justify-content: center;
             }
 
             .hero-art-stage {
@@ -1186,22 +1192,6 @@
 
             .hero-dish-stage {
                 width: min(100%, 420px);
-            }
-
-            .bento-card-featured,
-            .bento-card-wide,
-            .bento-card-compact {
-                grid-column: span 6;
-                grid-row: span 1;
-                flex-direction: column;
-            }
-
-            .bento-card-featured .bento-img-wrap,
-            .bento-card-wide .bento-img-wrap,
-            .bento-card-compact .bento-img-wrap {
-                width: 100%;
-                height: 220px;
-                min-height: 0;
             }
 
             .about-split {
@@ -1226,8 +1216,55 @@
                 grid-auto-rows: 190px;
             }
 
+            /* Keep both tall hero shots across the top row and move Tandoori Starters below Weekend Family Feast */
+            .insta-masonry .insta-item:nth-child(1) { order: 1; }
+            .insta-masonry .insta-item:nth-child(3) { order: 2; }
+            .insta-masonry .insta-item:nth-child(4) { order: 3; }
+            .insta-masonry .insta-item:nth-child(2) { order: 4; }
+            .insta-masonry .insta-item:nth-child(n+5) { order: 5; }
+
             .insta-masonry .insta-item:last-child {
                 grid-column: span 2;
+            }
+        }
+
+        @media (max-width: 1100px) and (min-width: 961px) {
+            .bento-card-featured .bento-img-wrap {
+                height: 350px;
+            }
+
+            .bento-card-wide .bento-body {
+                padding: 18px 20px;
+            }
+
+            .bento-card-compact .bento-body {
+                padding: 18px 16px;
+            }
+
+            .bento-card-compact .card-title {
+                font-size: 1.08rem;
+            }
+        }
+
+        @media (max-width: 960px) {
+            .bento-card-featured,
+            .bento-card-wide,
+            .bento-card-compact {
+                grid-column: span 6;
+                grid-row: span 1;
+                flex-direction: column;
+            }
+
+            .bento-card-featured .bento-img-wrap,
+            .bento-card-wide .bento-img-wrap,
+            .bento-card-compact .bento-img-wrap {
+                width: 100%;
+                height: 220px;
+                min-height: 0;
+            }
+
+            .bento-card-wide .bento-body {
+                justify-content: space-between;
             }
         }
 
@@ -1250,6 +1287,13 @@
             .bento-card-wide,
             .bento-card-compact {
                 grid-column: span 12;
+            }
+
+            .bento-card-featured .bento-img-wrap,
+            .bento-card-wide .bento-img-wrap,
+            .bento-card-compact .bento-img-wrap,
+            .menu-card .card-img {
+                height: clamp(220px, 50vw, 360px);
             }
 
             .bento-featured-specs {
@@ -1289,8 +1333,10 @@
             }
 
             .insta-masonry {
-                grid-template-columns: 1fr;
-                grid-auto-rows: 220px;
+                --insta-gap: clamp(12px, 2.5vw, 16px);
+                grid-template-columns: repeat(2, 1fr);
+                grid-auto-rows: clamp(140px, 24vw, 200px);
+                gap: var(--insta-gap);
             }
 
             .insta-item-tall {
@@ -1298,7 +1344,10 @@
             }
 
             .insta-masonry .insta-item:last-child {
-                grid-column: span 1;
+                grid-column: span 2;
+                width: calc((100% - var(--insta-gap)) / 2);
+                height: 100%;
+                justify-self: center;
             }
 
             .newsletter-form {
@@ -1314,7 +1363,7 @@
         @media (max-width: 360px) {
             .hero-specs {
                 flex-direction: column;
-                align-items: flex-start;
+                align-items: center;
                 gap: 8px;
             }
 
@@ -1374,7 +1423,7 @@
                         </p>
 
                         <div class="hero-ctas">
-                            <a href="party-orders.html" class="btn btn-primary btn-lg">
+                            <a href="order-now.html" class="btn btn-primary btn-lg">
                                 <i class="fa-solid fa-bag-shopping"></i>
                                 <span>Order Now</span>
                             </a>
@@ -1403,7 +1452,7 @@
                         <canvas class="hero-art-canvas" id="hero1-art-canvas" aria-hidden="true"></canvas>
                         <div class="hero-art-footer">
                             <button type="button" class="hero-art-badge" id="hero-biryani-fluff" title="Click to fluff biryani aroma and release dum steam">
-                                <span class="hero-art-dot" aria-hidden="true"></span> Zafrani Dum Biryani
+                                Zafrani Dum Biryani
                             </button>
                         </div>
                     </div>
@@ -1455,7 +1504,7 @@
                             </div>
                             <div class="bento-meta">
                                 <span class="bento-price">$21.99</span>
-                                <a href="party-orders.html" class="btn btn-primary btn-sm">
+                                <a href="order-now.html?dish=Royal+Hyderabadi+Mutton+Dum&amp;price=21.99" class="btn btn-primary btn-sm">
                                     <i class="fa-solid fa-cart-plus"></i> Order
                                 </a>
                             </div>
@@ -1477,7 +1526,7 @@
                             </div>
                             <div class="bento-meta">
                                 <span class="bento-price">$18.49</span>
-                                <a href="party-orders.html" class="btn btn-primary btn-sm">
+                                <a href="order-now.html?dish=Nizami+Chicken+Kacchi&amp;price=18.49" class="btn btn-primary btn-sm">
                                     <i class="fa-solid fa-cart-plus"></i> Order
                                 </a>
                             </div>
@@ -1499,7 +1548,7 @@
                             </div>
                             <div class="bento-meta">
                                 <span class="bento-price">$15.99</span>
-                                <a href="party-orders.html" class="btn btn-primary btn-sm">
+                                <a href="order-now.html?dish=Subz+Zafrani+Handi&amp;price=15.99" class="btn btn-primary btn-sm">
                                     <i class="fa-solid fa-cart-plus"></i> Order
                                 </a>
                             </div>
@@ -1521,7 +1570,7 @@
                             </div>
                             <div class="bento-meta">
                                 <span class="bento-price">$23.49</span>
-                                <a href="party-orders.html" class="btn btn-primary btn-sm">
+                                <a href="order-now.html?dish=Awadhi+Lamb+Shank&amp;price=23.49" class="btn btn-primary btn-sm">
                                     <i class="fa-solid fa-cart-plus"></i> Order
                                 </a>
                             </div>
@@ -1664,7 +1713,7 @@
                             </div>
                             <div class="menu-card-footer">
                                 <span class="menu-price">$17.99</span>
-                                <a href="menu.html" class="btn btn-primary btn-sm"><i class="fa-solid fa-bag-shopping"></i> Order Now</a>
+                                <a href="order-now.html?dish=Nizami+Chicken+Dum&amp;price=17.99" class="btn btn-primary btn-sm"><i class="fa-solid fa-bag-shopping"></i> Order Now</a>
                             </div>
                         </div>
                     </article>
@@ -1687,7 +1736,7 @@
                             </div>
                             <div class="menu-card-footer">
                                 <span class="menu-price">$21.49</span>
-                                <a href="menu.html" class="btn btn-primary btn-sm"><i class="fa-solid fa-bag-shopping"></i> Order Now</a>
+                                <a href="order-now.html?dish=Kacche+Gosht+Biryani&amp;price=21.49" class="btn btn-primary btn-sm"><i class="fa-solid fa-bag-shopping"></i> Order Now</a>
                             </div>
                         </div>
                     </article>
@@ -1708,7 +1757,7 @@
                             </div>
                             <div class="menu-card-footer">
                                 <span class="menu-price">$18.99</span>
-                                <a href="menu.html" class="btn btn-primary btn-sm"><i class="fa-solid fa-bag-shopping"></i> Order Now</a>
+                                <a href="order-now.html?dish=Awadhi+Murgh+Pukhtan&amp;price=18.99" class="btn btn-primary btn-sm"><i class="fa-solid fa-bag-shopping"></i> Order Now</a>
                             </div>
                         </div>
                     </article>
@@ -1730,7 +1779,7 @@
                             </div>
                             <div class="menu-card-footer">
                                 <span class="menu-price">$22.49</span>
-                                <a href="menu.html" class="btn btn-primary btn-sm"><i class="fa-solid fa-bag-shopping"></i> Order Now</a>
+                                <a href="order-now.html?dish=Nawab+Gosht+Yakhni&amp;price=22.49" class="btn btn-primary btn-sm"><i class="fa-solid fa-bag-shopping"></i> Order Now</a>
                             </div>
                         </div>
                     </article>
@@ -1751,7 +1800,7 @@
                             </div>
                             <div class="menu-card-footer">
                                 <span class="menu-price">$17.49</span>
-                                <a href="menu.html" class="btn btn-primary btn-sm"><i class="fa-solid fa-bag-shopping"></i> Order Now</a>
+                                <a href="order-now.html?dish=Kolkata+Shahi+Chicken&amp;price=17.49" class="btn btn-primary btn-sm"><i class="fa-solid fa-bag-shopping"></i> Order Now</a>
                             </div>
                         </div>
                     </article>
@@ -1773,7 +1822,7 @@
                             </div>
                             <div class="menu-card-footer">
                                 <span class="menu-price">$20.99</span>
-                                <a href="menu.html" class="btn btn-primary btn-sm"><i class="fa-solid fa-bag-shopping"></i> Order Now</a>
+                                <a href="order-now.html?dish=Barrackpore+Mutton&amp;price=20.99" class="btn btn-primary btn-sm"><i class="fa-solid fa-bag-shopping"></i> Order Now</a>
                             </div>
                         </div>
                     </article>
@@ -1795,7 +1844,7 @@
                             </div>
                             <div class="menu-card-footer">
                                 <span class="menu-price">$18.49</span>
-                                <a href="menu.html" class="btn btn-primary btn-sm"><i class="fa-solid fa-bag-shopping"></i> Order Now</a>
+                                <a href="order-now.html?dish=Thalassery+Chicken&amp;price=18.49" class="btn btn-primary btn-sm"><i class="fa-solid fa-bag-shopping"></i> Order Now</a>
                             </div>
                         </div>
                     </article>
@@ -1818,7 +1867,7 @@
                             </div>
                             <div class="menu-card-footer">
                                 <span class="menu-price">$22.99</span>
-                                <a href="menu.html" class="btn btn-primary btn-sm"><i class="fa-solid fa-bag-shopping"></i> Order Now</a>
+                                <a href="order-now.html?dish=Kozhikode+Prawn+Dum&amp;price=22.99" class="btn btn-primary btn-sm"><i class="fa-solid fa-bag-shopping"></i> Order Now</a>
                             </div>
                         </div>
                     </article>
@@ -1896,7 +1945,7 @@
                                 </div>
                             </div>
                             <div class="kitchen-actions">
-                                <a href="menu.html" class="btn btn-primary btn-sm">
+                                <a href="order-now.html?branch=shoreditch" class="btn btn-primary btn-sm">
                                     <i class="fa-solid fa-utensils"></i>
                                     <span>Order Pickup</span>
                                 </a>
@@ -1935,7 +1984,7 @@
                                 </div>
                             </div>
                             <div class="kitchen-actions">
-                                <a href="menu.html" class="btn btn-primary btn-sm">
+                                <a href="order-now.html?branch=soho" class="btn btn-primary btn-sm">
                                     <i class="fa-solid fa-utensils"></i>
                                     <span>Order Pickup</span>
                                 </a>
@@ -1974,7 +2023,7 @@
                                 </div>
                             </div>
                             <div class="kitchen-actions">
-                                <a href="menu.html" class="btn btn-primary btn-sm">
+                                <a href="order-now.html?branch=ealing" class="btn btn-primary btn-sm">
                                     <i class="fa-solid fa-utensils"></i>
                                     <span>Order Pickup</span>
                                 </a>

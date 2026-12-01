@@ -515,7 +515,9 @@
             display: flex;
             flex-direction: column;
             gap: 11px;
-            margin-bottom: 26px;
+            width: fit-content;
+            max-width: 100%;
+            margin: 0 auto 26px;
             flex: 1;
         }
 
@@ -635,6 +637,21 @@
             text-decoration: underline;
         }
 
+        .menu-card .card-title {
+            font-size: clamp(1.04rem, 1.5vw, 1.2rem);
+            line-height: 1.3;
+        }
+
+        @media (min-width: 1025px) {
+            .menu-card .card-text {
+                min-height: 4.8em;
+            }
+
+            .combo-items-list li {
+                min-height: 3em;
+            }
+        }
+
         /* ─── RESPONSIVE ADJUSTMENTS ─────────────────────────── */
         @media (max-width: 1024px) {
             .menu-grid {
@@ -644,10 +661,13 @@
 
             .chef-feature-card {
                 grid-template-columns: 1fr;
+                max-width: 680px;
+                margin: 0 auto;
             }
 
             .chef-feature-media {
-                min-height: 320px;
+                height: clamp(260px, 46vw, 400px);
+                min-height: 0;
             }
 
             .chef-feature-content {
@@ -672,8 +692,18 @@
         }
 
         @media (max-width: 768px) {
-            .menu-grid {
-                grid-template-columns: 1fr;
+            .menu-grid,
+            #combo-deals .grid-3 {
+                grid-template-columns: minmax(0, 520px);
+                justify-content: center;
+            }
+
+            .menu-card-media {
+                height: clamp(230px, 48vw, 310px);
+            }
+
+            .combo-visual {
+                height: clamp(200px, 42vw, 260px);
             }
 
             .chef-ingredients-grid {
@@ -795,7 +825,7 @@
                                 <h3 class="card-title">Hyderabadi Kacchi Mutton Dum</h3>
                                 <span class="menu-card-price">$18.99</span>
                             </div>
-                            <p class="card-text">Tender goat shoulder marinated overnight in yogurt, fried shallots, and mint, slow-steamed raw beneath saffron-infused aged basmati.</p>
+                            <p class="card-text">Tender goat shoulder marinated in yogurt, crispy shallots, and mint, slow-steamed beneath aged basmati.</p>
                             <div class="spice-meter" aria-label="Spice level 4 out of 5">
                                 <span class="spice-label">Spice</span>
                                 <span class="spice-icons">
@@ -828,7 +858,7 @@
                                 <h3 class="card-title">Zafrani Chicken Dum Biryani</h3>
                                 <span class="menu-card-price">$16.49</span>
                             </div>
-                            <p class="card-text">Succulent bone-in chicken marinated with green chili paste, stone flower, and Kashmiri saffron, sealed in dough and cooked on glowing embers.</p>
+                            <p class="card-text">Succulent bone-in chicken marinated in green chili, stone flower, and Kashmiri saffron over glowing embers.</p>
                             <div class="spice-meter" aria-label="Spice level 3 out of 5">
                                 <span class="spice-label">Spice</span>
                                 <span class="spice-icons">
@@ -861,7 +891,7 @@
                                 <h3 class="card-title">Subz Nizami Handi Biryani</h3>
                                 <span class="menu-card-price">$14.49</span>
                             </div>
-                            <p class="card-text">Charred paneer cubes, French beans, carrots, and toasted cashews layered with aromatic Deccan spices and crisp birista.</p>
+                            <p class="card-text">Charred paneer cubes, French beans, carrots, and toasted cashews layered with Deccan spices and birista.</p>
                             <div class="spice-meter" aria-label="Spice level 3 out of 5">
                                 <span class="spice-label">Spice</span>
                                 <span class="spice-icons">
@@ -894,7 +924,7 @@
                                 <h3 class="card-title">Awadhi Gosht Pukhtan Biryani</h3>
                                 <span class="menu-card-price">$19.49</span>
                             </div>
-                            <p class="card-text">Slow-braised lamb finished in fragrant yakhni stock, kewra water, rose petals, and a velvety nutmeg-mace spice bouquet.</p>
+                            <p class="card-text">Slow-braised lamb finished in fragrant yakhni stock, kewra water, rose petals, and warm nutmeg-mace.</p>
                             <div class="spice-meter" aria-label="Spice level 2 out of 5">
                                 <span class="spice-label">Spice</span>
                                 <span class="spice-icons">
@@ -927,7 +957,7 @@
                                 <h3 class="card-title">Lucknowi Murgh Yakhni Biryani</h3>
                                 <span class="menu-card-price">$16.99</span>
                             </div>
-                            <p class="card-text">Delicately poached chicken infused with green cardamom, cloves, and golden saffron milk for a subtle, melt-in-mouth royal finish.</p>
+                            <p class="card-text">Delicately poached chicken infused with green cardamom, cloves, and golden saffron milk for royal taste.</p>
                             <div class="spice-meter" aria-label="Spice level 2 out of 5">
                                 <span class="spice-label">Spice</span>
                                 <span class="spice-icons">
@@ -953,14 +983,14 @@
                             <div class="menu-card-badge-wrap">
                                 <span class="badge">Lucknowi</span>
                             </div>
-                            <img src="assets/images/generated/menu-nawab-kathal-mushroom.jpg" alt="Nawab Kathal & Mushroom Biryani" class="card-img">
+                            <img src="assets/images/generated/menu-nawab-kathal-mushroom.jpg" alt="Nawab Kathal & Mushroom Dum Biryani" class="card-img">
                         </div>
                         <div class="menu-card-body">
                             <div class="menu-card-top">
-                                <h3 class="card-title">Nawab Kathal &amp; Mushroom Biryani</h3>
+                                <h3 class="card-title">Nawab Kathal &amp; Mushroom Dum</h3>
                                 <span class="menu-card-price">$15.49</span>
                             </div>
-                            <p class="card-text">Tender young jackfruit and cremini mushrooms slow-braised in aromatic cashew-saffron stock and steamed under fluffy basmati.</p>
+                            <p class="card-text">Young jackfruit and cremini mushrooms slow-braised in aromatic cashew stock beneath saffron aged basmati.</p>
                             <div class="spice-meter" aria-label="Spice level 2 out of 5">
                                 <span class="spice-label">Spice</span>
                                 <span class="spice-icons">
@@ -972,7 +1002,7 @@
                                 </span>
                             </div>
                             <div class="menu-card-footer">
-                                <button type="button" class="btn btn-primary btn-sm w-full add-to-order-btn" data-dish="Nawab Kathal & Mushroom Biryani" data-price="$15.49">
+                                <button type="button" class="btn btn-primary btn-sm w-full add-to-order-btn" data-dish="Nawab Kathal & Mushroom Dum" data-price="$15.49">
                                     <i class="fa-solid fa-bag-shopping"></i>
                                     <span>Add to Order</span>
                                 </button>
@@ -993,7 +1023,7 @@
                                 <h3 class="card-title">Kolkata Royal Mutton Biryani</h3>
                                 <span class="menu-card-price">$18.49</span>
                             </div>
-                            <p class="card-text">Light, fragrant basmati paired with fall-off-the-bone mutton, a saffron-soaked golden potato, boiled egg, and delicate mitha attar.</p>
+                            <p class="card-text">Light, fragrant basmati paired with tender mutton, saffron golden potato, boiled egg, and mitha attar.</p>
                             <div class="spice-meter" aria-label="Spice level 2 out of 5">
                                 <span class="spice-label">Spice</span>
                                 <span class="spice-icons">
@@ -1019,14 +1049,14 @@
                             <div class="menu-card-badge-wrap">
                                 <span class="badge">Kolkata</span>
                             </div>
-                            <img src="assets/images/generated/menu-calcutta-heritage-chicken.jpg" alt="Calcutta Heritage Chicken Biryani" class="card-img">
+                            <img src="assets/images/generated/menu-calcutta-heritage-chicken.jpg" alt="Calcutta Chicken Dum Biryani" class="card-img">
                         </div>
                         <div class="menu-card-body">
                             <div class="menu-card-top">
-                                <h3 class="card-title">Calcutta Heritage Chicken Biryani</h3>
+                                <h3 class="card-title">Calcutta Chicken Dum Biryani</h3>
                                 <span class="menu-card-price">$15.99</span>
                             </div>
-                            <p class="card-text">Juicy chicken legs marinated with caramelized shallots and nutmeg, layered with spiced chandramukhi potato and rose-kissed rice.</p>
+                            <p class="card-text">Juicy chicken legs marinated with browned shallots and nutmeg, layered with potato and rose-kissed rice.</p>
                             <div class="spice-meter" aria-label="Spice level 2 out of 5">
                                 <span class="spice-label">Spice</span>
                                 <span class="spice-icons">
@@ -1038,7 +1068,7 @@
                                 </span>
                             </div>
                             <div class="menu-card-footer">
-                                <button type="button" class="btn btn-primary btn-sm w-full add-to-order-btn" data-dish="Calcutta Heritage Chicken Biryani" data-price="$15.99">
+                                <button type="button" class="btn btn-primary btn-sm w-full add-to-order-btn" data-dish="Calcutta Chicken Dum Biryani" data-price="$15.99">
                                     <i class="fa-solid fa-bag-shopping"></i>
                                     <span>Add to Order</span>
                                 </button>
@@ -1052,14 +1082,14 @@
                             <div class="menu-card-badge-wrap">
                                 <span class="badge">Kolkata</span>
                             </div>
-                            <img src="assets/images/generated/menu-bengal-paneer-aloo.jpg" alt="Bengal Paneer & Aloo Dum Biryani" class="card-img">
+                            <img src="assets/images/generated/menu-bengal-paneer-aloo.jpg" alt="Bengal Paneer & Aloo Biryani" class="card-img">
                         </div>
                         <div class="menu-card-body">
                             <div class="menu-card-top">
-                                <h3 class="card-title">Bengal Paneer &amp; Aloo Dum Biryani</h3>
+                                <h3 class="card-title">Bengal Paneer &amp; Aloo Biryani</h3>
                                 <span class="menu-card-price">$14.99</span>
                             </div>
-                            <p class="card-text">Soft malai paneer and golden spiced baby potatoes nestled in gently sweetened, aromatic long-grain basmati with ghee.</p>
+                            <p class="card-text">Soft malai paneer and golden baby potatoes nestled in gently sweetened long-grain basmati with pure ghee.</p>
                             <div class="spice-meter" aria-label="Spice level 1 out of 5">
                                 <span class="spice-label">Spice</span>
                                 <span class="spice-icons">
@@ -1071,7 +1101,7 @@
                                 </span>
                             </div>
                             <div class="menu-card-footer">
-                                <button type="button" class="btn btn-primary btn-sm w-full add-to-order-btn" data-dish="Bengal Paneer & Aloo Dum Biryani" data-price="$14.99">
+                                <button type="button" class="btn btn-primary btn-sm w-full add-to-order-btn" data-dish="Bengal Paneer & Aloo Biryani" data-price="$14.99">
                                     <i class="fa-solid fa-bag-shopping"></i>
                                     <span>Add to Order</span>
                                 </button>
@@ -1085,14 +1115,14 @@
                             <div class="menu-card-badge-wrap">
                                 <span class="badge">Malabar</span>
                             </div>
-                            <img src="assets/images/img/malabar-biryani.jpg" alt="Thalassery Malabar Prawn Biryani" class="card-img">
+                            <img src="assets/images/img/malabar-biryani.jpg" alt="Thalassery Prawn Dum Biryani" class="card-img">
                         </div>
                         <div class="menu-card-body">
                             <div class="menu-card-top">
-                                <h3 class="card-title">Thalassery Malabar Prawn Biryani</h3>
+                                <h3 class="card-title">Thalassery Prawn Dum Biryani</h3>
                                 <span class="menu-card-price">$20.49</span>
                             </div>
-                            <p class="card-text">Wild tiger prawns seared with Tellicherry black pepper, curry leaves, and coconut oil, folded into short-grain jeerakasala rice.</p>
+                            <p class="card-text">Wild tiger prawns seared with black pepper, curry leaves, and coconut oil over fragrant jeerakasala rice.</p>
                             <div class="spice-meter" aria-label="Spice level 4 out of 5">
                                 <span class="spice-label">Spice</span>
                                 <span class="spice-icons">
@@ -1104,7 +1134,7 @@
                                 </span>
                             </div>
                             <div class="menu-card-footer">
-                                <button type="button" class="btn btn-primary btn-sm w-full add-to-order-btn" data-dish="Thalassery Malabar Prawn Biryani" data-price="$20.49">
+                                <button type="button" class="btn btn-primary btn-sm w-full add-to-order-btn" data-dish="Thalassery Prawn Dum Biryani" data-price="$20.49">
                                     <i class="fa-solid fa-bag-shopping"></i>
                                     <span>Add to Order</span>
                                 </button>
@@ -1118,14 +1148,14 @@
                             <div class="menu-card-badge-wrap">
                                 <span class="badge">Malabar</span>
                             </div>
-                            <img src="assets/images/generated/menu-malabar-kozhikode-chicken.jpg" alt="Malabar Kozhikode Chicken Biryani" class="card-img">
+                            <img src="assets/images/generated/menu-malabar-kozhikode-chicken.jpg" alt="Kozhikode Chicken Dum Biryani" class="card-img">
                         </div>
                         <div class="menu-card-body">
                             <div class="menu-card-top">
-                                <h3 class="card-title">Malabar Kozhikode Chicken Biryani</h3>
+                                <h3 class="card-title">Kozhikode Chicken Dum Biryani</h3>
                                 <span class="menu-card-price">$16.99</span>
                             </div>
-                            <p class="card-text">Coastal-spiced chicken roasted with shallots, fennel, and clarified butter, layered with fragrant kaima rice, cashews, and golden raisins.</p>
+                            <p class="card-text">Coastal-spiced chicken roasted with shallots, fennel, and ghee, layered with kaima rice and crisp cashews.</p>
                             <div class="spice-meter" aria-label="Spice level 3 out of 5">
                                 <span class="spice-label">Spice</span>
                                 <span class="spice-icons">
@@ -1137,7 +1167,7 @@
                                 </span>
                             </div>
                             <div class="menu-card-footer">
-                                <button type="button" class="btn btn-primary btn-sm w-full add-to-order-btn" data-dish="Malabar Kozhikode Chicken Biryani" data-price="$16.99">
+                                <button type="button" class="btn btn-primary btn-sm w-full add-to-order-btn" data-dish="Kozhikode Chicken Dum Biryani" data-price="$16.99">
                                     <i class="fa-solid fa-bag-shopping"></i>
                                     <span>Add to Order</span>
                                 </button>
@@ -1158,7 +1188,7 @@
                                 <h3 class="card-title">Kochi Spiced Kingfish Biryani</h3>
                                 <span class="menu-card-price">$19.99</span>
                             </div>
-                            <p class="card-text">Pan-seared marinated kingfish fillets layered over aromatic coastal kaima rice, toasted cashews, and crushed green chilies.</p>
+                            <p class="card-text">Pan-seared kingfish fillets layered over aromatic coastal kaima rice, toasted cashews, and green chilies.</p>
                             <div class="spice-meter" aria-label="Spice level 5 out of 5">
                                 <span class="spice-label">Spice</span>
                                 <span class="spice-icons">
@@ -1191,7 +1221,7 @@
                                 <h3 class="card-title">Mirchi Ka Salan &amp; Raita Duo</h3>
                                 <span class="menu-card-price">$6.99</span>
                             </div>
-                            <p class="card-text">Traditional roasted peanut, sesame, and tamarind chili gravy served alongside chilled roasted-garlic mint yogurt raita.</p>
+                            <p class="card-text">Traditional roasted peanut, sesame, and tamarind chili gravy paired alongside chilled garlic-mint raita.</p>
                             <div class="spice-meter" aria-label="Spice level 3 out of 5">
                                 <span class="spice-label">Spice</span>
                                 <span class="spice-icons">
@@ -1224,7 +1254,7 @@
                                 <h3 class="card-title">Charcoal Chicken Tikka Platter</h3>
                                 <span class="menu-card-price">$12.49</span>
                             </div>
-                            <p class="card-text">Smoky clay-oven chicken morsels glazed in Kashmiri chili, roasted cumin, and hung yogurt, served with pickled onions.</p>
+                            <p class="card-text">Smoky clay-oven chicken morsels glazed in Kashmiri chili, roasted cumin, and yogurt with pickled onions.</p>
                             <div class="spice-meter" aria-label="Spice level 3 out of 5">
                                 <span class="spice-label">Spice</span>
                                 <span class="spice-icons">
@@ -1257,7 +1287,7 @@
                                 <h3 class="card-title">Crispy Pyaz Bhaji &amp; Chutney</h3>
                                 <span class="menu-card-price">$6.49</span>
                             </div>
-                            <p class="card-text">Golden chickpea-battered red onion fritters spiced with carom seeds and coriander, paired with fresh mint-tamarind chutney.</p>
+                            <p class="card-text">Golden chickpea-battered red onion fritters spiced with carom seeds, served alongside fresh mint chutney.</p>
                             <div class="spice-meter" aria-label="Spice level 2 out of 5">
                                 <span class="spice-label">Spice</span>
                                 <span class="spice-icons">
@@ -1380,10 +1410,10 @@
                                 <span class="combo-price-was">$25.99</span>
                             </div>
                             <ul class="combo-items-list">
-                                <li><i class="fa-solid fa-circle-check"></i><span>1 Regular Chicken, Paneer, or Veg Biryani of your choice</span></li>
-                                <li><i class="fa-solid fa-circle-check"></i><span>Mirchi Ka Salan &amp; Smoked Burhani Raita</span></li>
-                                <li><i class="fa-solid fa-circle-check"></i><span>2 Crispy Pyaz Bhajis with Mint Chutney</span></li>
-                                <li><i class="fa-solid fa-circle-check"></i><span>1 Chilled Mango Lassi or Masala Chaas</span></li>
+                                <li><i class="fa-solid fa-circle-check"></i><span>1 Regular Chicken, Paneer, or Veg Biryani of Choice</span></li>
+                                <li><i class="fa-solid fa-circle-check"></i><span>Individual Mirchi Ka Salan &amp; Smoked Burhani Raita</span></li>
+                                <li><i class="fa-solid fa-circle-check"></i><span>2 Crispy Onion Pyaz Bhajis with Fresh Mint Chutney</span></li>
+                                <li><i class="fa-solid fa-circle-check"></i><span>1 Chilled Creamy Mango Lassi or Spiced Masala Chaas</span></li>
                             </ul>
                             <button type="button" class="btn btn-secondary w-full add-to-order-btn" data-dish="Solo Feast Combo" data-price="$21.99">
                                 <i class="fa-solid fa-bag-shopping"></i>
@@ -1411,10 +1441,10 @@
                                 <span class="combo-price-was">$53.99</span>
                             </div>
                             <ul class="combo-items-list">
-                                <li><i class="fa-solid fa-circle-check"></i><span>Any 2 Signature Biryanis (Mutton, Chicken, Prawn, or Veg)</span></li>
+                                <li><i class="fa-solid fa-circle-check"></i><span>Any 2 Signature Biryanis (Mutton, Chicken, or Veg)</span></li>
                                 <li><i class="fa-solid fa-circle-check"></i><span>1 Sharing Charcoal Chicken Tikka or Paneer Platter</span></li>
-                                <li><i class="fa-solid fa-circle-check"></i><span>Double Mirchi Ka Salan &amp; Cool Mint Raita</span></li>
-                                <li><i class="fa-solid fa-circle-check"></i><span>2 Warm Gulab Jamuns &amp; 2 Traditional Drinks</span></li>
+                                <li><i class="fa-solid fa-circle-check"></i><span>Double Bowls of Mirchi Salan &amp; Fresh Garlic Raita</span></li>
+                                <li><i class="fa-solid fa-circle-check"></i><span>2 Warm Saffron Gulab Jamuns &amp; 2 Traditional Drinks</span></li>
                             </ul>
                             <button type="button" class="btn btn-primary w-full add-to-order-btn" data-dish="Couple's Delight Combo" data-price="$42.99">
                                 <i class="fa-solid fa-bag-shopping"></i>
@@ -1445,7 +1475,7 @@
                                 <li><i class="fa-solid fa-circle-check"></i><span>1 Sealed Family Dum Handi (Choice of Regional Style)</span></li>
                                 <li><i class="fa-solid fa-circle-check"></i><span>2 Full Appetizer Platters (Chicken Tikka &amp; Pyaz Bhaji)</span></li>
                                 <li><i class="fa-solid fa-circle-check"></i><span>Family Tubs of Salan, Burhani Raita &amp; Mint Chutney</span></li>
-                                <li><i class="fa-solid fa-circle-check"></i><span>4 Assorted Drinks &amp; Shahi Double Ka Meetha Tray</span></li>
+                                <li><i class="fa-solid fa-circle-check"></i><span>4 Assorted Drinks &amp; Baked Double Ka Meetha Platter</span></li>
                             </ul>
                             <button type="button" class="btn btn-secondary w-full add-to-order-btn" data-dish="Family Banquet Combo" data-price="$79.99">
                                 <i class="fa-solid fa-bag-shopping"></i>
@@ -1602,7 +1632,7 @@
     <div class="order-toast" id="order-toast" role="status" aria-live="polite">
         <i class="fa-solid fa-circle-check"></i>
         <span id="order-toast-text">Added to your takeaway order.</span>
-        <a href="party-orders.html" class="order-toast-link">Proceed to Order (<span id="order-count">0</span>)</a>
+        <a href="order-now.html" class="order-toast-link">Proceed to Order (<span id="order-count">0</span>)</a>
     </div>
 
     <div id="footer-placeholder"></div>
@@ -1616,12 +1646,24 @@
             const countEl = document.getElementById('order-count');
             let orderCount = 0;
             let hideTimer = null;
+            const cartItems = [];
 
             buttons.forEach((btn) => {
                 btn.addEventListener('click', () => {
                     orderCount += 1;
                     const dish = btn.dataset.dish || 'Biryani Selection';
                     const price = btn.dataset.price || '';
+                    const existing = cartItems.find((item) => item.dish === dish);
+                    if (existing) {
+                        existing.qty += 1;
+                    } else {
+                        cartItems.push({ dish, price, qty: 1 });
+                    }
+                    try {
+                        localStorage.setItem('bh_order_cart', JSON.stringify(cartItems));
+                    } catch (err) {
+                        // Ignore storage failures in private browsing
+                    }
                     if (toastText) {
                         toastText.textContent = `Added "${dish}" (${price}) to order`;
                     }

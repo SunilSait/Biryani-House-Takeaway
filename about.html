@@ -40,6 +40,10 @@
         }
 
         .about-hero-stat {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
             text-align: center;
             padding: 4px 8px;
             border-inline-end: 1px solid rgba(255, 255, 255, 0.12);
@@ -544,6 +548,8 @@
             font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 1px;
+            line-height: 1.35;
+            min-height: 1.4em;
             color: var(--primary);
             margin-bottom: 10px;
         }
@@ -554,6 +560,7 @@
             color: var(--text-secondary);
             line-height: 1.6;
             margin-bottom: 14px;
+            flex: 1;
         }
 
         .team-specialty {
@@ -813,6 +820,15 @@
             }
         }
 
+        @media (max-width: 1024px) and (min-width: 769px) {
+            .values-grid > .value-shaped-card:last-child:nth-child(odd) {
+                grid-column: 1 / -1;
+                width: 100%;
+                max-width: calc(50% - 14px);
+                justify-self: center;
+            }
+        }
+
         @media (max-width: 768px) {
             .about-stats-band {
                 padding: 28px 0;
@@ -839,6 +855,16 @@
             .story-grid {
                 grid-template-columns: 1fr;
                 gap: 32px;
+            }
+
+            .story-visual {
+                width: 100%;
+                max-width: 440px;
+                margin: 0 auto;
+            }
+
+            .story-main-img-wrap {
+                aspect-ratio: 4 / 3;
             }
 
             .story-seal-card {
@@ -1010,8 +1036,8 @@
                         <div class="about-hero-stat-lbl">Handis Served</div>
                     </div>
                     <div class="about-hero-stat">
-                        <div class="about-hero-stat-val" data-count="28" data-suffix=" Spices">28 Spices</div>
-                        <div class="about-hero-stat-lbl">Whole-Roasted Daily</div>
+                        <div class="about-hero-stat-val" data-count="28" data-suffix="+">28+</div>
+                        <div class="about-hero-stat-lbl">Roasted Spices</div>
                     </div>
                 </div>
             </div>
@@ -1235,9 +1261,9 @@
                                 <i class="fa-solid fa-fire"></i>
                             </span>
                             <h3 class="team-name">Tariq Qureshi</h3>
-                            <div class="team-role">Co-Founder &amp; Master Usthad</div>
+                            <div class="team-role">Founder &amp; Usthad</div>
                             <p class="team-bio">
-                                With 25 years over charcoal dum pits, Tariq personally oversees spice roasting ratios and copper-deg sealing techniques.
+                                Over 25 years tending charcoal dum pits, Tariq oversees house spice roasting and copper-deg sealing craft.
                             </p>
                             <div class="team-specialty">Specialty: Hyderabadi Mutton Dum</div>
                         </div>
@@ -1252,9 +1278,9 @@
                                 <i class="fa-solid fa-mortar-pestle"></i>
                             </span>
                             <h3 class="team-name">Meera Qureshi</h3>
-                            <div class="team-role">Co-Founder &amp; Culinary Director</div>
+                            <div class="team-role">Founder &amp; Director</div>
                             <p class="team-bio">
-                                Leads farm-direct saffron and rice sourcing, crafting our signature house mirchi ka salan and seasonal menu specials.
+                                Directs farm-level saffron and rice sourcing while crafting our signature house salan and seasonal specials.
                             </p>
                             <div class="team-specialty">Specialty: Awadhi Zafrani Flavors</div>
                         </div>
@@ -1271,9 +1297,9 @@
                             <h3 class="team-name">Vikram Nair</h3>
                             <div class="team-role">Executive Head Chef</div>
                             <p class="team-bio">
-                                Trained across Kochi and Lucknow kitchens, Vikram ensures grain-by-grain precision across all three Biryani House locations.
+                                Trained across Kochi and Lucknow kitchens, Vikram leads grain-by-grain dum precision across every branch.
                             </p>
-                            <div class="team-specialty">Specialty: Malabar Coastal Biryanis</div>
+                            <div class="team-specialty">Specialty: Malabar Dum Biryanis</div>
                         </div>
                     </article>
 
@@ -1286,9 +1312,9 @@
                                 <i class="fa-solid fa-champagne-glasses"></i>
                             </span>
                             <h3 class="team-name">Ananya Deshmukh</h3>
-                            <div class="team-role">Head of Catering &amp; Experience</div>
+                            <div class="team-role">Catering Director</div>
                             <p class="team-bio">
-                                Orchestrates grand wedding feasts, corporate party orders, and guest hospitality so every event feels effortless and memorable.
+                                Orchestrates grand wedding feasts, corporate party trays, and table hospitality so every gathering shines.
                             </p>
                             <div class="team-specialty">Specialty: Royal Banquet Service</div>
                         </div>

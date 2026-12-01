@@ -71,6 +71,11 @@
             font-weight: 500;
         }
 
+        [dir="rtl"] .info-line {
+            direction: ltr;
+            unicode-bidi: embed;
+        }
+
         .info-sub {
             font-size: 0.86rem;
             color: var(--text-secondary);
@@ -182,21 +187,22 @@
             margin: 20px;
             padding: 24px;
             border-radius: var(--radius-lg);
-            background: rgba(28, 21, 14, 0.88);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            color: #FAFAF9;
+            background: var(--bg-glass);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--border-card);
+            box-shadow: var(--shadow-lg);
+            color: var(--text-primary);
             text-align: center;
         }
 
         .contact-visual-overlay h4 {
-            color: #FFFFFF;
+            color: var(--text-primary);
             margin-bottom: 8px;
         }
 
         .contact-visual-overlay p {
-            color: #D6D3D1;
+            color: var(--text-secondary);
             font-size: 0.9rem;
             margin-bottom: 16px;
         }
@@ -214,11 +220,25 @@
             gap: 6px;
             font-size: 0.78rem;
             font-weight: 500;
-            color: #FDE68A;
-            background: rgba(217, 119, 6, 0.18);
-            border: 1px solid rgba(245, 158, 11, 0.32);
+            color: var(--primary-dark);
+            background: rgba(154, 91, 10, 0.10);
+            border: 1px solid rgba(154, 91, 10, 0.25);
             padding: 5px 12px;
             border-radius: var(--radius-full);
+        }
+
+        .visual-perk i {
+            color: var(--primary);
+        }
+
+        html.dark .visual-perk {
+            color: #FDE68A;
+            background: rgba(217, 119, 6, 0.18);
+            border-color: rgba(245, 158, 11, 0.32);
+        }
+
+        html.dark .visual-perk i {
+            color: #FBBF24;
         }
 
         /* ─── LOCATION MAP ───────────────────────────────────── */
@@ -542,6 +562,16 @@
                 font-size: 0.82rem;
             }
 
+            .hours-table th:first-child,
+            .hours-table td:first-child {
+                padding-inline-start: 18px;
+            }
+
+            .hours-table th:nth-child(3),
+            .hours-table td:nth-child(3) {
+                padding-inline-end: 18px;
+            }
+
             .hours-table th:nth-child(4),
             .hours-table td:nth-child(4) {
                 display: none;
@@ -549,15 +579,35 @@
         }
 
         @media (max-width: 360px) {
+            .hours-status-bar {
+                padding: 14px 16px;
+            }
+
             .hours-table th,
             .hours-table td {
                 padding: 10px 6px;
                 font-size: 0.76rem;
             }
 
+            .hours-table thead th {
+                font-size: 0.68rem;
+                letter-spacing: 0.6px;
+            }
+
+            .hours-table th:first-child,
+            .hours-table td:first-child {
+                padding-inline-start: 16px;
+            }
+
+            .hours-table th:nth-child(3),
+            .hours-table td:nth-child(3) {
+                padding-inline-end: 14px;
+            }
+
             .today-tag {
                 display: inline-block;
                 margin-left: 0;
+                margin-right: 0;
                 margin-top: 4px;
             }
 
@@ -610,9 +660,9 @@
                             <h3 class="card-title">Visit Us</h3>
                             <div class="info-details">
                                 <p class="info-line">142 Brick Lane, Shoreditch</p>
-                                <p class="info-sub">Flagship Kitchen &bull; London E1 6RU</p>
+                                <p class="info-sub">Flagship Kitchen &bull; London</p>
                                 <p class="info-line">48 Wardour Street, Soho</p>
-                                <p class="info-sub">City Center &bull; London W1D 6QT</p>
+                                <p class="info-sub">City Center &bull; London</p>
                             </div>
                             <div class="info-hours-pill">
                                 <i class="fa-regular fa-clock"></i>
@@ -786,7 +836,7 @@
                         <span class="badge"><i class="fa-solid fa-star"></i> Flagship Kitchen</span>
                         <h4 style="margin-top: 10px;">Biryani House — Central London</h4>
                         <div class="map-overlay-meta">
-                            <span><i class="fa-solid fa-location-dot"></i> 142 Brick Lane, London E1 6RU</span>
+                            <span><i class="fa-solid fa-location-dot"></i> 142 Brick Lane, London </span>
                             <span><i class="fa-solid fa-train-subway"></i> Liverpool St &amp; Charing Cross (6 mins)</span>
                             <span><i class="fa-solid fa-square-parking"></i> Evening takeaway pick-up bay outside</span>
                         </div>
@@ -900,7 +950,7 @@
                             <div class="branch-meta-list">
                                 <div class="branch-meta-item">
                                     <i class="fa-solid fa-location-dot"></i>
-                                    <span>142 Brick Lane, Shoreditch, London E1 6RU</span>
+                                    <span>142 Brick Lane, Shoreditch, London </span>
                                 </div>
                                 <div class="branch-meta-item">
                                     <i class="fa-solid fa-phone"></i>
@@ -931,7 +981,7 @@
                             <div class="branch-meta-list">
                                 <div class="branch-meta-item">
                                     <i class="fa-solid fa-location-dot"></i>
-                                    <span>48 Wardour Street, Soho, London W1D 6QT</span>
+                                    <span>48 Wardour Street, Soho, London </span>
                                 </div>
                                 <div class="branch-meta-item">
                                     <i class="fa-solid fa-phone"></i>
@@ -962,7 +1012,7 @@
                             <div class="branch-meta-list">
                                 <div class="branch-meta-item">
                                     <i class="fa-solid fa-location-dot"></i>
-                                    <span>29 The Broadway, Ealing, London W5 2NP</span>
+                                    <span>29 The Broadway, Ealing, London</span>
                                 </div>
                                 <div class="branch-meta-item">
                                     <i class="fa-solid fa-phone"></i>
