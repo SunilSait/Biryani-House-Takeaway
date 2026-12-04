@@ -2000,10 +2000,15 @@ html.dark .faq-cta-bar:hover .faq-cta-icon {
     .grid-4 { grid-template-columns: repeat(2, 1fr); }
     .grid-3 { grid-template-columns: repeat(2, 1fr); }
 
-    .slider-prev { left: -20px; }
-    .slider-next { right: -20px; }
-    [dir="rtl"] .slider-prev { left: auto; right: -20px; }
-    [dir="rtl"] .slider-next { right: auto; left: -20px; }
+    .testimonial-slider-wrap {
+        max-width: 820px;
+        padding: 0 60px;
+    }
+
+    .slider-prev { left: 0; }
+    .slider-next { right: 0; }
+    [dir="rtl"] .slider-prev { left: auto; right: 0; }
+    [dir="rtl"] .slider-next { right: auto; left: 0; }
 }
 
 @media (max-width: 1024px) and (min-width: 769px) {
@@ -2049,6 +2054,11 @@ html.dark .faq-cta-bar:hover .faq-cta-icon {
     .btn-lg {
         padding: 14px 28px;
         font-size: 0.95rem;
+    }
+
+    .testimonial-slider-wrap {
+        max-width: 700px;
+        padding: 0;
     }
 
     .slider-prev,
