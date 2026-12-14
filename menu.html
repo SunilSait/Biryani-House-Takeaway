@@ -411,6 +411,7 @@
             overflow: hidden;
             display: flex;
             flex-direction: column;
+            height: 100%;
             transition: all var(--transition-base);
             box-shadow: var(--shadow-card);
         }
@@ -670,6 +671,7 @@
         @media (max-width: 1024px) {
             .menu-grid {
                 grid-template-columns: repeat(2, 1fr);
+                grid-auto-rows: 1fr;
                 gap: 22px;
             }
 
@@ -705,10 +707,28 @@
             }
         }
 
+        @media (max-width: 1024px) and (min-width: 576px) {
+            .menu-grid .is-odd-last {
+                max-width: calc(50% - 11px);
+            }
+        }
+
         @media (max-width: 768px) {
+            .chef-nutrition-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 14px;
+            }
+
+            .chef-feature-content {
+                padding: 28px 20px;
+            }
+        }
+
+        @media (max-width: 575px) {
             .menu-grid,
             #combo-deals .grid-3 {
                 grid-template-columns: minmax(0, 520px);
+                grid-auto-rows: auto;
                 justify-content: center;
             }
 
@@ -722,15 +742,6 @@
 
             .chef-ingredients-grid {
                 grid-template-columns: 1fr;
-            }
-
-            .chef-nutrition-grid {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 14px;
-            }
-
-            .chef-feature-content {
-                padding: 28px 20px;
             }
         }
 

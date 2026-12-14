@@ -719,6 +719,7 @@
             position: relative;
             display: flex;
             flex-direction: column;
+            height: 100%;
             transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
         }
 
@@ -795,6 +796,10 @@
             align-items: center;
             gap: 6px;
             margin-bottom: 12px;
+        }
+
+        .special-body .card-text {
+            flex: 1;
         }
 
         .special-price-tag {
@@ -937,6 +942,7 @@
             width: 100%;
             display: grid;
             grid-template-columns: 1fr 1fr;
+            grid-auto-rows: 1fr;
             gap: 16px;
             margin: 16px 0 28px;
         }
@@ -946,6 +952,7 @@
             border-radius: var(--radius-lg);
             background: var(--bg-card);
             border: 1px solid var(--border-card);
+            height: 100%;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -1608,6 +1615,8 @@
 
             .specials-stagger-grid {
                 grid-template-columns: repeat(2, 1fr);
+                grid-auto-rows: 1fr;
+                align-items: stretch;
             }
 
             .special-card.offset-mid,
@@ -1636,6 +1645,7 @@
 
             .reviews-mosaic-grid {
                 grid-template-columns: repeat(2, 1fr);
+                grid-auto-rows: 1fr;
             }
 
             .reserve-editorial-box {
@@ -1648,10 +1658,11 @@
 
             .pairings-grid {
                 grid-template-columns: repeat(2, 1fr);
+                grid-auto-rows: 1fr;
             }
         }
 
-        @media (max-width: 1024px) and (min-width: 769px) {
+        @media (max-width: 1024px) and (min-width: 576px) {
             .specials-stagger-grid > .special-card:last-child:nth-child(odd) {
                 grid-column: 1 / -1;
                 width: 100%;
@@ -1700,14 +1711,6 @@
                 gap: 18px;
             }
 
-            .specials-stagger-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .experience-list {
-                grid-template-columns: 1fr;
-            }
-
             .curated-menu-sheet {
                 padding: 30px 20px;
             }
@@ -1720,10 +1723,6 @@
                 padding: 28px 20px 64px;
             }
 
-            .reviews-mosaic-grid {
-                grid-template-columns: 1fr;
-            }
-
             .reserve-form-pane {
                 padding: 32px 22px;
             }
@@ -1731,9 +1730,15 @@
             .reserve-form-grid {
                 grid-template-columns: 1fr;
             }
+        }
 
+        @media (max-width: 575px) {
+            .specials-stagger-grid,
+            .experience-list,
+            .reviews-mosaic-grid,
             .pairings-grid {
                 grid-template-columns: 1fr;
+                grid-auto-rows: auto;
             }
         }
 

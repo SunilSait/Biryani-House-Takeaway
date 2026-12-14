@@ -105,6 +105,7 @@
         .package-card {
             display: flex;
             flex-direction: column;
+            height: 100%;
             position: relative;
             text-align: center;
         }
@@ -313,6 +314,7 @@
             text-align: center;
             position: relative;
             transition: all var(--transition-base);
+            height: 100%;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -407,6 +409,7 @@
         .event-card {
             display: flex;
             flex-direction: column;
+            height: 100%;
             text-align: center;
         }
 
@@ -462,6 +465,7 @@
         .addon-card {
             display: flex;
             flex-direction: column;
+            height: 100%;
             text-align: center;
         }
 
@@ -512,6 +516,7 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
+            flex-wrap: nowrap;
             gap: 8px;
             margin-bottom: 8px;
         }
@@ -519,6 +524,17 @@
         .addon-title-row i {
             color: var(--primary);
             font-size: 1rem;
+            line-height: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transform: translateY(-1px);
+        }
+
+        .addon-title-row .card-title {
+            margin-bottom: 0;
+            line-height: 1.2;
         }
 
         .addon-body .card-text {
@@ -539,6 +555,7 @@
         .event-story-card {
             display: flex;
             flex-direction: column;
+            height: 100%;
             text-align: center;
         }
 
@@ -960,6 +977,12 @@
                 height: clamp(220px, 40vw, 290px);
             }
 
+            .inquiry-form-card {
+                padding: 26px 20px;
+            }
+        }
+
+        @media (max-width: 575px) {
             .package-media,
             .event-img-box,
             .addon-media,
@@ -970,10 +993,6 @@
             .form-grid-2,
             .checkbox-grid {
                 grid-template-columns: 1fr;
-            }
-
-            .inquiry-form-card {
-                padding: 26px 20px;
             }
         }
 
@@ -1259,7 +1278,7 @@
                     </div>
                     <div class="card-body">
                         <h3 class="card-title">Corporate Events</h3>
-                        <p class="card-text">Punctual executive lunches, product launches, and annual galas with clearly labeled dietary &amp; allergen cards.</p>
+                        <p class="card-text">Punctual executive lunches, launches, and annual galas with clearly labeled dietary &amp; allergen cards.</p>
                         <span class="event-meta">50 – 500 Guests</span>
                     </div>
                 </article>
@@ -1373,7 +1392,7 @@
                             <i class="fa-solid fa-cookie-bite"></i>
                             <h3 class="card-title">Dessert Bar</h3>
                         </div>
-                        <p class="card-text">Pistachio rasmalai, saffron gulab jamun, warm gajar halwa, and cardamom kheer in brass bowls.</p>
+                        <p class="card-text">Pistachio rasmalai, saffron gulab jamun, warm gajar halwa, and creamy cardamom kheer in brass bowls.</p>
                         <button type="button" class="btn btn-secondary btn-sm addon-toggle-btn" data-addon="Dessert Bar ($5.50/guest)">
                             <i class="fa-solid fa-plus"></i>
                             <span>Add to Enquiry</span>
@@ -1427,7 +1446,7 @@
                             <i class="fa-solid fa-music"></i>
                             <h3 class="card-title">Live Music</h3>
                         </div>
-                        <p class="card-text">Classical sitar &amp; tabla duo or soulful acoustic Sufi trio curated to match your reception or festive dinner.</p>
+                        <p class="card-text">Classical sitar &amp; tabla duo or acoustic Sufi trio curated to suit your reception or festive dinner.</p>
                         <button type="button" class="btn btn-secondary btn-sm addon-toggle-btn" data-addon="Live Music (From $600)">
                             <i class="fa-solid fa-plus"></i>
                             <span>Add to Enquiry</span>

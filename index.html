@@ -334,50 +334,26 @@
             }
         }
 
-        /* ─── 2. SIGNATURE DISHES (ASYMMETRIC BENTO GRID) ───── */
+        /* ─── 2. SIGNATURE DISHES (2x2 EQUAL MATRIX) ─────────── */
         .bento-grid {
             display: grid;
-            grid-template-columns: repeat(12, 1fr);
+            grid-template-columns: repeat(2, 1fr);
+            grid-auto-rows: 1fr;
             gap: 24px;
         }
 
         .bento-card {
             display: flex;
             flex-direction: column;
+            height: 100%;
             position: relative;
-        }
-
-        .bento-card-featured {
-            grid-column: span 6;
-            grid-row: span 2;
-        }
-
-        .bento-card-wide {
-            grid-column: span 6;
-            flex-direction: row;
-        }
-
-        .bento-card-compact {
-            grid-column: span 3;
         }
 
         .bento-img-wrap {
             position: relative;
             overflow: hidden;
             flex-shrink: 0;
-        }
-
-        .bento-card-featured .bento-img-wrap {
-            height: 390px;
-        }
-
-        .bento-card-wide .bento-img-wrap {
-            width: 44%;
-            min-height: 230px;
-        }
-
-        .bento-card-compact .bento-img-wrap {
-            height: 195px;
+            height: 240px;
         }
 
         .bento-img-wrap img {
@@ -414,7 +390,7 @@
         }
 
         .bento-body {
-            padding: 22px;
+            padding: 24px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
@@ -422,8 +398,14 @@
             text-align: center;
         }
 
-        .bento-card-wide .bento-body {
-            justify-content: center;
+        .bento-body > div:first-child {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .bento-body .card-text {
+            flex: 1;
         }
 
         .bento-meta {
@@ -608,6 +590,9 @@
             text-align: center;
             padding: 32px 24px;
             border-top: 3px solid transparent;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
         }
 
         .feature-card:hover {
@@ -675,6 +660,7 @@
         .menu-card {
             display: flex;
             flex-direction: column;
+            height: 100%;
             text-align: center;
         }
 
@@ -692,14 +678,6 @@
             gap: 8px;
             margin-bottom: 10px;
             flex-wrap: wrap;
-        }
-
-        .menu-spice-level {
-            display: inline-flex;
-            align-items: center;
-            gap: 3px;
-            font-size: 0.75rem;
-            color: var(--text-muted);
         }
 
         .menu-card-footer {
@@ -846,6 +824,9 @@
             z-index: 1;
             text-align: center;
             padding: 16px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
         }
 
         .process-icon-wrap {
@@ -1210,10 +1191,15 @@
 
             .process-timeline {
                 grid-template-columns: repeat(2, 1fr);
+                grid-auto-rows: 1fr;
             }
 
             .process-timeline::before {
                 display: none;
+            }
+
+            .bento-img-wrap {
+                height: 210px;
             }
 
             .insta-masonry {
@@ -1233,46 +1219,6 @@
             }
         }
 
-        @media (max-width: 1100px) and (min-width: 961px) {
-            .bento-card-featured .bento-img-wrap {
-                height: 350px;
-            }
-
-            .bento-card-wide .bento-body {
-                padding: 18px 20px;
-            }
-
-            .bento-card-compact .bento-body {
-                padding: 18px 16px;
-            }
-
-            .bento-card-compact .card-title {
-                font-size: 1.08rem;
-            }
-        }
-
-        @media (max-width: 960px) {
-            .bento-card-featured,
-            .bento-card-wide,
-            .bento-card-compact {
-                grid-column: span 6;
-                grid-row: span 1;
-                flex-direction: column;
-            }
-
-            .bento-card-featured .bento-img-wrap,
-            .bento-card-wide .bento-img-wrap,
-            .bento-card-compact .bento-img-wrap {
-                width: 100%;
-                height: 220px;
-                min-height: 0;
-            }
-
-            .bento-card-wide .bento-body {
-                justify-content: space-between;
-            }
-        }
-
         @media (max-width: 768px) {
             .hero-section {
                 min-height: auto;
@@ -1288,32 +1234,29 @@
                 width: min(100%, 340px);
             }
 
-            .bento-card-featured,
-            .bento-card-wide,
-            .bento-card-compact {
-                grid-column: span 12;
+            .menu-card .card-img {
+                height: 200px;
             }
 
-            .bento-card-featured .bento-img-wrap,
-            .bento-card-wide .bento-img-wrap,
-            .bento-card-compact .bento-img-wrap,
-            .menu-card .card-img {
-                height: clamp(220px, 50vw, 360px);
+            .bento-body {
+                padding: 20px 18px;
             }
 
             .bento-featured-specs {
-                grid-template-columns: 1fr;
                 gap: 8px;
             }
 
             .bento-spec-tile {
-                flex-direction: row;
-                justify-content: space-between;
-                padding: 10px 14px;
+                padding: 10px 4px;
             }
 
-            .bento-spec-tile i {
-                margin-bottom: 0;
+            .bento-spec-label {
+                font-size: 0.65rem;
+                letter-spacing: 0.4px;
+            }
+
+            .bento-spec-val {
+                font-size: 0.78rem;
             }
 
             .offer-banner {
@@ -1331,10 +1274,6 @@
 
             .testimonial-slider {
                 min-height: 310px;
-            }
-
-            .process-timeline {
-                grid-template-columns: 1fr;
             }
 
             .insta-masonry {
@@ -1362,6 +1301,53 @@
 
             .cta-card {
                 padding: 36px 20px;
+            }
+        }
+
+        @media (max-width: 640px) and (min-width: 576px) {
+            .bento-spec-tile {
+                padding: 8px 3px;
+            }
+
+            .bento-spec-label {
+                font-size: 0.6rem;
+                letter-spacing: 0.2px;
+            }
+
+            .bento-spec-val {
+                font-size: 0.7rem;
+            }
+        }
+
+        @media (max-width: 575px) {
+            .bento-grid {
+                grid-template-columns: 1fr;
+                grid-auto-rows: auto;
+            }
+
+            .bento-img-wrap,
+            .menu-card .card-img {
+                height: clamp(220px, 50vw, 360px);
+            }
+
+            .bento-featured-specs {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+
+            .bento-spec-tile {
+                flex-direction: row;
+                justify-content: space-between;
+                padding: 10px 14px;
+            }
+
+            .bento-spec-tile i {
+                margin-bottom: 0;
+            }
+
+            .process-timeline {
+                grid-template-columns: 1fr;
+                grid-auto-rows: auto;
             }
         }
 
@@ -1464,7 +1450,7 @@
             </div>
         </section>
 
-        <!-- 2. SIGNATURE DISHES (ASYMMETRIC BENTO GRID) -->
+        <!-- 2. SIGNATURE DISHES (2x2 EQUAL MATRIX) -->
         <section class="section" id="signatures">
             <div class="container">
                 <div class="section-header fade-up">
@@ -1476,8 +1462,8 @@
                 </div>
 
                 <div class="bento-grid stagger">
-                    <!-- Signature Card 1 (Featured Large) -->
-                    <article class="card bento-card bento-card-featured fade-up">
+                    <!-- Signature Card 1 -->
+                    <article class="card bento-card fade-up">
                         <div class="bento-img-wrap">
                             <img src="assets/images/img/hyderabadi-biryani.jpg" alt="Royal Hyderabadi Mutton Dum Biryani">
                             <span class="badge bento-badge-float"><i class="fa-solid fa-award"></i> Chef's Choice</span>
@@ -1486,23 +1472,23 @@
                             <div>
                                 <h3 class="card-title">Royal Hyderabadi Mutton Dum</h3>
                                 <p class="card-text">
-                                    Bone-in goat shoulder marinated overnight in hung curd, green chilies, and crushed cardamom, slow-steamed beneath dough-sealed saffron rice and served with roasted peanut mirchi ka salan.
+                                    Bone-in goat marinated in hung curd, green chilies, and cardamom, slow-steamed beneath saffron basmati.
                                 </p>
                                 <div class="bento-featured-specs">
                                     <div class="bento-spec-tile">
                                         <i class="fa-solid fa-fire-burner" aria-hidden="true"></i>
                                         <span class="bento-spec-label">Dum Craft</span>
-                                        <span class="bento-spec-val">4-Hr Coal Seal</span>
+                                        <span class="bento-spec-val">4-Hr Coal</span>
                                     </div>
                                     <div class="bento-spec-tile">
                                         <i class="fa-solid fa-wheat-awn" aria-hidden="true"></i>
                                         <span class="bento-spec-label">Grain Grade</span>
-                                        <span class="bento-spec-val">24-Mo Basmati</span>
+                                        <span class="bento-spec-val">24-Mo Rice</span>
                                     </div>
                                     <div class="bento-spec-tile">
                                         <i class="fa-solid fa-bowl-food" aria-hidden="true"></i>
                                         <span class="bento-spec-label">Served With</span>
-                                        <span class="bento-spec-val">Salan &amp; Raita</span>
+                                        <span class="bento-spec-val">Salan Raita</span>
                                     </div>
                                 </div>
                             </div>
@@ -1515,8 +1501,8 @@
                         </div>
                     </article>
 
-                    <!-- Signature Card 2 (Wide Split) -->
-                    <article class="card bento-card bento-card-wide fade-up">
+                    <!-- Signature Card 2 -->
+                    <article class="card bento-card fade-up">
                         <div class="bento-img-wrap">
                             <img src="assets/images/generated/nizami-chicken-kacchi.jpg" alt="Nizami Chicken Kacchi Biryani">
                             <span class="badge bento-badge-float"><i class="fa-solid fa-fire"></i> Bestseller</span>
@@ -1525,8 +1511,25 @@
                             <div>
                                 <h3 class="card-title">Nizami Chicken Kacchi</h3>
                                 <p class="card-text">
-                                    Succulent chicken thighs infused with mint, fried onions, and smoky mace, sealed raw with parboiled basmati for pure aroma.
+                                    Tender chicken thighs marinated in fresh mint, crispy shallots, and mace, sealed raw beneath fragrant basmati.
                                 </p>
+                                <div class="bento-featured-specs">
+                                    <div class="bento-spec-tile">
+                                        <i class="fa-solid fa-fire-burner" aria-hidden="true"></i>
+                                        <span class="bento-spec-label">Dum Craft</span>
+                                        <span class="bento-spec-val">Kacchi Dum</span>
+                                    </div>
+                                    <div class="bento-spec-tile">
+                                        <i class="fa-solid fa-wheat-awn" aria-hidden="true"></i>
+                                        <span class="bento-spec-label">Grain Grade</span>
+                                        <span class="bento-spec-val">24-Mo Rice</span>
+                                    </div>
+                                    <div class="bento-spec-tile">
+                                        <i class="fa-solid fa-bowl-food" aria-hidden="true"></i>
+                                        <span class="bento-spec-label">Served With</span>
+                                        <span class="bento-spec-val">Mint Raita</span>
+                                    </div>
+                                </div>
                             </div>
                             <div class="bento-meta">
                                 <span class="bento-price">$18.49</span>
@@ -1537,8 +1540,8 @@
                         </div>
                     </article>
 
-                    <!-- Signature Card 3 (Compact) -->
-                    <article class="card bento-card bento-card-compact fade-up">
+                    <!-- Signature Card 3 -->
+                    <article class="card bento-card fade-up">
                         <div class="bento-img-wrap">
                             <img src="assets/images/generated/subz-zafrani-handi.jpg" alt="Subz Zafrani Vegetable Biryani">
                             <span class="badge bento-badge-float"><i class="fa-solid fa-leaf"></i> Vegetarian</span>
@@ -1547,8 +1550,25 @@
                             <div>
                                 <h3 class="card-title">Subz Zafrani Handi</h3>
                                 <p class="card-text">
-                                    Char-grilled paneer, baby potatoes, and garden herbs steamed in rosewater.
+                                    Char-grilled paneer, baby potatoes, and fresh herbs layered with rosewater beneath fragrant saffron basmati.
                                 </p>
+                                <div class="bento-featured-specs">
+                                    <div class="bento-spec-tile">
+                                        <i class="fa-solid fa-fire-burner" aria-hidden="true"></i>
+                                        <span class="bento-spec-label">Dum Craft</span>
+                                        <span class="bento-spec-val">Clay Handi</span>
+                                    </div>
+                                    <div class="bento-spec-tile">
+                                        <i class="fa-solid fa-wheat-awn" aria-hidden="true"></i>
+                                        <span class="bento-spec-label">Grain Grade</span>
+                                        <span class="bento-spec-val">Aged Rice</span>
+                                    </div>
+                                    <div class="bento-spec-tile">
+                                        <i class="fa-solid fa-bowl-food" aria-hidden="true"></i>
+                                        <span class="bento-spec-label">Served With</span>
+                                        <span class="bento-spec-val">Curd Raita</span>
+                                    </div>
+                                </div>
                             </div>
                             <div class="bento-meta">
                                 <span class="bento-price">$15.99</span>
@@ -1559,8 +1579,8 @@
                         </div>
                     </article>
 
-                    <!-- Signature Card 4 (Compact) -->
-                    <article class="card bento-card bento-card-compact fade-up">
+                    <!-- Signature Card 4 -->
+                    <article class="card bento-card fade-up">
                         <div class="bento-img-wrap">
                             <img src="assets/images/generated/awadhi-lamb-shank.jpg" alt="Awadhi Lamb Shank Biryani">
                             <span class="badge bento-badge-float"><i class="fa-solid fa-star"></i> Signature</span>
@@ -1569,8 +1589,25 @@
                             <div>
                                 <h3 class="card-title">Awadhi Lamb Shank</h3>
                                 <p class="card-text">
-                                    Fall-off-the-bone lamb braised in kewra essence and ghee-toasted cashews.
+                                    Fall-off-the-bone lamb braised in delicate yakhni broth with kewra essence, saffron milk, and toasted cashews.
                                 </p>
+                                <div class="bento-featured-specs">
+                                    <div class="bento-spec-tile">
+                                        <i class="fa-solid fa-fire-burner" aria-hidden="true"></i>
+                                        <span class="bento-spec-label">Dum Craft</span>
+                                        <span class="bento-spec-val">Yakhni Slow</span>
+                                    </div>
+                                    <div class="bento-spec-tile">
+                                        <i class="fa-solid fa-wheat-awn" aria-hidden="true"></i>
+                                        <span class="bento-spec-label">Grain Grade</span>
+                                        <span class="bento-spec-val">Royal Rice</span>
+                                    </div>
+                                    <div class="bento-spec-tile">
+                                        <i class="fa-solid fa-bowl-food" aria-hidden="true"></i>
+                                        <span class="bento-spec-label">Served With</span>
+                                        <span class="bento-spec-val">Herb Raita</span>
+                                    </div>
+                                </div>
                             </div>
                             <div class="bento-meta">
                                 <span class="bento-price">$23.49</span>
@@ -1707,13 +1744,9 @@
                             <div>
                                 <div class="menu-card-top">
                                     <span class="badge">Hyderabadi</span>
-                                    <span class="menu-spice-level" title="Medium-Hot Spice">
-                                        <i class="fa-solid fa-pepper-hot"></i>
-                                        <i class="fa-solid fa-pepper-hot"></i>
-                                    </span>
                                 </div>
                                 <h3 class="card-title">Nizami Chicken Dum</h3>
-                                <p class="card-text">Fiery green chili, crispy birista onions, mint, and saffron-layered kacchi dum rice.</p>
+                                <p class="card-text">Fiery green chili, crispy birista onions, and saffron kacchi dum rice.</p>
                             </div>
                             <div class="menu-card-footer">
                                 <span class="menu-price">$17.99</span>
@@ -1729,14 +1762,9 @@
                             <div>
                                 <div class="menu-card-top">
                                     <span class="badge">Hyderabadi</span>
-                                    <span class="menu-spice-level" title="Bold Spice">
-                                        <i class="fa-solid fa-pepper-hot"></i>
-                                        <i class="fa-solid fa-pepper-hot"></i>
-                                        <i class="fa-solid fa-pepper-hot"></i>
-                                    </span>
                                 </div>
                                 <h3 class="card-title">Kacche Gosht Biryani</h3>
-                                <p class="card-text">Prime lamb cuts slow-cooked from raw inside spiced curd beneath fragrant basmati.</p>
+                                <p class="card-text">Prime lamb cuts marinated in spiced curd and steamed beneath basmati.</p>
                             </div>
                             <div class="menu-card-footer">
                                 <span class="menu-price">$21.49</span>
@@ -1752,12 +1780,9 @@
                             <div>
                                 <div class="menu-card-top">
                                     <span class="badge badge-gold">Lucknowi</span>
-                                    <span class="menu-spice-level" title="Mild Aromatic">
-                                        <i class="fa-solid fa-pepper-hot"></i>
-                                    </span>
                                 </div>
                                 <h3 class="card-title">Awadhi Murgh Pukhtan</h3>
-                                <p class="card-text">Delicate yakhni stock, kewra water, and mace-infused chicken with silky saffron rice.</p>
+                                <p class="card-text">Delicate yakhni stock, kewra water, and tender chicken with saffron rice.</p>
                             </div>
                             <div class="menu-card-footer">
                                 <span class="menu-price">$18.99</span>
@@ -1773,13 +1798,9 @@
                             <div>
                                 <div class="menu-card-top">
                                     <span class="badge badge-gold">Lucknowi</span>
-                                    <span class="menu-spice-level" title="Medium Aromatic">
-                                        <i class="fa-solid fa-pepper-hot"></i>
-                                        <i class="fa-solid fa-pepper-hot"></i>
-                                    </span>
                                 </div>
                                 <h3 class="card-title">Nawab Gosht Yakhni</h3>
-                                <p class="card-text">Slow-braised goat in fennel-coriander potli broth finished with sweet rose petals.</p>
+                                <p class="card-text">Slow-braised goat in fennel-coriander broth finished with rose petals.</p>
                             </div>
                             <div class="menu-card-footer">
                                 <span class="menu-price">$22.49</span>
@@ -1795,12 +1816,9 @@
                             <div>
                                 <div class="menu-card-top">
                                     <span class="badge">Kolkata</span>
-                                    <span class="menu-spice-level" title="Mild Floral">
-                                        <i class="fa-solid fa-pepper-hot"></i>
-                                    </span>
                                 </div>
                                 <h3 class="card-title">Kolkata Shahi Chicken</h3>
-                                <p class="card-text">Fragrant nutmeg rice paired with golden saffron-simmered aloo and a soft boiled egg.</p>
+                                <p class="card-text">Fragrant nutmeg rice paired with saffron aloo and a soft boiled egg.</p>
                             </div>
                             <div class="menu-card-footer">
                                 <span class="menu-price">$17.49</span>
@@ -1816,13 +1834,9 @@
                             <div>
                                 <div class="menu-card-top">
                                     <span class="badge">Kolkata</span>
-                                    <span class="menu-spice-level" title="Mild-Medium">
-                                        <i class="fa-solid fa-pepper-hot"></i>
-                                        <i class="fa-solid fa-pepper-hot"></i>
-                                    </span>
                                 </div>
                                 <h3 class="card-title">Barrackpore Mutton</h3>
-                                <p class="card-text">Velvety ghee-kissed basmati, spiced potato medallions, and tender mutton shanks.</p>
+                                <p class="card-text">Velvety ghee basmati, spiced potato medallions, and tender mutton shanks.</p>
                             </div>
                             <div class="menu-card-footer">
                                 <span class="menu-price">$20.99</span>
@@ -1838,13 +1852,9 @@
                             <div>
                                 <div class="menu-card-top">
                                     <span class="badge badge-gold">Malabar</span>
-                                    <span class="menu-spice-level" title="Medium Coastal">
-                                        <i class="fa-solid fa-pepper-hot"></i>
-                                        <i class="fa-solid fa-pepper-hot"></i>
-                                    </span>
                                 </div>
                                 <h3 class="card-title">Thalassery Chicken</h3>
-                                <p class="card-text">Short-grain jeerakasala rice tossed with curry leaves, pepper, and toasted cashews.</p>
+                                <p class="card-text">Short-grain jeerakasala rice with curry leaves, pepper, and cashews.</p>
                             </div>
                             <div class="menu-card-footer">
                                 <span class="menu-price">$18.49</span>
@@ -1860,14 +1870,9 @@
                             <div>
                                 <div class="menu-card-top">
                                     <span class="badge badge-gold">Malabar</span>
-                                    <span class="menu-spice-level" title="Bold Coastal">
-                                        <i class="fa-solid fa-pepper-hot"></i>
-                                        <i class="fa-solid fa-pepper-hot"></i>
-                                        <i class="fa-solid fa-pepper-hot"></i>
-                                    </span>
                                 </div>
                                 <h3 class="card-title">Kozhikode Prawn Dum</h3>
-                                <p class="card-text">Jumbo tiger prawns seared in shallot-fennel masala and steamed with golden raisins.</p>
+                                <p class="card-text">Jumbo tiger prawns seared in shallot masala, steamed with raisins.</p>
                             </div>
                             <div class="menu-card-footer">
                                 <span class="menu-price">$22.99</span>

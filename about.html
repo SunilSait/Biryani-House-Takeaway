@@ -468,6 +468,7 @@
 
         .team-pedestal {
             position: relative;
+            height: 100%;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -706,6 +707,10 @@
             border-radius: var(--radius-lg);
             padding: 40px 24px 28px;
             text-align: center;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
             box-shadow: var(--shadow-card);
             transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
             overflow: hidden;
@@ -811,16 +816,18 @@
 
             .team-grid {
                 grid-template-columns: repeat(2, 1fr);
+                grid-auto-rows: 1fr;
                 gap: 28px;
             }
 
             .values-grid,
             .awards-grid {
                 grid-template-columns: repeat(2, 1fr);
+                grid-auto-rows: 1fr;
             }
         }
 
-        @media (max-width: 1024px) and (min-width: 769px) {
+        @media (max-width: 1024px) and (min-width: 541px) {
             .values-grid > .value-shaped-card:last-child:nth-child(odd) {
                 grid-column: 1 / -1;
                 width: 100%;
@@ -879,9 +886,13 @@
                 right: auto;
             }
 
-            .values-grid,
-            .awards-grid {
-                grid-template-columns: 1fr;
+            .value-shaped-card {
+                border-radius: 68px 20px 68px 20px;
+                padding: 36px 22px 30px;
+            }
+
+            [dir="rtl"] .value-shaped-card {
+                border-radius: 20px 68px 20px 68px;
             }
 
             /* Collapse alternating timeline into single-rail layout */
@@ -945,8 +956,11 @@
         }
 
         @media (max-width: 540px) {
-            .team-grid {
+            .team-grid,
+            .values-grid,
+            .awards-grid {
                 grid-template-columns: 1fr;
+                grid-auto-rows: auto;
             }
         }
 
@@ -1446,7 +1460,7 @@
                         <h3 class="award-name">Top Takeaway &amp; Delivery Kitchen</h3>
                         <div class="award-issuer">Metro Food Critics Choice</div>
                         <p class="award-note">
-                            Ranked #1 for heat-retaining clay-pot packaging and consistent 30-minute fresh dispatch.
+                            Ranked #1 for heat-retaining clay-pot takeaway packaging and consistent 30-minute fresh dispatch.
                         </p>
                     </article>
 
